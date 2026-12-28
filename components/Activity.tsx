@@ -41,7 +41,7 @@ export default function Activity() {
           <p><strong>{COST}</strong> at API list prices</p>
         </div>
         <div>
-          <p className="chart-name">Pull requests merged each week</p>
+          <p className="chart-name">Pull requests merged each week <span>about {Math.round(total / weeks.length)} on average</span></p>
           <div className="bars-by-week" aria-hidden="true">
             {weeks.map((week, index) => (
               <span key={week.start.getTime()} style={{ "--tall": `${(week.count / most) * 100}%` } as CSSProperties} data-side={["left", "middle", "right"][Math.floor((index / weeks.length) * 3)]}>
@@ -52,7 +52,7 @@ export default function Activity() {
             ))}
           </div>
           <p className="ends" aria-hidden="true">
-            <span>{day(FIRST)}</span><span>About {Math.round(total / weeks.length)} a week</span><span>{day(LAST)} {LAST.getUTCFullYear()}</span>
+            <span>{day(FIRST)}</span><span>{day(LAST)} {LAST.getUTCFullYear()}</span>
           </p>
           <div className="sr-only">
             <table>
@@ -65,7 +65,7 @@ export default function Activity() {
               </tbody>
             </table>
           </div>
-          <p className="note">In my company and personal projects. I direct AI coding agents, and they write most of the code. Tokens and cost are from December 2026; the cost is an estimate, not what I paid.</p>
+          <p className="note">In my company and personal projects. I direct AI coding agents, and they write most of the code. Tokens and cost were last updated in December 2026; the cost is an estimate, not what I paid.</p>
         </div>
       </div>
     </section>

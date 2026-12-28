@@ -182,7 +182,7 @@ const beam = async () => {
         await page.locator(".dimmer input").fill(String(level));
       }
       await page.waitForTimeout(450);
-      const lines = await page.evaluate(() => [...document.querySelectorAll(".part :is(b, span, i)")].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent, ink: getComputedStyle(e).color, box: [r.x, r.y, r.width, r.height].map(Math.round) }; }));
+      const lines = await page.evaluate(() => [...document.querySelectorAll(".part :is(b, span, i, em)")].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent, ink: getComputedStyle(e).color, box: [r.x, r.y, r.width, r.height].map(Math.round) }; }));
       const hide = await page.addStyleTag({ content: ".cast * { color: transparent !important; transition: none !important }" });
       const shot = (await page.screenshot()).toString("base64");
       await hide.evaluate((e) => e.remove());
@@ -481,6 +481,12 @@ const desk = async () => {
   await page.mouse.move(700, 60);
   await page.waitForTimeout(100);
   check("and then the answer is back", await page.locator(".says").isVisible());
+  // The rows move when a cue comes. A mouse that rests on the list must not open the one that slides under it.
+  await page.locator(".part").nth(4).hover();
+  for (const line of ["AI agents", "hello", "I am hiring"]) {
+    await tell(page, line);
+    check(`${line}: the answer shows under a resting mouse`, await page.locator(".says").isVisible());
+  }
   // Two lines quickly: only the last answers.
   await field(page).fill("hello"); await field(page).press("Enter");
   await tell(page, "drones");

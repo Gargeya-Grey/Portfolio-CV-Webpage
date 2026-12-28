@@ -16,6 +16,7 @@ const cast: readonly CastEntry[] = [...work, ...studies].map((entry) => ({
   role: entry.poster?.role ?? entry.role,
   years: years(entry),
   line: entry.poster?.line ?? entry.short,
+  proof: entry.poster?.proof,
   listed: !!entry.poster,
 }));
 

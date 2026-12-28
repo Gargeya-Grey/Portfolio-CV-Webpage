@@ -52,7 +52,7 @@ export default function Ten() {
         </span>{" "}
         and worked on{" "}
         <span className="n">
-          <Word id="drones">flapping-wing drones</Word>{" "}
+          <Word id="drones"><span className="n">flapping-wing</span> drones</Word>{" "}
           <svg className="d" viewBox="12 0 84 64" fill="none" stroke="currentColor" strokeWidth="5.500" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M30 32h62" />
             <path d="M14 32a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z" fill="currentColor" stroke="none" />
@@ -60,7 +60,7 @@ export default function Ten() {
             <g className="wing dn"><path d="M37 34C24 43 21 56 27 60c7 2 14-11 14-26M47 34c1 14 10 25 17 23 6-4-1-17-13-23" /></g>
           </svg>
         </span>{" "}
-        at Imperial. <span className="n"><Word id="msc">MSc in AI</Word>,</span> with Distinction. I&nbsp;started in{" "}
+        at <span className="n"><Word>Imperial</Word>.</span> <span className="n"><Word id="msc">MSc in AI</Word>,</span> with <span className="n"><Word>Distinction</Word>.</span> I&nbsp;started in{" "}
         <span className="n"><Word id="stage">theatre</Word>.</span>
       </p>
       <p className="next">

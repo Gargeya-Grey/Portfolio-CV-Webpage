@@ -1,3 +1,4 @@
+import CopyEmail from "@/components/CopyEmail";
 import GoButton from "@/components/GoButton";
 import { SITE } from "@/lib/site";
 
@@ -32,7 +33,10 @@ export default function Invite() {
         ))}
       </ul>
       <div className="invite-end short">
-        <p>Tell me the problem in two lines, and I’ll tell you honestly if I can help.</p>
+        <div>
+          <p className="invite-ask">Tell me the problem in two lines, and I’ll tell you honestly if I can help.</p>
+          <CopyEmail />
+        </div>
         <p className="invite-links">
           <a href={"mailto:" + SITE.email}>Write to me</a>
           <GoButton to="five">Got five? Read all of it</GoButton>

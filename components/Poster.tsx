@@ -16,15 +16,17 @@ export type CastEntry = {
   role: string;
   years: string;
   line: string;
+  proof?: string;
   /** Not listed: it comes on only when a cue calls it. */
   listed: boolean;
 };
 
-/** What he does, in the size of a headline, and then why it is different. */
+/** What he does, in the size of a headline, and then the proof. */
 const BIO = (
   <>
     <strong>I build AI that asks before it answers.</strong>
-    For learning, assessment and automation, shaped around how people think. I started in theatre.
+    Edudojo, my startup, is in a pilot with a 3,000-student institute. Before that: data from 15+ global banks, drones at
+    Imperial, and theatre.
   </>
 );
 
@@ -196,8 +198,9 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
     const beside = window.matchMedia(WIDE).matches;
     lookAgain.current?.(beside ? (cue.lit.length ? rows.current[0] : title.current) : answer.current);
     const back = setTimeout(() => lookBack.current?.(), GLANCE_MS);
-    // The whole answer stands above the band, with as much of him as there is room for.
-    const under = answer.current?.getBoundingClientRect().bottom ?? 0;
+    // The whole answer stands above the band, on a phone with the rows it speaks of, and with as much of him as there is room for.
+    const last = beside || !cue.lit.length ? answer.current : rows.current[cue.lit.length - 1];
+    const under = (last?.getBoundingClientRect().bottom ?? 0) + 12;
     const band = document.querySelector(".band")?.getBoundingClientRect().height ?? 0;
     window.scrollTo({ top: Math.max(0, window.scrollY + under + band - window.innerHeight) });
     return () => clearTimeout(back);
@@ -368,13 +371,15 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
                 }}
                 aria-expanded={shown === index}
                 aria-describedby={shown === index ? "part-line-" + entry.id : undefined}
-                onPointerEnter={(event) => event.pointerType === "mouse" && setShown(index)}
+                // Not "enter": a row that slides under a resting mouse must not hide the answer.
+                onPointerMove={(event) => event.pointerType === "mouse" && setShown(index)}
                 onFocus={(event) => event.currentTarget.matches(":focus-visible") && setShown(index)}
                 onClick={(event) => press(index, (event.nativeEvent as PointerEvent).pointerType === "mouse")}
               >
                 <b>{entry.name}</b>
                 <span>{entry.years}</span>
                 <i>{entry.role}</i>
+                {cue?.lit.includes(entry.id) && entry.proof && <em>{entry.proof}</em>}
               </button>
               <p id={"part-line-" + entry.id} className="part-line">{entry.line}</p>
             </li>

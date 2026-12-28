@@ -152,7 +152,7 @@ strong { font-weight: 600; }
 .beam::before { content: ""; position: absolute; inset: 0; clip-path: polygon(48.6% 0, 51.4% 0, 88% 100%, 12% 100%); background: linear-gradient(#ffe3b8 0, #ffdcaa8c 16%, #ffd9a34d 46%, #ffd9a31f 78%, transparent); }
 .pool { position: absolute; z-index: 1; left: var(--cx); bottom: calc(var(--u) * -7); width: calc(var(--u) * 66); height: calc(var(--u) * 17); translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, #ffd9a359, transparent); opacity: calc((1 - var(--lx)) * var(--pool, 1)); }
 
-.poster h1 { position: absolute; z-index: 2; left: 50vw; translate: -50% 0; top: calc(var(--u) * 7.4); display: flex; gap: calc(var(--u) * 7.6); font: 400 calc(var(--u) * 18.1) / 0.86 var(--font-league-gothic), Impact, sans-serif; text-transform: uppercase; white-space: nowrap; color: transparent; background: radial-gradient(circle calc(var(--u) * 46) at var(--light-x, 51%) 40%, var(--name-lit) 18%, var(--name-dim) 100%); background-clip: text; -webkit-background-clip: text; }
+.poster h1 { position: absolute; z-index: 2; left: 50vw; translate: -50% 0; top: calc(var(--u) * 7.7); display: flex; gap: calc(var(--u) * 12); font: 400 calc(var(--u) * 17.17) / 0.86 var(--font-league-gothic), Impact, sans-serif; text-transform: uppercase; white-space: nowrap; color: transparent; background: radial-gradient(circle calc(var(--u) * 46) at var(--light-x, 51%) 40%, var(--name-lit) 18%, var(--name-dim) 100%); background-clip: text; -webkit-background-clip: text; }
 .him { position: absolute; z-index: 3; left: var(--cx); top: calc(var(--u) * 5.1); height: calc(var(--u) * 61); aspect-ratio: 3 / 4; translate: -41% 0; }
 .him > *, .him-head > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
 .him-head { transform-origin: 42.5% 40%; transform: rotate(calc(var(--look-x, 0) * 1.7deg)); will-change: transform; }
@@ -171,6 +171,7 @@ strong { font-weight: 600; }
 .part b { white-space: nowrap; font: 400 calc(var(--u) * 1.92) / 1.08 var(--font-league-gothic), Impact, sans-serif; letter-spacing: 0.012em; transition: translate 0.28s var(--ease-out); }
 .part span { color: var(--ink-2); font-size: 0.92em; white-space: nowrap; }
 .part i { grid-column: 1 / -1; font-style: normal; font-size: 0.92em; line-height: 1.3; color: var(--ink-2); }
+.part em { grid-column: 1 / -1; font-style: normal; font-weight: 600; line-height: 1.35; padding-top: 0.15em; }
 .part:is(:hover, [aria-expanded="true"]) b { translate: 0.28em 0; }
 .part:is(:hover, [aria-expanded="true"]) :is(span, i) { color: var(--ink); }
 /* The beam is on the list now: the quiet text needs the full ink. */
@@ -259,7 +260,7 @@ html[data-listening] .poster::after { opacity: 0.35; transition: opacity 0.18s v
 
 /* A phone, and any window that is about as tall as it is wide. */
 @media screen and (max-width: 820px), screen and (max-aspect-ratio: 6/5) {
-  .poster { --photo: 124vw; --photo-end: 89vw; --u: 1vw; --t: 16.5px; --cx: 50vw; --edge: 20px; height: auto; max-height: none; padding-bottom: 32px; display: flow-root; }
+  .poster { --photo: 124vw; --photo-end: 78vw; --u: 1vw; --t: 16.5px; --cx: 50vw; --edge: 20px; height: auto; max-height: none; padding-bottom: 32px; display: flow-root; }
   .bar { padding: 10px 20px; gap: 12px; }
   .bar nav { gap: 6px; }
   .bar nav a:not(.write) { display: none; }
@@ -267,14 +268,19 @@ html[data-listening] .poster::after { opacity: 0.35; transition: opacity 0.18s v
   .dimmer { gap: 0.7em; }
   .dimmer button { display: none; }
   .dimmer input { width: clamp(64px, 24vw, 120px); }
-  .poster h1 { top: 72px; font-size: calc((100vw - 40px) * 0.1985); gap: 0.24em; }
-  .him { top: calc(66px + 6vw); height: var(--photo); clip-path: inset(0 0 max(0px, var(--photo) + 6vw - var(--photo-end) - 44px)); }
-  .disc { top: calc(72px + 47vw); width: 86vw; }
+  .poster h1 { top: 72px; font-size: calc((100vw - 40px) * 0.189); gap: 0.49em; }
+  .him { top: calc(66px + 8vw); height: var(--photo); clip-path: inset(0 0 max(0px, var(--photo) + 8vw - var(--photo-end) - 44px * (1 - var(--lx)))); }
+  .disc { top: calc(66px + var(--photo-end) * 0.53); width: calc(var(--photo-end) * 0.94); }
   .beam { width: 150vw; margin-left: -75vw; height: calc(20vw + 88px + var(--photo-end)); top: -20vw; }
   .pool { bottom: auto; top: calc(66px + var(--photo-end) - 16vw); width: 120vw; height: 30vw; }
   .cast, .line { position: relative; inset: auto; width: auto; padding: 0 20px; }
   .at { padding-top: 0.8em; }
-  .line { margin-top: calc(66px + var(--photo-end)); padding-top: 14px; background: linear-gradient(transparent, var(--paper) calc(44px * (1 - var(--lx)))); }
+  .line { margin-top: calc(66px + var(--photo-end)); padding-top: 18px; background: linear-gradient(transparent, var(--paper) calc(44px * (1 - var(--lx)))); }
+  /* The print stands on a line, as it stands on the band on a wide screen. */
+  .line::before { content: ""; position: absolute; inset: 0 20px auto; height: 2px; background: var(--ink); opacity: var(--lx); }
+  /* An answer needs the room: he steps back, and the rows he speaks of come up. */
+  .poster:has(.answer[data-open="true"]) { --photo-end: 62vw; }
+  .poster:has(.answer[data-open="true"]) .cast { padding-top: 26px; }
   .say { font-size: 1.16em; max-width: 40em; }
   .say-line { display: none; }
   .say-bio { display: inline; }
@@ -290,7 +296,7 @@ html[data-listening] .poster::after { opacity: 0.35; transition: opacity 0.18s v
 }
 /* A short phone: a smaller photo, so the first lines stand above the question. */
 @media screen and (max-width: 820px) and (max-height: 700px) {
-  .poster { --photo: 104vw; --photo-end: 84vw; }
+  .poster { --photo: 104vw; --photo-end: 70vw; }
 }
 /* A tablet held upright: room for the roles on the first screen. */
 @media screen and (min-width: 600px) and (max-aspect-ratio: 6/5) {
@@ -320,7 +326,7 @@ html[data-view="poster"] .stops button { background: var(--on-signal); color: #f
 html[data-view="poster"] .stops button:active { translate: 0 2px; }
 /* On a large screen the band's ends stand under the ends of the name. */
 @media screen and (min-width: 1181px) {
-  html[data-view="poster"] .band { --u: min(1vw, max(10.4px, (100svh - 104px) / 54)); padding-inline: min(50vw - var(--u) * 47.2, max(40px, 50vw - 660px)); }
+  html[data-view="poster"] .band { --u: min(1vw, max(10.4px, (100svh - 104px) / 54)); padding-inline: calc(50vw - var(--u) * 47.2); }
 }
 /* The poster is never taller than the photo; the question takes what is left. */
 @media screen and (min-width: 821px) { html[data-view="poster"] .band { min-height: max(104px, calc(100svh - 62vw)); } }
@@ -436,12 +442,15 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
 .id h1 { font-weight: 500; font-size: clamp(34px, 3.6vw, 60px); line-height: 1.02; letter-spacing: -0.036em; }
 .id h1 span { display: inline-block; line-height: 1.07; }
 .id p { color: var(--ink-2); font-size: 1.08em; text-wrap: pretty; max-width: 40em; padding-top: 0.3em; }
-.id p.short strong { display: block; color: var(--ink); font-weight: 500; font-size: 1.3em; line-height: 1.3; letter-spacing: -0.018em; padding-bottom: 0.2em; }
+.id p strong { display: block; color: var(--ink); font-weight: 500; font-size: 1.3em; line-height: 1.3; letter-spacing: -0.018em; padding-bottom: 0.2em; }
 .id p.long { max-width: 62em; padding-top: 0.3em; }
 .id nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.2em 1.4em; }
 .id nav > * { padding: 0.35em 0; white-space: nowrap; }
 .pdf-link { display: inline-flex; align-items: center; gap: 0.45em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 html[data-view="five"] .id { grid-template-columns: auto 1fr; align-items: start; }
+/* Long texts get the room of the time bars, which the one minute has. */
+html[data-view="five"] :is(.row.axis, .row .time) { display: none; }
+@media screen and (min-width: 1101px) { html[data-view="five"] .row .time + .when { grid-column: 4; } html[data-view="five"] .row:has(> .time) .tell { grid-column: span 2; } }
 html[data-view="five"] .id nav { grid-column: 2; justify-content: flex-start; padding-top: 0.5em; }
 @media screen and (max-width: 959px) {
   .id { grid-template-columns: auto 1fr; }
@@ -519,7 +528,7 @@ html[data-view="one"] .cv section:has(> .row) + section:has(> .row) { border-bot
 .invite h3 { font-weight: 600; font-size: 1.2em; line-height: 1.3; letter-spacing: -0.015em; }
 .invite li p { color: var(--ink-2); line-height: 1.5; padding-top: 0.45em; text-wrap: pretty; }
 .invite-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2em 2.4em; }
-.invite-end > p:first-child { font-size: 1.25em; line-height: 1.4; text-wrap: balance; }
+.invite-ask { font-size: 1.25em; line-height: 1.4; text-wrap: balance; }
 .invite-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8em 1.8em; }
 .invite-links a { display: inline-block; font-weight: 600; text-decoration: none; background: var(--signal); color: var(--on-signal); border-radius: 3px; padding: 0.8em 1.6em; }
 .invite-links button { font-weight: 600; padding: 0.4em 0; border-bottom: 1.5px solid; }
@@ -534,6 +543,7 @@ html[data-view="one"] .activity h2 { padding: 0 0 0.85em; }
 .totals p { color: var(--ink-2); line-height: 1.35; }
 .totals strong { display: block; white-space: nowrap; color: var(--ink); font-weight: 500; font-size: 2.3em; line-height: 1.1; letter-spacing: -0.035em; padding-bottom: 0.1em; }
 .chart-name { font-weight: 600; }
+.chart-name span { display: inline-block; font-weight: 400; color: var(--ink-2); }
 .bars-by-week { display: flex; height: clamp(104px, 10.6vw, 250px); margin-top: 2.4em; border-bottom: 1px solid var(--ink); }
 .bars-by-week > span { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; }
 .bars-by-week i { height: var(--tall); width: min(24px, 62%); border-radius: 4px 4px 0 0; background: var(--ink); font-style: normal; }
@@ -568,9 +578,10 @@ html[data-view="one"] .activity h2 { padding: 0 0 0.85em; }
 }
 @media screen and (max-width: 820px) {
   .ten { padding: 24px var(--pad) 36px; }
-  .ten-text { font-size: clamp(33px, 10.2vw, 62px); }
-  .n { white-space: normal; }
+  .ten-text { font-size: clamp(26px, 8.2vw, 62px); line-height: 1.24; }
+  .n:has(> svg) { white-space: normal; }
   .ten-text :is([data-vt="drones"], [data-vt="banks"]) { display: inline; }
+  .n .n { white-space: nowrap; }
   .id, html[data-view="five"] .id { grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; }
   .id nav, html[data-view="five"] .id nav { grid-column: 1 / -1; justify-content: flex-start; padding-top: 10px; }
   .id > div { display: contents; }
@@ -606,6 +617,7 @@ html[data-view="one"] .activity h2 { padding: 0 0 0.85em; }
 .contact h2 { font-weight: 500; font-size: clamp(24px, 2.3vw, 38px); line-height: 1.2; letter-spacing: -0.026em; max-width: 24em; text-wrap: balance; }
 .contact h3 { font-weight: 500; font-size: 1.7em; line-height: 1.15; letter-spacing: -0.025em; padding: 0.8em 0 0.4em; }
 .contact svg { vertical-align: -0.1em; }
+.contact .invite-links { padding-top: 1.6em; }
 .contact-email { display: flex; align-items: center; gap: 12px; padding-top: 1.6em; font-size: clamp(19px, 1.6vw, 40px); }
 .contact-email > a { overflow-wrap: anywhere; }
 .copy-button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(239 234 224 / 45%); border-radius: 3px; flex: none; }

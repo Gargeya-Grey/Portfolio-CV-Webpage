@@ -131,11 +131,11 @@ export default function Cv() {
           <p className="short">
             <strong>I build <span data-vt="asks" className="whole">AI that asks</span> before it answers.</strong>
             AI engineer and founder, working around how people think. Started in{" "}
-            <span data-vt="stage" className="whole">theatre</span>. Open to consulting. Jaipur, India, working remotely.
+            <span className="n"><span data-vt="stage" className="whole">theatre</span>.</span> Open to consulting. Jaipur, India, working remotely.
           </p>
           <p className="long">
-            AI engineer and founder. I build AI systems for learning, assessment, and automation, combining research with product
-            engineering. I started in professional <span data-vt="stage" className="whole">theatre</span> before moving into AI, which is
+            <strong>I build <span data-vt="asks" className="whole">AI that asks</span> before it answers.</strong>
+            AI engineer and founder. I work on learning, assessment and automation, and I combine research with product engineering. I started in professional <span data-vt="stage" className="whole">theatre</span> before moving into AI, which is
             why I care so much about how a system speaks, listens and teaches. Jaipur, India, working remotely.
           </p>
         </div>
