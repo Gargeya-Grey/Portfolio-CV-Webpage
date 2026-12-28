@@ -6,20 +6,19 @@ Welcome to the repository for my personal brand and interactive digital CV. Buil
 ---
 
 ## ✨ Key Features & Design System
-* **Glass Hero, Warm Colours:** The original fluted columns, light, grain, and ambient motion remain the visual signature, now in warm paper and papaya.
-* **A Shared Personal Identity:** The CV uses the design system of [sgargeya.com](https://sgargeya.com): Instrument Sans, warm paper, papaya dots, the dot G mark, and a soft dark mode. See [DESIGN.md](DESIGN.md) for the design direction.
-* **Readable Career History:** A continuous experience chronology, a distinct current role, and compact academic records. The content remains readable without JavaScript.
-* **Evidence First:** Linked publication credits, Imperial research, and a scoped RVS automation result follow the introduction.
-* **Project Index:** Featured voice tools explain their practical use and the engineering contribution; publications lead the filterable index of research, code, and writing.
-* **Accessible Navigation and Contact:** A persistent section index, keyboard-accessible mobile dialog, reduced-motion support, direct email, and copy feedback.
-* **Print / Save PDF:** A separate print layout includes the complete CV even when the project index is filtered.
+* **A Poster That Opens Into a CV:** The first screen is a poster. "How long have you got?" offers 10 seconds, 1 minute or 5 minutes, and the page rearranges itself with one view transition.
+* **One Light:** The poster has house lights with a dimmer; the other views have a day and evening switch. Both move the same light. See [DESIGN.md](DESIGN.md).
+* **Evidence First:** Real dates on a time axis, linked publication credits, and numbers with their source.
+* **Works Without JavaScript:** The full text is in the HTML, for readers, search engines and paper.
+* **Accessible Navigation and Contact:** A native slider, a keyboard-accessible menu dialog, reduced-motion support, direct email, and copy feedback.
+* **Print / Save PDF:** The whole CV on three pages, from every view, even when the project index is filtered.
 
 ---
 
 ## 🛠️ Technology Stack
 * **Framework:** [Next.js 16](https://nextjs.org/) (React 19, App Router)
 * **Styling:** [Tailwind CSS 4.x](https://tailwindcss.com/) & PostCSS
-* **Animation:** [Framer Motion 12.x](https://www.framer.com/motion/)
+* **Animation:** CSS and the View Transitions API
 * **Icons:** [Lucide React](https://lucide.dev/)
 * **Deployment/Hosting:** Cloudflare Pages with [@opennextjs/cloudflare](https://github.com/opennextjs/opennextjs-cloudflare)
 
@@ -72,7 +71,7 @@ This project is configured to build and deploy to **Cloudflare Pages** using Ope
 ## 📂 Repository Structure
 ```
 ├── app/                  # Next.js App Router (Layouts, pages, globals.css)
-├── components/           # Custom React components (Hero, Ventures, Lab, Navigation)
+├── components/           # React components (Poster, Dial, Ten, Cv, Lab, Footer)
 ├── lib/                  # Data structures, project sequences, and helper scripts
 ├── profiles/             # Trackable markdown files for GitHub/LinkedIn bios
 ├── public/               # Static assets (logos, images, favicons)

@@ -2,9 +2,9 @@
 
 | Feature | File | Where |
 |---|---|---|
-| Header and navigation | [navigation.md](navigation.md) | Every view; the menu below 960px |
-| Hero and profile summary | [hero.md](hero.md) | `#bio` |
+| Poster and light | [poster.md](poster.md) | `#bio` or no hash |
+| Dial, views and menu | [dial.md](dial.md) | The orange band in every view |
 | Project filters | [project-filters.md](project-filters.md) | `#lab` |
-| Contact band | [contact.md](contact.md) | `#contact` |
+| Contact | [contact.md](contact.md) | `#contact` |
 
 Add a file here when a user-facing feature is added or changed, in the same four sections.

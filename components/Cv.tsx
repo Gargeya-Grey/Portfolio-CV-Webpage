@@ -1,0 +1,159 @@
+import type { CSSProperties } from "react";
+import { ArrowUpRight } from "lucide-react";
+import GoButton from "@/components/GoButton";
+import Lab from "@/components/Lab";
+import PrintButton from "@/components/PrintButton";
+import { dates, studies, work, type Entry, type YearMonth } from "@/lib/cv";
+import { projects } from "@/lib/data";
+import { SITE } from "@/lib/site";
+
+const entries = [...work, ...studies];
+const FIRST = Math.min(...entries.map((entry) => entry.start[0]));
+// The page is built once. An entry without an end runs to the edge of the axis, so it is right on any day.
+const COUNT = new Date().getFullYear() - FIRST + 1;
+const at = ([year, month]: YearMonth, wholeMonth: boolean) =>
+  ((year - FIRST + (month - (wholeMonth ? 0 : 1)) / 12) / COUNT) * 100;
+
+/** The entry's text, with the word that travels between the views marked. */
+function Text({ text, entry }: { text: string; entry: Entry }) {
+  const word = entry.fly?.words.find((candidate) => text.includes(candidate));
+  if (!entry.fly || !word) return text;
+  const [before, after] = text.split(word);
+  return <>{before}<b data-vt={entry.fly.id}>{word}</b>{after}</>;
+}
+
+function Row({ entry, index }: { entry: Entry; index: number }) {
+  const from = at(entry.start, false);
+  const to = entry.end ? at(entry.end, true) : 100;
+  const span = from > 50 ? { right: `${100 - to}%` } : { left: `${from}%` };
+  // Only words that the ten seconds also has travel on their own; the rest moves with its row.
+  const travels = ["edudojo", "evolve", "msc"].includes(entry.id) ? entry.id : undefined;
+  const [head, ...rest] = entry.name.split(",");
+
+  return (
+    <article
+      id={"experience-" + entry.id}
+      className="row"
+      data-vt={"row-" + entry.id}
+      data-vt-class="row"
+      style={{ "--late": `${(0.16 + index * 0.035).toFixed(3)}s` } as CSSProperties}
+    >
+      <div className="what">
+        <h3>
+          <span className={entry.fullName ? "short" : undefined}>
+            <span data-vt={travels}>{head}</span>{rest.length > 0 && "," + rest.join(",")}
+          </span>
+          {entry.fullName && <span className="long">{entry.fullName}</span>}
+        </h3>
+        <p className="as">
+          <span className={entry.fullRole ? "short" : undefined}>{entry.role}</span>
+          {entry.fullRole && <span className="long">{entry.fullRole}</span>}
+        </p>
+        <p className="as long">{entry.place}</p>
+      </div>
+      <div className="tell">
+        <p className="short"><Text text={entry.short} entry={entry} /></p>
+        <div className="long">
+          <p><Text text={entry.long.text} entry={entry} /></p>
+          {entry.long.points && (
+            <ul className="points">
+              {entry.long.points.map((point) => <li key={point}>{point}</li>)}
+            </ul>
+          )}
+          {entry.long.tags.length > 0 && (
+            <ul className="tags" aria-label={"Skills at " + entry.name}>
+              {entry.long.tags.map((tag) => <li key={tag}>{tag}</li>)}
+            </ul>
+          )}
+          {entry.link && (
+            <p>
+              <a href={entry.link.href} target="_blank" rel="noopener noreferrer">
+                {entry.link.label ?? entry.link.href.replace("https://", "")} <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </p>
+          )}
+        </div>
+      </div>
+      <div className="time">
+        <i className={entry.kind} style={{ left: `${from}%`, width: `${to - from}%` }} aria-hidden="true" />
+        <span className="when" style={span}>{dates(entry)}</span>
+      </div>
+    </article>
+  );
+}
+
+function Brief({ title, published }: { title: string; published: boolean }) {
+  return (
+    <div>
+      <h2>{title}</h2>
+      {projects.filter((project) => project.brief && !!project.publication === published).map((project) => (
+        <p key={project.href}>
+          <a href={project.href} target="_blank" rel="noopener noreferrer">{project.brief?.title}</a>.{" "}
+          <span>{project.brief?.line}</span>
+        </p>
+      ))}
+    </div>
+  );
+}
+
+/** One minute and five minutes: the same rows, with a short and a long text. Paper gets the long one. */
+export default function Cv() {
+  return (
+    <div className="cv" style={{ "--years": COUNT } as CSSProperties}>
+      <header className="id">
+        <span className="face" data-vt="face">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/gargeya-head.webp" alt="Gargeya Sharma, smiling" width={480} height={640} />
+        </span>
+        <div>
+          <h1 data-heading><span data-vt="name">{SITE.name}</span></h1>
+          <p className="short">
+            AI engineer and founder. I build <span data-vt="asks" className="whole">AI that asks</span> before it answers. Started in{" "}
+            <span data-vt="stage" className="whole">theatre</span>. Jaipur, India, working remotely.
+          </p>
+          <p className="long">
+            AI engineer and founder. I build AI systems for learning, assessment, and automation, combining research with product
+            engineering. I started in professional <span data-vt="stage" className="whole">theatre</span> before moving into AI, which is
+            why I care so much about how a system speaks, listens and teaches. Jaipur, India, working remotely.
+          </p>
+          <p className="paper-contact">
+            {SITE.email} · {[SITE.origin, SITE.website, SITE.linkedin, SITE.github].map((url) => url.replace("https://", "")).join(" · ")}
+          </p>
+        </div>
+        <nav className="no-print" aria-label="Links">
+          <a className="id-write" href={"mailto:" + SITE.email}>Write to me</a>
+          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={SITE.website} target="_blank" rel="me noopener noreferrer">sgargeya.com</a>
+          <PrintButton />
+        </nav>
+      </header>
+
+      <div className="row axis" aria-hidden="true">
+        <div className="key"><span><i className="work" />Work</span><span><i className="study" />Study</span></div>
+        <div />
+        <div className="time">
+          {Array.from({ length: COUNT }, (_, i) => (
+            <span key={i} style={{ left: `${(i / COUNT) * 100}%` }}>{FIRST + i}</span>
+          ))}
+        </div>
+      </div>
+
+      <section id="ventures" aria-labelledby="experience-heading">
+        <h2 id="experience-heading" className="section-title">Experience</h2>
+        {work.map((entry, index) => <Row key={entry.id} entry={entry} index={index} />)}
+      </section>
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading" className="section-title">Education</h2>
+        {studies.map((entry, index) => <Row key={entry.id} entry={entry} index={work.length + index} />)}
+      </section>
+
+      <div className="briefs">
+        <Brief title="Published" published />
+        <Brief title="Made, and open source" published={false} />
+        <p className="next"><GoButton to="five">Got five? Read all of it</GoButton></p>
+      </div>
+      <Lab />
+    </div>
+  );
+}

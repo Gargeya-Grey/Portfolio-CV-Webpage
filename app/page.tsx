@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
-import Ventures from "@/components/Ventures";
-import Education from "@/components/Education";
-import Lab from "@/components/Lab";
+import Poster from "@/components/Poster";
+import Dial from "@/components/Dial";
+import Ten from "@/components/Ten";
+import Cv from "@/components/Cv";
 import Footer from "@/components/Footer";
-import ProfileSummary from "@/components/ProfileSummary";
+import Menu from "@/components/Menu";
+import { viewInitScript } from "@/lib/view";
 import { profileStructuredData } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -24,6 +25,8 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      {/* First, so the right view is chosen before anything below is painted. */}
+      <script dangerouslySetInnerHTML={{ __html: viewInitScript }} />
       <script
         id="profile-structured-data"
         type="application/ld+json"
@@ -32,13 +35,13 @@ export default function Home() {
         }}
       />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
-        <ProfileSummary />
-        <Ventures />
-        <Education />
-        <Lab />
+        <Poster />
+        <Dial />
+        <Ten />
+        <Cv />
       </main>
       <Footer />
+      <Menu />
     </>
   );
 }

@@ -1,0 +1,205 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import Dimmer from "@/components/Dimmer";
+import { MenuButton } from "@/components/Menu";
+import { studies, work, years } from "@/lib/cv";
+import { getLight, subscribeToLight } from "@/lib/light";
+import { SITE } from "@/lib/site";
+
+const BIO =
+  "I build AI systems for learning, assessment and automation. I started in theatre, which is why I care so much about how a system speaks, listens and teaches.";
+
+const cast = [...work, ...studies].flatMap((entry) =>
+  entry.poster
+    ? [{
+        id: entry.id,
+        name: entry.poster.name ?? entry.name,
+        role: entry.poster.role ?? entry.role,
+        years: years(entry),
+        line: entry.poster.line,
+      }]
+    : [],
+);
+
+// The same line as the phone layout of the poster in globals.css.
+const WIDE = "(min-width: 821px) and (min-aspect-ratio: 6/5)";
+
+/** The first screen: name, photo, roles, and one light that is a disc by day and a beam in the evening. */
+export default function Poster() {
+  const stage = useRef<HTMLElement>(null);
+  const beam = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const rows = useRef<(HTMLButtonElement | null)[]>([]);
+  const [shown, setShown] = useState<number | null>(null);
+  const [held, setHeld] = useState<number | null>(null);
+
+  // The beam swings to the line that is being read.
+  useEffect(() => {
+    const el = stage.current;
+    const light = beam.current;
+    const name = title.current;
+    if (!el || !light || !name) return;
+
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const wide = window.matchMedia(WIDE);
+    const now = { angle: 0, width: 1, x: 0, pool: 1 };
+    const goal = { ...now };
+    let frame = 0;
+
+    const paint = () => {
+      el.style.setProperty("--angle", `${now.angle}deg`);
+      el.style.setProperty("--beam-width", String(now.width));
+      el.style.setProperty("--light-x", `${now.x}px`);
+      el.style.setProperty("--pool", String(now.pool));
+      el.style.setProperty("--photo-light", String(getLight() < 50 ? 0.42 + now.pool * 0.58 : 1));
+    };
+    const step = () => {
+      let left = 0;
+      for (const key of ["angle", "width", "x", "pool"] as const) {
+        const gap = goal[key] - now[key];
+        now[key] += gap * 0.13;
+        left = Math.max(left, Math.abs(gap));
+      }
+      paint();
+      frame = left > 0.01 ? requestAnimationFrame(step) : 0;
+    };
+    const aim = (jump: boolean) => {
+      const box = el.getBoundingClientRect();
+      if (!box.width) return; // another view is open
+      const row = shown === null ? null : rows.current[shown];
+      const top = light.offsetTop;
+      const centre = light.offsetLeft + light.offsetWidth / 2;
+      let x = centre;
+      let y = box.height / 2;
+      goal.width = 1;
+      goal.pool = 1;
+      if (row && wide.matches) {
+        const r = row.getBoundingClientRect();
+        x = r.left + r.width * 0.42 - box.left;
+        y = r.top + r.height / 2 - box.top;
+        goal.width = 0.52;
+        goal.pool = 0.5;
+      }
+      goal.angle = (Math.atan2(centre - x, y - top) * 180) / Math.PI;
+      const middle = name.offsetTop + name.offsetHeight / 2;
+      goal.x = centre - Math.tan((goal.angle * Math.PI) / 180) * (middle - top) - (name.getBoundingClientRect().left - box.left);
+      cancelAnimationFrame(frame);
+      if (jump || still.matches) {
+        Object.assign(now, goal);
+        paint();
+      } else frame = requestAnimationFrame(step);
+    };
+
+    // Start from where the beam is now, not from the middle.
+    const read = (key: string, fallback: number) => parseFloat(el.style.getPropertyValue(key)) || fallback;
+    Object.assign(now, { angle: read("--angle", 0), width: read("--beam-width", 1), x: read("--light-x", 0), pool: read("--pool", 1) });
+    aim(now.x === 0);
+
+    const size = new ResizeObserver(() => aim(true));
+    size.observe(el);
+    const stop = subscribeToLight(paint);
+    return () => {
+      size.disconnect();
+      stop();
+      cancelAnimationFrame(frame);
+    };
+  }, [shown]);
+
+  useEffect(() => {
+    if (shown === null) return;
+    const release = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setHeld(null);
+      setShown(null);
+    };
+    window.addEventListener("keydown", release);
+    return () => window.removeEventListener("keydown", release);
+  }, [shown]);
+
+  function press(index: number, mouse: boolean) {
+    // A mouse has opened the line before it presses; a finger or a key opens and closes it.
+    const next = (mouse ? held : shown) === index ? null : index;
+    setHeld(next);
+    // On a wide screen the mouse is still on the line, so it stays open.
+    setShown(mouse && window.matchMedia(WIDE).matches ? index : next);
+  }
+
+  return (
+    <section id="bio" className="poster" ref={stage} aria-label="Introduction">
+      <div className="disc" aria-hidden="true" />
+      <div className="beam" ref={beam} aria-hidden="true" />
+      <div className="pool" aria-hidden="true" />
+
+      <div className="bar">
+        <Dimmer />
+        <nav aria-label="Profiles">
+          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a className="write" href={"mailto:" + SITE.email}>Write to me</a>
+          <MenuButton />
+        </nav>
+      </div>
+
+      <h1 ref={title} data-heading data-vt="name">
+        <span>Gargeya</span> <span>Sharma</span>
+      </h1>
+      {/* A plain img: Cloudflare serves the ready-made sizes, and React preloads it from here. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className="him"
+        data-vt="face"
+        src="/img/gargeya.webp"
+        srcSet="/img/gargeya-640.webp 640w, /img/gargeya.webp 1128w"
+        sizes="(max-width: 820px) 93vw, (max-aspect-ratio: 6/5) 93vw, 46vw"
+        width={1128}
+        height={1504}
+        fetchPriority="high"
+        alt="Gargeya Sharma, smiling, in a dark hoodie with a camera round his neck"
+      />
+
+      <div className="line">
+        <p className="say" key={shown ?? "bio"} data-moved={shown !== null}>
+          <span className="say-line">{shown === null ? BIO : cast[shown].line}</span>
+          <span className="say-bio">{BIO}</span>
+        </p>
+        <p className="at">Jaipur, India. Working remotely.</p>
+      </div>
+
+      <div
+        className="cast"
+        onPointerLeave={(event) => event.pointerType === "mouse" && setShown(held)}
+        onBlur={(event) => event.currentTarget.contains(event.relatedTarget) || setShown(held)}
+      >
+        <h2>Roles and training, latest first</h2>
+        <ul>
+          {cast.map((entry, index) => (
+            <li key={entry.id}>
+              <button
+                type="button"
+                className="part"
+                ref={(node) => {
+                  rows.current[index] = node;
+                }}
+                aria-expanded={shown === index}
+                aria-describedby={shown === index ? "part-line-" + entry.id : undefined}
+                onPointerEnter={(event) => event.pointerType === "mouse" && setShown(index)}
+                onFocus={(event) => event.currentTarget.matches(":focus-visible") && setShown(index)}
+                onClick={(event) => press(index, (event.nativeEvent as PointerEvent).pointerType === "mouse")}
+              >
+                <b>{entry.name}</b>
+                <span>{entry.years}</span>
+                <i>{entry.role}</i>
+              </button>
+              <p id={"part-line-" + entry.id} className="part-line">{entry.line}</p>
+            </li>
+          ))}
+        </ul>
+        <a className="more" href="#five-minutes">
+          Read all of it <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  );
+}

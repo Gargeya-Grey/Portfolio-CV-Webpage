@@ -17,7 +17,7 @@ export const SEO = {
 const personId = `${SITE.origin}/#person`;
 
 // Describe the same profile and credited publications that visitors can read.
-// Do not use the logo or social banner as a Person profile photograph.
+// The Person picture is the photograph; never the logo or the social banner.
 export const profileStructuredData = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -32,6 +32,7 @@ export const profileStructuredData = {
     name: SITE.name,
     url: SITE.origin,
     description: "AI engineer, founder, and theatre artist building AI systems for learning, assessment, and automation.",
+    image: `${SITE.origin}/img/gargeya.webp`,
     jobTitle: "Founder & Chief Architect",
     worksFor: {
       "@type": "Organization",

@@ -1,0 +1,359 @@
+// Drives the built CV in a real browser and takes the pictures. Usage:
+//   node .agents/skills/verify-cv/check.mjs <empty folder for pictures> [url]
+// Playwright is not a dependency of the site: PLAYWRIGHT is the path of an installed copy.
+import { createRequire } from "node:module";
+import { mkdirSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(
+  process.env.PLAYWRIGHT ??
+    `${homedir()}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright`,
+);
+const out = process.argv[2];
+const url = process.argv[3] ?? "http://localhost:3108/";
+mkdirSync(out, { recursive: true });
+
+let failed = 0;
+const check = (name, ok, seen = "") => {
+  if (!ok) failed++;
+  if (!ok || process.env.VERBOSE) console.log(ok ? "pass" : "FAIL", name, ok ? "" : JSON.stringify(seen));
+};
+const browser = await chromium.launch({ channel: "msedge" });
+const open = async (width, height, scheme, options = {}, hash = "") => {
+  const context = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, ...options });
+  const page = await context.newPage();
+  page.on("pageerror", (e) => check(`${width} ${scheme} no page error`, false, e.message));
+  page.on("console", (m) => m.type() === "error" && check(`${width} ${scheme} no console error`, false, m.text()));
+  await page.goto(url + hash, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(500);
+  return page;
+};
+const view = (page) => page.evaluate(() => document.documentElement.dataset.view);
+const stop = (page, name) => page.locator(".stops").getByRole("button", { name, exact: true });
+
+/** Contrast of every visible text, and anything wider than the page. */
+const audit = () => {
+  const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const rgba = (s) => { c.clearRect(0, 0, 1, 1); c.fillStyle = s; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const lum = (v) => { const f = v.slice(0, 3).map((x) => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+  const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
+  const faint = [];
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const text = texts.currentNode.textContent.trim(), el = texts.currentNode.parentElement;
+    if (!text || !el.checkVisibility() || el.closest("script,style,.sr-only,.skip-link")) continue;
+    const style = getComputedStyle(el), stack = [];
+    for (let x = el; x; x = x.parentElement) { const g = rgba(getComputedStyle(x).backgroundColor); if (g[3] > 0) stack.push(g); if (g[3] === 1) break; }
+    let ground = [255, 255, 255, 1];
+    for (const g of stack.reverse()) ground = over(g, ground);
+    const ink = rgba(style.color);
+    if (ink[3] === 0) continue; // the poster's name is a gradient; look at the picture
+    const a = lum(over(ink, ground)), b = lum(ground), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    if (ratio < (parseFloat(style.fontSize) >= 24 ? 3 : 4.5)) faint.push([text.slice(0, 30), +ratio.toFixed(2)]);
+  }
+  const wide = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility() && !e.closest(".poster .beam,.poster .pool,.poster .disc,.him,svg,.skip-link,.sr-only") && (e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)).map((e) => e.className || e.tagName);
+  return { faint: faint.slice(0, 6), wide: wide.slice(0, 6), scroll: document.documentElement.scrollWidth - innerWidth };
+};
+
+const looks = async (width, height, scheme) => {
+  const page = await open(width, height, scheme, { reducedMotion: "reduce" });
+  const name = `${width}x${height}-${scheme}`;
+  for (const [id, label] of [["poster"], ["ten", "10 seconds"], ["one", "1 minute"], ["five", "5 minutes"]]) {
+    if (label) await stop(page, label).click();
+    check(`${name} ${id} opens`, (await view(page)) === id, await view(page));
+    await page.waitForTimeout(250);
+    const seen = await page.evaluate(audit);
+    check(`${name} ${id} contrast`, seen.faint.length === 0, seen.faint);
+    check(`${name} ${id} nothing over the edge`, seen.wide.length === 0 && seen.scroll <= 0, seen);
+    if (id === "poster") {
+      const fit = await page.evaluate(() => {
+        const box = (s) => document.querySelector(s).getBoundingClientRect();
+        const band = box(".band"), list = box(".cast ul"), buttons = [...document.querySelectorAll(".stops button")].map((b) => b.getBoundingClientRect());
+        return { dial: buttons.every((b) => b.top >= 0 && b.bottom <= innerHeight), gap: band.top - list.bottom, wide: innerWidth > 820 && innerWidth / innerHeight > 1.2, overlap: box(".dimmer").right - box(".bar nav").left };
+      });
+      check(`${name} the question is on the first screen`, fit.dial, fit);
+      check(`${name} the list is above the band`, !fit.wide || innerHeightOk(height) || fit.gap >= 0, fit);
+      check(`${name} links or the menu, not both`, await page.evaluate(() => document.querySelector('.bar .menu-trigger').checkVisibility() !== document.querySelector('.bar nav a').checkVisibility()));
+      check(`${name} the bar has room`, fit.overlap <= 0, fit);
+    }
+    await page.screenshot({ path: `${out}/${name}-${id}.png` });
+    if (id === "five" && width !== 1024) await page.screenshot({ path: `${out}/${name}-five-all.png`, fullPage: true });
+  }
+  await page.context().close();
+};
+const steady = async () => {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    const context = await browser.newContext({ viewport: { width, height } });
+    const page = await context.newPage();
+    await page.addInitScript(() => { window.__shift = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__shift += e.value; }).observe({ type: "layout-shift", buffered: true }); });
+    await page.goto(url, { waitUntil: "load" });
+    await page.waitForTimeout(1500);
+    const shift = await page.evaluate(() => window.__shift);
+    check(`${width} nothing jumps while loading`, shift < 0.02, shift);
+    await context.close();
+  }
+};
+const innerHeightOk = (height) => height < 600; // very low windows scroll
+
+const half = async () => {
+  const page = await open(1440, 900, "light", { reducedMotion: "reduce" });
+  for (const level of [49, 50, 30, 70]) {
+    await page.locator(".dimmer input").fill(String(level));
+    const seen = await page.evaluate(audit);
+    check(`dimmer ${level} contrast`, seen.faint.length === 0, seen.faint);
+    await page.screenshot({ path: `${out}/dimmer-${level}.png` });
+  }
+  await stop(page, "5 minutes").click();
+  const seen = await page.evaluate(audit);
+  check("dimmer 70, five minutes contrast", seen.faint.length === 0, seen.faint);
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  check("the switch takes over from the dimmer", await page.evaluate(() => document.documentElement.classList.contains("dark") && !document.documentElement.style.getPropertyValue("--lx") && localStorage.theme === "dark"));
+  await page.reload();
+  check("the light is remembered", await page.evaluate(() => document.documentElement.classList.contains("dark")));
+  await page.context().close();
+};
+
+/** The beam is a picture under the list, so read the real pixels behind each line. */
+const beam = async () => {
+  const page = await open(1440, 900, "dark", { reducedMotion: "reduce" });
+  for (const level of [0, 25, 49]) {
+    await page.locator(".dimmer input").fill(String(level));
+    for (let row = 0; row < 5; row++) {
+      await page.locator(".part").nth(row).hover();
+      await page.waitForTimeout(450);
+      const lines = await page.evaluate(() => [...document.querySelectorAll(".part :is(b, span, i)")].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent, ink: getComputedStyle(e).color, box: [r.x, r.y, r.width, r.height].map(Math.round) }; }));
+      const hide = await page.addStyleTag({ content: ".cast * { color: transparent !important; transition: none !important }" });
+      const shot = (await page.screenshot()).toString("base64");
+      await hide.evaluate((e) => e.remove());
+      const low = await page.evaluate(async ({ lines, shot }) => {
+        const image = await createImageBitmap(await (await fetch("data:image/png;base64," + shot)).blob());
+        const c = new OffscreenCanvas(image.width, image.height).getContext("2d", { willReadFrequently: true });
+        c.drawImage(image, 0, 0);
+        const lum = (d, i) => [0.2126, 0.7152, 0.0722].reduce((sum, k, n) => { const x = d[i + n] / 255; return sum + k * (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); }, 0);
+        const one = new OffscreenCanvas(1, 1).getContext("2d");
+        return lines.map(({ text, ink, box }) => {
+          one.fillStyle = ink; one.fillRect(0, 0, 1, 1);
+          const a = lum(one.getImageData(0, 0, 1, 1).data, 0), d = c.getImageData(...box).data;
+          let least = 21;
+          for (let i = 0; i < d.length; i += 4) { const b = lum(d, i); least = Math.min(least, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)); }
+          return [text, +least.toFixed(2)];
+        }).filter(([, ratio]) => ratio < 4.5);
+      }, { lines, shot });
+      check(`dimmer ${level}, beam on role ${row + 1}`, low.length === 0, low);
+    }
+  }
+  await page.context().close();
+};
+
+/** Ways in that do not run the script that picks the view, and keys that belong to the browser. */
+const ways = async () => {
+  const lost = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage();
+  await lost.goto(url + "no-such-page");
+  await lost.getByRole("link", { name: "Return to the CV" }).click();
+  await lost.waitForTimeout(600);
+  check("the 404 page leads to the poster", (await view(lost)) === "poster" && (await lost.evaluate(() => scrollY)) === 0, await view(lost));
+  await lost.context().close();
+
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "dark" });
+  const later = await context.newPage();
+  later.on("pageerror", (e) => check("next year, no page error", false, e.message.slice(0, 200)));
+  await later.clock.setFixedTime(new Date("2031-01-02T10:00:00Z"));
+  await later.goto(url + "#one-minute");
+  await later.waitForTimeout(600);
+  check("next year the page still opens", (await view(later)) === "one" && (await later.evaluate(() => document.documentElement.classList.contains("dark"))), await view(later));
+  await context.close();
+
+  const page = await open(1440, 900, "light", { reducedMotion: "reduce" });
+  await stop(page, "5 minutes").click();
+  await page.locator(".skip-link").focus();
+  await page.keyboard.press("Enter");
+  check("the skip link reaches the heading and keeps the address", page.url().endsWith("#five-minutes") && (await page.evaluate(() => document.activeElement.tagName)) === "H1", page.url());
+  await page.locator("#dial").focus();
+  await page.keyboard.press("Alt+ArrowLeft");
+  await page.waitForTimeout(300);
+  check("Alt and left is Back, not the dial", (await view(page)) === "poster", await view(page));
+  await page.context().close();
+
+  // The roles: a finger and a key both open and close them, and leaving the list closes them.
+  const tablet = await open(1024, 768, "light", { reducedMotion: "reduce", hasTouch: true });
+  const openRoles = (p) => p.locator('.part[aria-expanded="true"]').count();
+  await tablet.locator(".part").first().tap();
+  const one = await openRoles(tablet);
+  await tablet.locator(".part").first().tap();
+  check("a tap opens a role, the next tap closes it", one === 1 && (await openRoles(tablet)) === 0, one);
+  await tablet.locator(".part").last().focus();
+  await tablet.keyboard.press("Tab");
+  await tablet.keyboard.press("Shift+Tab");
+  const reached = await openRoles(tablet);
+  await tablet.locator(".stops button").first().focus();
+  check("leaving the list closes the role", (await openRoles(tablet)) === 0, reached);
+  await tablet.context().close();
+
+  // Pressed and not moved: the dial keeps whole steps.
+  const still = await open(1440, 900, "light", { reducedMotion: "reduce", forcedColors: "active" }, "#one-minute");
+  const knob = await still.locator("#dial").boundingBox();
+  await still.mouse.click(knob.x + knob.width / 2, knob.y + knob.height / 2);
+  await still.waitForTimeout(200);
+  check("the dial keeps whole steps", (await still.locator("#dial").getAttribute("step")) === "1");
+  await still.screenshot({ path: `${out}/high-contrast-one.png` });
+  await still.goto(url + "#bio");
+  await still.waitForTimeout(300);
+  await still.screenshot({ path: `${out}/high-contrast-poster.png` });
+  await still.context().close();
+
+  const phone = await open(390, 844, "light", { reducedMotion: "reduce" });
+  for (let i = 0; i < 12; i++) {
+    await phone.keyboard.press("Tab");
+    const under = await phone.evaluate(() => {
+      const e = document.activeElement;
+      return e.closest(".cast") && e.getBoundingClientRect().bottom > document.querySelector(".band").getBoundingClientRect().top + 1 && e.textContent;
+    });
+    check("the band does not cover the focus", !under, under);
+  }
+  await phone.context().close();
+};
+
+const links = async () => {
+  const page = await open(1440, 900, "light", { reducedMotion: "reduce" });
+  const top = (id) => page.evaluate((x) => Math.round(document.getElementById(x).getBoundingClientRect().top), id);
+  for (const id of ["ventures", "education", "lab", "contact", "experience-rvs", "experience-imperial"]) {
+    await page.goto("about:blank");
+    await page.goto(url + "#" + id);
+    await page.waitForTimeout(350);
+    const at = await top(id);
+    check(`old link #${id}`, (await view(page)) === "five" && at > 120 && at < (id === "contact" ? 900 : 260), [await view(page), at]);
+  }
+  await page.goto("about:blank");
+  await page.goto(url + "#bio");
+  check("old link #bio", (await view(page)) === "poster");
+  await stop(page, "10 seconds").click();
+  await stop(page, "1 minute").click();
+  check("the address follows", page.url().endsWith("#one-minute"), page.url());
+  await page.goBack();
+  await page.waitForTimeout(200);
+  check("Back returns to the poster", (await view(page)) === "poster", await view(page));
+  await page.goForward();
+  await page.waitForTimeout(200);
+  check("Forward returns to the minute", (await view(page)) === "one", await view(page));
+  await stop(page, "5 minutes").click();
+  await page.locator(".sections").getByRole("link", { name: "Education" }).click();
+  await page.waitForTimeout(300);
+  check("the section is marked", (await page.locator(".sections [aria-current]").textContent()) === "Education");
+  await page.getByRole("link", { name: "Back to the poster" }).first().click();
+  await page.waitForTimeout(200);
+  check("the mark leads to the poster", (await view(page)) === "poster" && (await page.evaluate(() => scrollY)) === 0);
+  await page.goBack();
+  await page.waitForTimeout(300);
+  check("Back from the poster returns to the section", (await view(page)) === "five", await view(page));
+  for (const [name, count] of [["Research", 3], ["Writing", 1], ["Code & tools", 10], ["All work", 14]]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    const seen = await page.locator(".project-row:visible").count();
+    check(`filter ${name}`, seen === count && (await page.locator(".project-count").textContent()).startsWith(String(count)), seen);
+  }
+  await page.context().close();
+};
+
+const keyboard = async () => {
+  const page = await open(1440, 900, "light");
+  await stop(page, "10 seconds").focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(900);
+  check("the pressed button keeps the focus", (await page.evaluate(() => document.activeElement.textContent)) === "10 seconds");
+  await page.locator("#dial").focus();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(900);
+  check("arrow moves one stop", (await view(page)) === "one");
+  await page.keyboard.press("End");
+  await page.waitForTimeout(900);
+  check("End is five minutes", (await view(page)) === "five" && (await page.locator("#dial").getAttribute("aria-valuetext")) === "5 minutes");
+  await page.keyboard.press("Home");
+  await page.waitForTimeout(900);
+  await page.getByRole("button", { name: "Got a minute? Read on" }).focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(900);
+  check("a control that leaves hands the focus to the heading", (await page.evaluate(() => document.activeElement.tagName)) === "H1");
+  // Drag the knob
+  const box = await page.locator("#dial").boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.9, box.y + box.height / 2, { steps: 12 });
+  await page.mouse.up();
+  await page.waitForTimeout(1000);
+  check("dragging picks and the knob settles", (await view(page)) === "five" && (await page.locator("#dial").inputValue()) === "2", await page.locator("#dial").inputValue());
+  await page.context().close();
+
+  const phone = await open(390, 844, "light");
+  await phone.getByRole("button", { name: "Open navigation" }).click();
+  const inside = () => phone.evaluate(() => !!document.activeElement.closest("dialog"));
+  for (let i = 0; i < 12; i++) { await phone.keyboard.press("Tab"); if (!(await inside())) check("the menu keeps the focus", false, i); }
+  await phone.keyboard.press("Escape");
+  check("Escape closes the menu and gives the focus back", await phone.evaluate(() => !document.querySelector("dialog").open && document.activeElement.getAttribute("aria-label") === "Open navigation"));
+  await phone.getByRole("button", { name: "Open navigation" }).click();
+  await phone.screenshot({ path: `${out}/menu-390.png` });
+  await phone.getByRole("dialog").getByRole("link", { name: "Projects" }).click();
+  await phone.waitForTimeout(1000);
+  const top = await phone.evaluate(() => document.getElementById("lab").getBoundingClientRect().top);
+  check("the menu opens the projects", (await view(phone)) === "five" && top > 90 && top < 220, [await view(phone), top]);
+  check("the focus is in the page", await phone.evaluate(() => document.activeElement !== document.body && document.activeElement.checkVisibility()));
+  await phone.context().close();
+};
+
+const moves = async () => {
+  const page = await open(1440, 900, "light");
+  await stop(page, "1 minute").click();
+  await page.waitForTimeout(260);
+  await page.screenshot({ path: `${out}/move-poster-to-one.png` });
+  await page.waitForTimeout(900);
+  const clean = () => page.evaluate(() => !document.documentElement.dataset.move && ![...document.querySelectorAll("[data-vt]")].some((e) => e.style.viewTransitionName));
+  check("no names are left after a move", await clean());
+  // The dial inside the wipe, and the wipe inside the dial
+  await page.getByRole("button", { name: /Switch to/ }).click();
+  await page.waitForTimeout(150);
+  await stop(page, "5 minutes").click();
+  await page.waitForTimeout(120);
+  await page.getByRole("button", { name: /Switch to/ }).click();
+  await stop(page, "10 seconds").click();
+  await page.waitForTimeout(1200);
+  check("both controls pressed quickly", (await view(page)) === "ten" && (await page.evaluate(() => !document.documentElement.classList.contains("dark"))) && (await clean()), await view(page));
+  for (const label of ["1 minute", "5 minutes", "10 seconds", "5 minutes"]) await stop(page, label).click({ noWaitAfter: true });
+  await page.waitForTimeout(1200);
+  check("four quick picks end on the last", (await view(page)) === "five" && (await clean()), await view(page));
+  await page.getByRole("button", { name: /Switch to/ }).click();
+  await page.waitForTimeout(330);
+  await page.screenshot({ path: `${out}/move-wipe.png` });
+  await page.context().close();
+};
+
+const paper = async () => {
+  const page = await open(1440, 900, "dark", { reducedMotion: "reduce" });
+  await page.locator(".dimmer input").fill("30");
+  await page.pdf({ path: `${out}/from-poster.pdf`, preferCSSPageSize: true });
+  await stop(page, "5 minutes").click();
+  await page.getByRole("button", { name: "Writing", exact: true }).click();
+  await page.pdf({ path: `${out}/from-five-filtered.pdf`, preferCSSPageSize: true });
+  await page.context().close();
+  for (const name of ["from-poster", "from-five-filtered"]) {
+    const sheets = readFileSync(`${out}/${name}.pdf`, "latin1").match(/\/Type\s*\/Page\b/g)?.length;
+    check(`${name} prints on three pages`, sheets === 3, sheets);
+  }
+  const bare = await open(390, 844, "light", { javaScriptEnabled: false });
+  {
+    const text = await bare.locator("body").innerText();
+    check("without JavaScript the whole text is there", ["Parishkar", "DataCleanOpenEnv", "contact@sgargeya.com", "8.77"].every((t) => text.includes(t)) && !text.includes("How long"));
+    check("without JavaScript there are no dead buttons", (await bare.locator("button:visible:not(.part)").allTextContents()).length === 0, await bare.locator("button:visible:not(.part)").allTextContents());
+    await bare.screenshot({ path: `${out}/no-js.png` });
+    await bare.context().close();
+  }
+};
+
+const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [900, 600], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [360, 640], [320, 568]];
+const jobs = [steady, half, beam, ways, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
+const queue = [...jobs];
+await Promise.all(Array.from({ length: 5 }, async () => {
+  for (let job = queue.shift(); job; job = queue.shift()) await job().catch((e) => check("ran to the end", false, e.message.slice(0, 400)));
+}));
+await browser.close();
+console.log(failed ? `${failed} failed` : "all passed");
+process.exit(failed ? 1 : 0);
