@@ -207,8 +207,8 @@ html[data-view="poster"] .band-top { margin-left: auto; }
 html:not([data-view="poster"]) .cue-field, .cue-field.in-stage { display: none; }
 
 /* His answer takes the place of the introduction. */
-.answer { display: none; }
-.answer[data-open="true"] { display: block; }
+/* Empty it stays in the page, so that a screen reader hears the first answer arrive. */
+.answer[data-open="false"]:not(:empty) { display: none; }
 .say[data-cue="true"]:not([data-moved="true"]) { display: none; }
 .asked { color: var(--ink-2); line-height: 1.35; margin-bottom: 0.7em; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .says { font-size: 1.5em; line-height: 1.25; font-weight: 500; letter-spacing: -0.018em; text-wrap: pretty; }
@@ -429,8 +429,6 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
 .face { display: inline-block; overflow: clip; background: var(--sage); vertical-align: -0.1em; height: 0.86em; width: 1.16em; border-radius: 0.2em; }
 .face picture { display: contents; }
 .face img { display: block; width: 100%; height: auto; translate: 0 -4%; }
-.up { transform-origin: 50% 30px; }
-.dn { transform-origin: 50% 34px; }
 .next { display: flex; flex-wrap: wrap; gap: 0.6em 2em; padding-top: 1.6em; }
 .next { align-items: center; }
 .next > * { font-weight: 600; padding: 0.4em 0; border-bottom: 2px solid; text-decoration: none; }

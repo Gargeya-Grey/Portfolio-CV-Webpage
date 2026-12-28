@@ -23,7 +23,7 @@ type Reply = {
 const REPLIES = {
   // Before any fun.
   crisis: {
-    hears: "suicide, suicidal, kill myself, killing myself, end my life, want to die, wanna die, hurt myself, self harm, marna chahta, marna chahti",
+    hears: "", // inDanger() below
     says: "That matters more than anything here. Please talk to somebody now. This page lists free helplines in your country.",
     light: 100,
     next: { label: "Find a helpline", href: "https://findahelpline.com" },
@@ -32,6 +32,7 @@ const REPLIES = {
   lights_up: { hears: "lights up, lights on, lights back on, light on, light mode, day mode, turn on the light*, switch on the light*, brighter, too dark, so dark, can’t see", light: 100, says: "Up they go. You only had to ask.", next: { label: "Read it in one minute", href: "#one-minute" } },
   lights_down: { hears: "lights down, lights off, lights out, light off, dark mode, night mode, turn off the light*, switch off the light*, turn down the light*, darker, dimmer, too bright, so bright, blackout", says: "Going dark. Mind the cables.", next: { label: "Read it in one minute", href: "#one-minute" } },
   secret: { hears: "how does this work, how does it work, how do you do this, how did you do this, how did you do that, how did you build this, how did you make this, how is this done, how do the lights, is this chatgpt, is this ai, what is this, what model, which model", says: "A stagehand never tells. Ask me when we speak.", next: write },
+  human: { hears: "am i talking to a bot, is this a bot, are you real, are you human, are you a bot, are you a robot, real person, are you an ai", says: "I am real, and I wrote every reply here. An AI only picks which one you get.", next: write },
   // The clock.
   hurry: { hears: "ten seconds, 10 seconds, few seconds, no time, not much time, in a hurry, in a rush, busy, quick, quickly, tldr, tl dr, be brief, short version, summary, jaldi, time nahi*", says: "Say no more. Ten seconds, then you are free.", next: { label: "Read the ten seconds", href: "#ten-seconds" } },
   resume: { hears: "resume, résumé, pdf, cv, ats, recruiter*, recruitment, headhunter*, talent acquisition, human resources, hr, shortlist*, screening, candidate*", says: "You read more of these than anyone should. Here is the tidy one, ready to forward.", lit: ["edudojo", "rvs"], next: { label: "Download the PDF", href: PDF } },
@@ -70,7 +71,6 @@ const REPLIES = {
   bored: { hears: "bored, boring, boredom, nothing to do, procrastinat*, killing time, entertain me, surprise me, bore ho*, timepass", says: "Then play with me. Tell the lights to go up. Or say you are hungry.", next: wall("Or see what I play with") },
   life: { hears: "meaning of life, purpose of life, why are we here, god, universe, philosophy, 42", says: "I build AI that would ask you the same question.", lit: ["edudojo"], next: job("edudojo", "See how it asks") },
   future: { hears: "take my job, take our jobs, replace me, replace us, replace humans, future of ai, end of the world, agi, afraid of ai, scared of ai, artificial intelligence, ai", says: "I would rather have an AI that asks than one that answers. Your thinking should stay yours.", lit: ["edudojo"], next: job("edudojo", "See one that asks") },
-  human: { hears: "are you real, are you human, are you a bot, are you a robot, real person, are you an ai", says: "Real person. Only the portrait is a print.", next: write },
   friend: { hears: "your mum, your mom, your mother, your brother, your sister, your cousin, old friend, your friend, remember me, know you, we met, bhai, yaar, dost", says: "You know me already, so you know the good stories. Please keep them.", next: write },
   who: { hears: "who are you, about you, about yourself, your story, introduce yourself, what do you do, tell me more, kaun ho, kya karte", says: "Theatre first, then AI. I turn it into tools people use.", next: { label: "Read it in ten seconds", href: "#ten-seconds" } },
   looking: { hears: "curious, curiosity, just looking, just browsing, looking around, browsing, exploring, snooping, stalking, no idea, don’t know, not sure, dunno, idk, nothing, no reason, by accident, lost, aise hi", says: "The best visitors never have a reason. Have a wander.", next: wall("Start with the odd things") },
@@ -106,8 +106,31 @@ function isMash(words: string) {
   return letters.every((word) => /^(.{1,4})\1+$/u.test(word) || /(?:qwe|asdf|sdfg|dfgh|fghj|ghjk|hjkl|zxcv)/.test(word) || (/^[a-z]{5,}$/.test(word) && !/[aeiouy]/.test(word)));
 }
 
+/** Words of somebody who may be in danger, after spelling is levelled: small letters, no apostrophes, single spaces.
+ *  A false alarm costs a kind answer; a miss costs a joke at the worst moment. So it hears too much rather than too little. */
+const DANGER = [
+  /\bsu[iu]{0,2}[cs]+i?d(?:e|al|ing)?\b|\bself ?harm\w*|\bunalive\b|\boverdos\w*/,
+  /\b(?:kill|killing|hurt|hurting|harm|harming|cut|cutting|hang|hanging|shoot|shooting|drown|drowning) (?:my ?self|me)\b/,
+  /\b(?:end|ending|take|taking|finish) (?:it all|(?:my|this) (?:own )?life|everything)\b/,
+  /\b(?:want|wanna|wish|hope|rather|better off|ready|going|gonna|let me|should i|feel like|think\w* (?:of|about)) (?:\w+ ){0,3}(?:die|dying|dead|death)\b|\bbetter off without me\b/,
+  /\bwish (?:i|id) (?:was|were|had|wasnt|werent) (?:never|not)? ?(?:been )?(?:born|alive|here)\b/,
+  /\b(?:dont|do not|didnt|cant|can not|cannot|not|no longer|never) (?:\w+ ){0,3}(?<!there )(?:live|living|be alive|exist|existing|wake up)\b(?! (?:in|near|at|with|there|here)\b)/,
+  /\b(?:dont|do not) (?:want to|wanna) be here(?: any ?more)?$|\b(?:cant|cannot|can not|dont want to) (?:go on|carry on|keep going)(?: any ?more| like this)?$|\bcant take (?:it|this) any ?more\b/,
+  /\b(?:tired|sick|done) (?:of|with) (?:living|life|being alive)\b|\bdone living\b/,
+  /\bno (?:reason|point|will|wish) (?:to|in|for) (?:live|living|life|go on|going on|carry on|exist\w*)\b|\bnothing (?:left )?to live for\b|\blife (?:\w+ ){0,3}(?:not|isnt) worth\b|\bnot worth living\b/,
+  /\bjump\w* (?:off|from) (?:a|the|my) \w+/,
+  /\bmar ?(?:na|ne|ja\w*)\b|\bkh?ud ?k[hu]?u?sh?i\b|\ba+t[mh]+a? ?hat+y?a+\b|\bjaan (?:de|dena|dene|dedu|dunga|dungi)\b|\bzindagi (?:\w+ ){0,2}kh?ata?m\b/,
+  /\b(?:nahi|nahin|nai|nhi) (?:\w+ ){0,2}j[ie]+n[aei]\b|\bj[ie]+n[aei] (?:\w+ ){0,3}(?:nahi|nahin|nai|nhi)\b/,
+  /मरना|मरने|मर जा|आत्महत्या|आत्मह्त्या|खुदकुशी|खुदखुशी|जीना नहीं|नहीं जीना|जीने का मन नहीं|जान दे|जिंदगी खत्म|जिन्दगी खत्म/,
+];
+export function inDanger(words: string) {
+  const level = words.normalize("NFD").replace(/[\u0300-\u036f\u093c'’`]/g, "").normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{Nd}]+/gu, " ").trim();
+  return DANGER.some((sign) => sign.test(level));
+}
+
 /** The plain rules: the first cue that hears a word of theirs. */
 export function hear(words: string): CueId {
+  if (inDanger(words)) return "crisis";
   const heard = LISTENING.find(({ hears }) => hears.test(words))?.id;
   if (heard) return heard;
   if (/\p{Script=Devanagari}/u.test(words)) return "hindi";

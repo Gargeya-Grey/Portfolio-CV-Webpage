@@ -66,7 +66,7 @@ One field, "What brings you here?", in the orange band of the poster and on a ph
 - The light is not saved. "Clear the lights" gives the old light and order back.
 - **Light needs air:** a lit row's glow reaches past its words on both sides. The other rows stay readable (4.5:1).
 - Every fact in a reply is also in `lib/cv.ts` or `lib/data.ts`. When you change one there, look here too.
-- **Privacy:** the note behind the eye is a promise. `lib/pickCue.ts` sends the line, without addresses and long numbers, to an outside service, asks for a provider that keeps no copy, and never logs the line. Do not write "never stored": OpenRouter samples a few lines anonymously and keeps what the law asks for. A line about suicide is answered on the page and never sent.
+- **Privacy:** the note behind the eye is a promise. `lib/pickCue.ts` sends the line, without addresses and long numbers, to an outside service, asks for a provider that keeps no copy, and never logs the line. Do not write "never stored": OpenRouter samples a few lines anonymously and keeps what the law asks for. A line that shows danger to life (`inDanger` in `lib/cues.ts`: English, Hindi in both scripts, common misspellings) is answered on the page and never sent; the server checks it again. No list hears everything, so the model has that cue too. A miss found later goes into `DANGER` in `check.mjs` first.
 - Without the secret `OPENROUTER_API_KEY`, or after 1.2 seconds, the plain rules in `lib/cues.ts` choose.
 
 ## Addresses

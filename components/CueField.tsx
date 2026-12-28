@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowRight, Eye } from "lucide-react";
 import { call, getDesk, getQuietDesk, subscribeToDesk, warmDesk } from "@/lib/desk";
 
@@ -13,6 +13,12 @@ export default function CueField({ place }: { place: "band" | "stage" }) {
   const { cue } = useSyncExternalStore(subscribeToDesk, getDesk, getQuietDesk);
   const [words, setWords] = useState("");
   const [told, setTold] = useState(false);
+  const finger = useRef(false);
+
+  /** A finger opens and closes the note: Safari on a phone does not blur a tapped button. A mouse has it open already. */
+  function tap() {
+    setTold(finger.current ? !told : true);
+  }
 
   function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,11 +47,12 @@ export default function CueField({ place }: { place: "band" | "stage" }) {
           className="cue-eye"
           data-open={told}
           onPointerEnter={(event) => event.pointerType === "mouse" && setTold(true)}
+          onPointerDown={(event) => (finger.current = event.pointerType !== "mouse")}
           onPointerLeave={(event) => event.pointerType === "mouse" && setTold(false)}
           onKeyDown={(event) => event.key === "Escape" && setTold(false)}
           onBlur={() => setTold(false)}
         >
-          <button type="button" aria-label="Who reads this line?" aria-describedby={note} onFocus={(event) => event.currentTarget.matches(":focus-visible") && setTold(true)} onClick={() => setTold(true)}>
+          <button type="button" aria-label="Who reads this line?" aria-describedby={note} onFocus={(event) => event.currentTarget.matches(":focus-visible") && setTold(true)} onClick={tap}>
             <Eye size={18} aria-hidden="true" />
           </button>
           <span id={note} role="tooltip">An outside AI picks my reply. I keep no copy.</span>

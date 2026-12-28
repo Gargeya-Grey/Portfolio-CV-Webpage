@@ -97,7 +97,7 @@ export const work: readonly Entry[] = [
     },
     poster: {
       proof: "15+ top-tier global banks, delivery about 20× faster",
-      line: "More than 10 million transaction rows from SIX, Reuters and 15+ top-tier global banks. Idea to production about 20× faster, and 5+ hours saved every day.",
+      line: "More than 10 million transaction rows from SIX, Reuters and 15+ top-tier global banks. Idea to production about 20× faster, and 5+ hours saved on each reporting day.",
     },
     fly: { id: "banks", words: ["15+ top-tier global banks", "15+ global Tier-1 banks"] },
   },

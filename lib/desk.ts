@@ -1,5 +1,5 @@
 import type { Cue } from "@/lib/cues";
-import { fadeLight, getLight } from "@/lib/light";
+import { DAY, EVENING, fadeLight, getLight } from "@/lib/light";
 
 /** The light desk: a visitor's line goes in, a cue comes out, and the lights and the CV follow it. */
 type Desk = { listening: boolean; words: string; cue: Cue | null };
@@ -74,7 +74,9 @@ export async function call(line: string) {
 
 export function clearDesk() {
   latest++;
+  // Not when the visitor has moved the lights since: then that is the choice.
+  const ours = desk.cue && (getLight() < 50 ? EVENING : DAY) === desk.cue.light;
   set(QUIET);
-  if (before !== null) fadeLight(before, { save: false, ms: FADE_MS });
+  if (before !== null && ours) fadeLight(before, { save: false, ms: FADE_MS });
   before = null;
 }
