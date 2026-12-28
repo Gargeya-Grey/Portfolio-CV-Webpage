@@ -40,14 +40,16 @@ export default function Ten() {
           A <Word>3,000-student institute</Word> is testing my <Word>AI coach <span className="n" data-vt="edudojo">Edudojo</span>.</Word>
         </li>
         <li>
-          I made <Word>dashboards</Word> about <Word><span className="n">20× faster</span> to build</Word>, with data from{" "}
-          <Word id="banks">15+ top-tier <span className="n">global banks</span>.</Word>
+          I helped a FinTech team go from <Word>idea to production</Word> about <Word><span className="n">20× faster</span></Word>. My automation tools saved{" "}
+          another <Word><span className="n">5+ hours a day</span></Word> at its busiest time of the month. Its data came from{" "}
+          <Word id="banks">15+ <span className="n">top-tier</span> <span className="n">global banks</span>.</Word>
         </li>
         <li>
-          I built AI for <Word id="drones"><span className="n">flapping-wing</span> drones</Word> at <Word><span className="n">Imperial College London</span></Word>, <span className="n">ranked 2nd</span> worldwide.
+          At <Word><span className="n">Imperial College London</span></Word>, a university <span className="n">ranked 2nd</span> in the world, I built AI for{" "}
+          <Word id="drones"><span className="n">flapping-wing</span> drones.</Word>
         </li>
         <li>
-          Serving tourists at a <Word id="bar">packed bar</Word> in central London taught me to <Word><span className="n">read people.</span></Word>
+          Serving <Word>thousands</Word> as a <Word id="bar">VIP bartender</Word> in central London taught me to <Word><span className="n">read people.</span></Word>
         </li>
       </ul>
       </div>
