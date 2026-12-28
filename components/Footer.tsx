@@ -23,19 +23,14 @@ export default function Footer() {
   }
 
   return (
-    <footer id="contact" className="contact-section" aria-labelledby="contact-heading">
-      <div className="contact-stage-glow" aria-hidden="true" />
-      <div className="page-shell relative z-10">
+    <footer id="contact" className="contact no-print" aria-labelledby="contact-heading">
+      <div className="contact-inner">
         <div className="contact-grid">
           <div className="contact-main">
-            <p className="eyebrow">
-              <span className="section-index" aria-hidden="true">04</span>
-              Get in touch
-            </p>
             <h2 id="contact-heading">
               Good work starts with
               <br />
-              <em>a conversation.</em>
+              {" "}a conversation.
             </h2>
             <div className="contact-email">
               <a href={"mailto:" + SITE.email}>
@@ -44,14 +39,14 @@ export default function Footer() {
               </a>
               <button
                 type="button"
-                className="copy-button no-print"
+                className="copy-button"
                 onClick={copyEmail}
                 aria-label="Copy email address"
               >
                 {copyState === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
               </button>
             </div>
-            <p role="status" className="copy-status no-print">
+            <p role="status" className="copy-status">
               {copyState === "copied"
                 ? "Email copied to clipboard."
                 : copyState === "failed"
@@ -78,7 +73,7 @@ export default function Footer() {
             <h3>
               A little more
               <br />
-              {" "}<em>of my world.</em>
+              {" "}of my world.
             </h3>
             <p>The things I build, the ideas I write about, and the questions I keep following.</p>
             <span className="website-card-url">
@@ -98,8 +93,8 @@ export default function Footer() {
           <p>
             Jaipur, India <span aria-hidden="true">·</span> Remote
           </p>
-          <a href="#bio" className="back-to-top no-print">
-            Back to top <ArrowUp size={14} aria-hidden="true" />
+          <a href="#bio" className="back-to-top">
+            Back to the poster <ArrowUp size={14} aria-hidden="true" />
           </a>
         </div>
       </div>

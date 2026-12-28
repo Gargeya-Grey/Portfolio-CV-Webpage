@@ -1,0 +1,154 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import Logo from "@/components/Logo";
+import { MenuButton, SECTIONS } from "@/components/Menu";
+import ThemeToggle from "@/components/ThemeToggle";
+import { SITE } from "@/lib/site";
+import { followAddress, getView, go, subscribeToView, type View } from "@/lib/view";
+
+const STOPS: readonly { view: View; label: string }[] = [
+  { view: "ten", label: "10 seconds" },
+  { view: "one", label: "1 minute" },
+  { view: "five", label: "5 minutes" },
+];
+const LAST = STOPS.length - 1;
+
+/**
+ * The orange band. On the poster it is the question with three buttons at the bottom of the first
+ * screen; after a pick it moves to the top and the same buttons become the stops of the dial.
+ */
+export default function Dial() {
+  const view = useSyncExternalStore(subscribeToView, getView, () => "poster" as View);
+  const stop = STOPS.findIndex((item) => item.view === view); // -1 on the poster
+  const input = useRef<HTMLInputElement>(null);
+  const glide = useRef(0);
+  const dragging = useRef(false);
+  const [section, setSection] = useState<string | null>(null);
+
+  useEffect(followAddress, []);
+
+  // The knob follows the view, except under a finger; let go, it settles on the nearest stop.
+  useEffect(() => {
+    const dial = input.current;
+    if (!dial || stop < 0) return;
+
+    const settle = () => {
+      cancelAnimationFrame(glide.current);
+      const from = Number(dial.value);
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const begin = performance.now();
+      dial.step = "any";
+      const step = (now: number) => {
+        const k = still ? 1 : Math.min(1, Math.max(0, (now - begin) / 260));
+        dial.value = String(from + (stop - from) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) glide.current = requestAnimationFrame(step);
+        else dial.step = "1"; // whole steps, so assistive technology moves stop by stop
+      };
+      glide.current = requestAnimationFrame(step);
+    };
+    const letGo = () => {
+      dragging.current = false;
+      settle();
+    };
+    if (!dragging.current) settle();
+    dial.addEventListener("change", letGo);
+    dial.addEventListener("pointercancel", letGo);
+    return () => {
+      dial.removeEventListener("change", letGo);
+      dial.removeEventListener("pointercancel", letGo);
+    };
+  }, [stop]);
+
+  // Which section of the five minutes is under the band.
+  useEffect(() => {
+    if (view !== "five") return;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+      let next: string | null = null;
+      for (const { href } of SECTIONS) {
+        const box = document.getElementById(href.slice(1))?.getBoundingClientRect();
+        if (box?.height && (box.top <= 220 || (atEnd && href === "#contact"))) next = href;
+      }
+      setSection(next);
+    };
+    const later = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    later();
+    window.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", later, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", later);
+      window.removeEventListener("resize", later);
+      cancelAnimationFrame(frame);
+    };
+  }, [view]);
+
+  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    const to = {
+      ArrowRight: stop + 1, ArrowUp: stop + 1, PageUp: stop + 1,
+      ArrowLeft: stop - 1, ArrowDown: stop - 1, PageDown: stop - 1,
+      Home: 0, End: LAST,
+    }[event.key];
+    if (to === undefined) return;
+    event.preventDefault();
+    go(STOPS[Math.max(0, Math.min(LAST, to))].view);
+  }
+
+  return (
+    <div className="band no-print" data-vt="band" role="group" aria-label="Reading time">
+      <div className="band-top">
+        <a className="home" href="#bio" aria-label="Back to the poster">
+          <Logo variant="onLight" size={34} alt="" />
+        </a>
+        <label htmlFor="dial">How long have you got?</label>
+        <nav className="sections" aria-label="Sections">
+          {SECTIONS.map((item) => (
+            <a key={item.href} href={item.href} aria-current={section === item.href ? "location" : undefined}>
+              {item.name}
+            </a>
+          ))}
+        </nav>
+        <div className="tools">
+          <a className="to-poster" href="#bio">Poster</a>
+          <a className="to-write" href={"mailto:" + SITE.email}>Write to me</a>
+          <ThemeToggle />
+          <MenuButton />
+        </div>
+      </div>
+      <input
+        ref={input}
+        id="dial"
+        type="range"
+        min={0}
+        max={LAST}
+        step={1}
+        defaultValue={0}
+        aria-valuetext={STOPS[Math.max(0, stop)].label}
+        onPointerDown={(event) => {
+          cancelAnimationFrame(glide.current);
+          dragging.current = true;
+          event.currentTarget.step = "any";
+        }}
+        onPointerUp={() => {
+          dragging.current = false;
+        }}
+        onInput={(event) => {
+          cancelAnimationFrame(glide.current);
+          go(STOPS[Math.round(Number(event.currentTarget.value))].view);
+        }}
+        onKeyDown={onKeyDown}
+      />
+      <div className="stops">
+        {STOPS.map((item) => (
+          <button key={item.view} type="button" aria-pressed={item.view === view} onClick={() => go(item.view)}>
+            {item.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

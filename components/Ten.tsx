@@ -1,0 +1,57 @@
+import type { ReactNode } from "react";
+import GoButton from "@/components/GoButton";
+import { SITE } from "@/lib/site";
+
+const Word = ({ id, children }: { id?: string; children: ReactNode }) => <b data-vt={id}>{children}</b>;
+
+/** Ten seconds: one sentence at reading size. The dark words travel into the one-minute table. */
+export default function Ten() {
+  return (
+    <section className="ten" aria-label="Ten seconds">
+      <h1 className="sr-only" data-heading>{SITE.name}, in ten seconds</h1>
+      <p className="ten-text">
+        I’m{" "}
+        <span className="face" data-vt="face">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/gargeya-head.webp" alt="" width={480} height={640} />
+        </span>{" "}
+        <span className="n"><Word id="name">{SITE.name}</Word>.</span>{" "}I&nbsp;build{" "}
+        <span className="n">
+          <Word id="asks">AI that asks</Word>{" "}
+          <svg className="d" viewBox="0 0 74 64" fill="none" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 5h34a15 15 0 0 1 15 15v16a15 15 0 0 1-15 15H38L23 62V51h-3A15 15 0 0 1 5 36V20A15 15 0 0 1 20 5Z" />
+            <path d="M30 21.500c1-4 4-5.500 7.500-5.500 4 0 7.500 2.200 7.500 6 0 4.500-7.500 5-7.500 9.500" />
+            <path d="M37.500 40.500v.01" />
+          </svg>
+        </span>{" "}
+        before it answers. I&nbsp;founded <span className="n"><Word id="edudojo">Edudojo</Word>,</span>{" "}
+        <span className="n">co-founded</span> <span className="n"><Word id="evolve">Evvolv</Word>,</span> automated data from{" "}
+        <span className="n">
+          <Word id="banks">15+ global banks</Word>{" "}
+          <svg className="d bars" viewBox="0 0 72 64" fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" aria-hidden="true">
+            <path pathLength="1" d="M8 58V34" />
+            <path pathLength="1" d="M26 58V20" />
+            <path pathLength="1" d="M44 58V30" />
+            <path pathLength="1" d="M62 58V7" />
+          </svg>
+        </span>{" "}
+        and worked on{" "}
+        <span className="n">
+          <Word id="drones">flapping-wing drones</Word>{" "}
+          <svg className="d" viewBox="12 0 84 64" fill="none" stroke="currentColor" strokeWidth="5.500" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M30 32h62" />
+            <path d="M14 32a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z" fill="currentColor" stroke="none" />
+            <g className="wing up"><path d="M37 30C24 21 21 8 27 4c7-2 14 11 14 26M47 30c1-14 10-25 17-23 6 4-1 17-13 23" /></g>
+            <g className="wing dn"><path d="M37 34C24 43 21 56 27 60c7 2 14-11 14-26M47 34c1 14 10 25 17 23 6-4-1-17-13-23" /></g>
+          </svg>
+        </span>{" "}
+        at Imperial. <Word id="msc">MSc in AI</Word>, with Distinction. I&nbsp;started in{" "}
+        <span className="n"><Word id="stage">theatre</Word>.</span>
+      </p>
+      <p className="next">
+        <GoButton to="one">Got a minute? Read on</GoButton>
+        <a href={"mailto:" + SITE.email}>Write to me</a>
+      </p>
+    </section>
+  );
+}

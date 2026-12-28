@@ -12,6 +12,8 @@ export type Project = {
     title: string;
     description: string;
     contribution?: string;
+    /** The same project in one line, for the one-minute view. */
+    brief?: { title: string; line: string };
     tags: string[];
     href: string;
     isLatest: boolean;
@@ -24,6 +26,7 @@ export const projects: Project[] = [
         title: "Odicto",
         description: "Free, open-source voice typing for Windows (with macOS and Linux X11 CI). Tap a hotkey, speak, and your words land at the cursor in any app.",
         contribution: "Built tap-hotkey dictation with local Whisper by default (zero telemetry), live captions, AI selection polish, thread memory, terminal-safe typing, and an auto-updating installer (v1.5.0).",
+        brief: { title: "Odicto", line: "Voice typing for Windows: tap, speak, and the words land at the cursor." },
         tags: ["Dictation", "Whisper", "Python", "PySide6"],
         href: "https://github.com/Gargeya-Grey/Odicto",
         isLatest: true,
@@ -41,6 +44,7 @@ export const projects: Project[] = [
     {
         title: "Harness Arena",
         description: "Run identical test cases across Claude Code, Codex, Gemini CLI, Command Code, OpenCode, and raw APIs, then compare models side by side in a zero-dependency local dashboard (Model Lab) on quality, cost, latency, tokens, and reliability.",
+        brief: { title: "Harness Arena", line: "The same test for every coding agent, compared side by side." },
         tags: ["AI Evaluation", "Model Testing", "Node.js", "CLI Harnesses"],
         href: "https://github.com/Gargeya-Grey/harness-arena",
         isLatest: true,
@@ -81,7 +85,7 @@ export const projects: Project[] = [
     {
         title: "Portfolio-CV-Webpage",
         description: "The source for this digital CV: a responsive Next.js site with research citations, project filters, and a printable layout.",
-        tags: ["Next.js", "Framer Motion", "TypeScript", "Tailwind CSS"],
+        tags: ["Next.js", "TypeScript", "Tailwind CSS"],
         href: "https://github.com/Gargeya-Grey/Portfolio-CV-Webpage",
         isLatest: false,
         type: "repo"
@@ -105,6 +109,7 @@ export const projects: Project[] = [
     {
         title: "Automatic surface crack detection using segmentation-based deep-learning approach",
         description: "Pixel-level surface crack detection using deep learning, with a manually annotated dataset of 3,000 images.",
+        brief: { title: "Automatic surface crack detection with deep learning", line: "Engineering Fracture Mechanics, 2022" },
         tags: ["Computer Vision", "Image Segmentation", "Deep Learning"],
         href: "https://doi.org/10.1016/j.engfracmech.2022.108467",
         isLatest: false,
@@ -120,6 +125,7 @@ export const projects: Project[] = [
     {
         title: "Object Detection Frameworks and Services in Computer Vision",
         description: "A coauthored guide to the frameworks and services used to build object detection systems in computer vision.",
+        brief: { title: "Object detection frameworks and services", line: "Book chapter, Chapman & Hall/CRC, 2022" },
         tags: ["Computer Vision", "Object Detection", "Deep Learning"],
         href: "https://doi.org/10.1201/9781003206736-2",
         isLatest: false,

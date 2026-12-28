@@ -1,37 +1,45 @@
 # Digital CV design direction
 
-This is the professional, shareable overview of Gargeya's work at `cv.sgargeya.com`. The companion personal website (`sgargeya.com`) is the broader home for his projects, writing, and interests.
+The professional, shareable overview of Gargeya's work at `cv.sgargeya.com`. The companion personal website (`sgargeya.com`) is the broader home for his projects, writing, and interests.
 
-## Visual identity & palette
+## The idea
 
-The CV uses an **Architectural Atelier & Stagecraft** direction pairing high-contrast editorial typography with the linen and charcoal palette of sgargeya.com (`app/globals.css`).
+"It opens on the poster with his photo and name. Then the reader picks 10 seconds, 1 minute or 5 minutes, and the CV rearranges itself." (Chosen by the owner on 28 Dec 2026 from working screens.)
 
-- **Typography (`app/layout.tsx`):**
-  - `Instrument Sans` carries display headings, UI controls, and body copy (`font-weight: 500`, tracking `-0.038em` to `-0.048em` on headlines).
-  - `Instrument Serif` (italic) acts as the editorial counterpoint in headings (`h1 em, h2 em, h3 em`), the hero signature, and evidence figures (`.evidence-num` with positive letter spacing and `lining-nums tabular-nums`).
-  - `IBM Plex Mono` marks real metadata: dates, section indices, and location/counts.
-- **Light mode (Linen):** `--paper: #ede9e0`, `--paper-raised: #f7f4ec`, `--sage: #e2dcd0`, `--ink: #1c1915`, `--ink-2: #5b544a`, hairlines `--rule: #d6cec0`, and accent `--leaf: #e85d04` / `--leaf-ink: #9e3d00`. **The light mode is never near-white and has no pure white cards** (owner, 28 Dec 2026: near-white looked "whitewashed", "harsh white"): no page background above about L* 93.
-- **Dark mode (Charcoal):** `--paper: #141210`, `--paper-raised: #1d1a17`, `--sage: #191613`, `--ink: #efeae0`, `--ink-2: #b5ac9e`, specular rims (`--surface-rim`), and amber accents (`--leaf: #ff8000` / `--leaf-ink: #ff9f45`). No pure white text.
-- **Theme toggle (`components/ThemeToggle.tsx`):** Uses the View Transitions API (`document.startViewTransition`) with a single-phase circular iris reveal blooming from the click origin (`600ms`, `cubic-bezier(0.65, 0, 0.35, 1)`), freezing element transitions via `.theme-transitioning` so snapshots capture cleanly. Respects `prefers-reduced-motion: reduce`, persists in `localStorage.theme`, and falls back to the system preference via the init script in `app/layout.tsx`.
-- **Navigation (`components/Navigation.tsx`):** Frosted pill bar with a GPU-composited gliding active indicator (`.nav-active-pill`) positioned from cached section offsets so scrolling never triggers layout thrashing.
+1. **Poster** (`components/Poster.tsx`): name, photo, five roles, one light. The question "How long have you got?" and its three buttons are on the first screen at every size.
+2. **10 seconds** (`components/Ten.tsx`): one sentence at reading size.
+3. **1 minute** (`components/Cv.tsx`): every job and study in a table with a time axis, then the short list of papers and tools.
+4. **5 minutes** (`components/Cv.tsx`, `components/Lab.tsx`, `components/Footer.tsx`): everything, with the project filters and the contact. It is also what paper, search engines and a browser without JavaScript get.
 
-## The hero stage (`components/Hero.tsx`, `components/HeroStage.tsx`)
+The orange band (`components/Dial.tsx`) is one element in all views: at the bottom of the poster, then at the top as the dial. It is the only large orange area besides the poster's disc.
 
-- Framed with an editorial sans identity line (`AI Engineer · Founder · Humanist`), display heading, serif-paired signature, current role link, bio, and dual CTAs.
-- Backdrop layers (`HeroStage.tsx`): overhead Fresnel beam, damped pointer-following spotlight (`--mx, --my`, skipped on touch devices), precision `28px` radial dot matrix (ambient perimeter + spotlight-lit amber dots), counter-rotating Vernier astrolabe SVG dials (paused automatically via `IntersectionObserver` when scrolled off-screen), horizon hairline, and fine grain.
+## Colour
 
-## CV structure
+- **Light mode (linen):** `--paper: #ede9e0`, `--raised: #f7f4ec`, `--ink: #1c1915`, `--ink-2: #5b544a`. **The light mode is never near-white and has no pure white cards** (owner, 28 Dec 2026: near-white looked "whitewashed", "harsh white"): no page background above about L* 93.
+- **Dark mode (charcoal):** `--paper: #141210`, `--raised: #1d1a17`, `--ink: #efeae0`, `--ink-2: #b5ac9e`. No pure white text.
+- **Signal:** `#ff7a00`, always with `#1c1915` on it. Never orange text on paper.
+- **One light (`lib/light.ts`):** papers mix from `--lx` (1 day, 0 evening). `html.dark` and `localStorage.theme` hold the choice. The poster's dimmer can stop in between; it jumps over the middle greys and moves the second ink towards the first, so all text keeps 4.5:1.
 
-1. **Hero (`#bio`):** Introduction, current role at Edudojo.ai, and direct paths to experience and contact.
-2. **Profile summary (`components/ProfileSummary.tsx`):** Location, LinkedIn/GitHub/Print actions, and three linked evidence cards (`01` published computer vision research, `02` Imperial flight-control research, `03` RVS operational impact).
-3. **Experience (`#ventures`, `components/Ventures.tsx`):** Sticky numbered intro (`01`), highlighted current role card (`Edudojo.ai`), chronological experience (`Evvolv`, `RVS Consensus+`, `Imperial College London`), and hospitality interlude.
-4. **Education (`#education`, `components/Education.tsx`):** Two-column monograph cards (`QMUL`, `UPES`).
-5. **Selected work (`#lab`, `components/Lab.tsx`):** Filterable project toolbar (`All work`, `Code & tools`, `Research`, `Writing`), featured voice tools (`Odicto`, `Odicto Mobile`), and ruled research/repository index.
-6. **Contact & footer (`#contact`, `components/Footer.tsx`):** Charcoal stage band with direct email + clipboard copy feedback, social links, and `sgargeya.com` portal card.
+## Type
 
-No activity numbers with a date unless something keeps them current: an old date is worse than no date.
+League Gothic for the poster's name and job names. Instrument Sans for all else. No third family.
 
-## Performance & print
+## Facts
 
-- Zero runtime animation library overhead: `ScrollProgress.tsx` uses CSS `animation-timeline: scroll()` with a passive `rAF` fallback; below-the-fold sections use `content-visibility: auto` on screen and reset to `content-visibility: visible` in `@media print`.
-- `@media print` renders a light A4 monograph, strips decorative chrome, keeps entries intact, and exposes all filtered projects.
+- Jobs and studies are in `lib/cv.ts`, projects in `lib/data.ts`. Every view and the print read from there; do not write a fact into a component (the ten-second sentence is the one exception: it is prose).
+- Real numbers, with their source. No activity numbers with a date unless something keeps them current: an old date is worse than no date.
+
+## Motion
+
+- Changing the view and changing the light both animate the page root, so both go through `lib/move.ts`. A new press ends the old animation; the last press always wins.
+- From the poster the band, the name and the photo travel to their new place. Between the reading times the dark words and the rows travel. Everything else fades.
+- The switch in the band changes the light with a round wipe from the press (600 ms).
+- `prefers-reduced-motion: reduce` turns all of it off.
+
+## Addresses
+
+`#ten-seconds`, `#one-minute`, `#five-minutes`; `#bio` or none is the poster. `#ventures`, `#education`, `#lab`, `#contact` and `#experience-<id>` open the five minutes at that place, because old links use them (`lib/view.ts`). Back from any reading time returns to the poster.
+
+## Paper
+
+Printing from any view gives the whole CV on three A4 pages, black on white, with the contact at the top of page 1 and no filter applied.

@@ -1,44 +1,39 @@
 ---
 name: verify-cv
-description: Launch the digital CV (Next.js, cv.sgargeya.com) locally and drive it the way a reader does, in light and dark, at desktop and 375px, and in print. Use to prove any visual, content or interaction change to the CV before reporting it done.
+description: Launch the digital CV (Next.js, cv.sgargeya.com) locally and drive it the way a reader does, in every view, in light and dark, from 320px to 2560px, with the keyboard, and in print. Use to prove any visual, content or interaction change to the CV before reporting it done.
 ---
 
 # Verify the CV
 
-The surface is one public web page (`/`) plus a 404 page. Drive it with the Claude desktop app's built-in browser (`mcp__Claude_Browser__*`). There is no test suite and no sign-in.
+The surface is one public web page (`/`) plus a 404 page. `check.mjs` in this folder drives it in a real browser. There is no other test suite and no sign-in.
 
 ## Launch
 
 1. Install once per checkout: `npm ci`. Needs Node 22 (`.node-version`).
-2. Start the server with `preview_start` and the name `cv` (`.claude/launch.json`: `npx next dev -p 3108`). The personal website uses port 3107, so both can run at once.
-3. Ready = `http://localhost:3108/` shows the heading "Gargeya Sharma." (`find` with query `Gargeya Sharma`).
-
-For a production check, run `npx next build` in the shell (about 1 minute). It must end with the route table and no error.
-
-## Doctor
-
-In a tab on `http://localhost:3108` run with `javascript_tool`:
-
-```js
-({ h1: document.querySelector('h1')?.textContent, font: getComputedStyle(document.body).fontFamily.slice(0, 40), paper: getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() })
-```
-
-- `h1` is missing: the page did not render; read `preview_logs` with `level: 'error'`.
-- `paper` is not `#ede9e0` (light) or `#141210` (dark, `html.dark`): the stylesheet did not load or the tokens changed.
+2. `npx next build` (under 1 minute; it must end with the route table), then `npx next start -p 3108`. The personal website uses port 3107. While you edit, `npx next dev -p 3108` is enough to look at.
 
 ## Drive
 
-- Open your own tab (`tabs_create`, then `navigate` with that `tabId`) when other agents may share the pane.
-- Sections and their anchors: `#bio` (hero), `#ventures` (experience), `#education`, `#lab` (projects, with filters), `#contact` (inverted band and footer). Feature files in `features/` give the details.
-- Dark mode: the header button labelled "Switch to dark mode" / "Switch to light mode" sets `html.dark` and saves `localStorage.theme`. Without a saved value, the system setting decides (`resize_window` with `colorScheme`). To test the system path, first run `localStorage.removeItem('theme')` and reload. Clear `localStorage.theme` when you finish, so the next run starts from the system setting.
-- Phone width: `resize_window` with `preset: 'mobile'` (375 x 812). Reset with `preset: 'desktop'` when done.
-- Print: the browser pane has no print preview and cannot emulate print media. Check print by reading the `@media print` block in `app/globals.css`, and, when print matters, ask the owner to save a PDF from a real browser (Ctrl+P). Say in the report that print was not checked in the pane.
-- Prefer `read_page` / `find` for text and structure; take a screenshot for every visual claim.
+`node .agents/skills/verify-cv/check.mjs <empty folder> [url]` (about 25 seconds; needs Microsoft Edge and a Playwright copy, see the top of the file). It ends with `all passed` or names each failure, and writes the pictures and two PDFs into the folder. It covers:
+
+- every view at ten sizes, by day and in the evening: contrast of all text, nothing over the edge, the question on the first screen;
+- the dimmer in between, the switch, and the saved choice after a reload;
+- old links, Back and Forward, section links, project filters;
+- keyboard, dragging the knob, the menu dialog, and where the focus goes;
+- the dial and the light pressed inside each other;
+- print from the poster and from a filtered list, and the page without JavaScript.
+
+Then **look at the pictures**: at least poster, ten, one and five at 1440 and 390, one evening, `dimmer-49`, `move-poster-to-one`, and the PDF pages. The script does not judge looks, and it skips the poster's name, which is a gradient. Run it against `https://cv.sgargeya.com/` after a release.
+
+## Doctor
+
+- `document.documentElement.dataset.view` is missing: the head script in `app/page.tsx` did not run.
+- `--paper` on `html` is not a mix of `#ede9e0` and `#141210`: the stylesheet did not load or the tokens changed.
 
 ## Evidence
 
-A proof has, for each changed section: a screenshot in light and in dark at desktop width, one at 375px, and the action you drove (for example "pressed the Research filter; the count read 3 entries"). Screenshots stay in the session transcript. Name the sections you did not check and why. The page has no write actions; the only side effect is the clipboard (Copy email).
+A proof has the last line of the script, the pictures you looked at, and what you did not check. The page has no write actions; the only side effect is the clipboard (Copy email).
 
 ## Cleanup
 
-`preview_stop` with the server id that `preview_start` returned. Close the tabs you created (`tabs_close`). Reset any `resize_window` size and colour scheme you set.
+Stop the server that you started on port 3108 and delete the folder with the pictures.

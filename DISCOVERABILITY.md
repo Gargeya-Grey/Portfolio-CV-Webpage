@@ -18,7 +18,7 @@ The banner is 1200 × 630 pixels. Its versioned metadata URL changes when the ar
 
 ## Search and AI answers
 
-The visible page supplies the name, professional focus, current role, education, linked projects, and publication credits in the initial HTML. `ProfilePage` and `Person` structured data describe those same facts and connect the professional profiles. Publication records reuse `lib/data.ts`, preserve all coauthor credits, and point to the original DOI destinations.
+The initial HTML holds every view: the poster and the full five-minute text with the name, professional focus, current role, education, linked projects, and publication credits. The stylesheet shows one view at a time; nothing is loaded later. `ProfilePage` and `Person` structured data describe those same facts and connect the professional profiles. Publication records reuse `lib/data.ts`, preserve all coauthor credits, and point to the original DOI destinations.
 
 The home page permits indexing and snippets. The 404 page remains `noindex` and does not inherit the profile JSON-LD. The sitemap contains only the canonical CV. No synthetic update dates or unsupported accomplishments are added.
 

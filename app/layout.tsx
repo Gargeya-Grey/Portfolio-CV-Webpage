@@ -1,31 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif, IBM_Plex_Mono } from "next/font/google";
+import { Instrument_Sans, League_Gothic } from "next/font/google";
 import "./globals.css";
-import Navigation from "@/components/Navigation";
-import ScrollProgress from "@/components/ScrollProgress";
 import { SITE } from "@/lib/site";
 import { SEO } from "@/lib/seo";
 
-// Editorial typography: Instrument Sans for precision UI & body, Instrument Serif for poetic
-// display counterpoints, and IBM Plex Mono for dates and indices.
+// Two families: League Gothic for the name and the job names on the poster, Instrument Sans for all else.
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const leagueGothic = League_Gothic({
+  variable: "--font-league-gothic",
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -107,11 +96,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
-        className={`${instrumentSans.variable} ${instrumentSerif.variable} ${plexMono.variable} antialiased`}
+        className={`${instrumentSans.variable} ${leagueGothic.variable} antialiased`}
       >
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <ScrollProgress />
-        <Navigation />
         {children}
       </body>
     </html>

@@ -1,15 +1,13 @@
-# Contact band
+# Contact
 
 ## Sub-features
-- Inverted band (`--band`: #1c1915 light, #0f0d0b dark) with the email (contact@sgargeya.com), a copy button, profile links, and a card to sgargeya.com.
-- Footer row with the light mark, name and year, location, and Back to top.
+- A charcoal block at the end of the five minutes with the email (contact@sgargeya.com), a copy button, profile links, a card to sgargeya.com, and "Back to the poster".
 
 ## How to get to it (user POV)
-Press "Contact" in the header, or scroll to the end.
+Press "Contact" in the band or the menu, or open `/#contact`.
 
-## Driving it with the browser pane
-- Click the button labelled "Copy email address". Expect the status text "Email copied." (or the fallback message if the pane blocks the clipboard).
-- Screenshot the band in light and dark.
+## Driving it
+- Click the button labelled "Copy email address". Expect "Email copied to clipboard." or the fallback message if the clipboard is blocked.
 
 ## Gotchas
-- The clipboard may be denied in the pane; the fallback message is then the correct result, not a failure.
+- It does not print; paper has the contact at the top of page 1.
