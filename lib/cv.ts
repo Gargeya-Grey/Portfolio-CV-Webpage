@@ -24,6 +24,8 @@ export type Entry = {
   long: { text: string; points?: readonly string[]; tags: readonly string[] };
   /** The poster's list: its own names where a reader meets the entry for the first time. */
   poster?: { name?: string; role?: string; line: string; /** In a few words, when the light desk puts the light on it. */ proof?: string };
+  /** A job next to the others: a thin line on the axis, so that it does not outweigh them. */
+  beside?: true;
   /** A word that keeps moving between the views: its id, and how it reads in each text. */
   fly?: { id: string; words: readonly string[] };
 };
@@ -94,7 +96,7 @@ export const work: readonly Entry[] = [
       tags: ["Python", "SQL", "Data pipelines", "Data visualization", "Dash", "Plotly", "Process automation"],
     },
     poster: {
-      proof: "15+ global banks, delivery 20× faster",
+      proof: "15+ global banks, delivery about 20× faster",
       line: "More than 10 million transaction rows from SIX, Reuters and 15+ global banks. Idea to production about 20× faster, and 5+ hours saved every day.",
     },
     fly: { id: "banks", words: ["15+ global banks", "15+ global Tier-1 banks"] },
@@ -120,6 +122,7 @@ export const work: readonly Entry[] = [
   },
   {
     id: "mitchells",
+    beside: true,
     kind: "work",
     name: "All Bar One, Leicester Square",
     role: "VIP Bartender",

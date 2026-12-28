@@ -78,7 +78,7 @@ function Row({ entry, index }: { entry: Entry; index: number }) {
         </div>
       </div>
       <div className="time">
-        <i className={entry.kind} style={{ left: `${from}%`, width: `${to - from}%` }} aria-hidden="true" />
+        <i className={entry.beside ? "work beside" : entry.kind} style={{ left: `${from}%`, width: `${to - from}%` }} aria-hidden="true" />
       </div>
       <p className="when">{dates(entry)}</p>
     </article>

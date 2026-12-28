@@ -344,6 +344,7 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
               <p className="says">{cue.says}</p>
               <p className="onward">
                 <a href={cue.next.href} download={cue.next.href.endsWith(".pdf") || undefined}>{cue.next.label}</a>
+                {cue.id === "hire" && <a href={"mailto:" + SITE.email}>Write to me</a>}
                 <button type="button" onClick={clearDesk}>Clear the lights</button>
               </p>
             </div>

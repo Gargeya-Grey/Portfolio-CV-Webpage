@@ -42,7 +42,7 @@ export default function Ten() {
         before it answers. I&nbsp;founded <span className="n"><Word id="edudojo">Edudojo</Word>,</span>{" "}
         <span className="n">co-founded</span> <span className="n"><Word id="evolve">Evvolv</Word>,</span> automated data from{" "}
         <span className="n">
-          <Word id="banks">15+ global banks</Word>{" "}
+          <Word id="banks"><span className="n">15+ global</span> banks</Word>{" "}
           <svg className="d bars" viewBox="0 0 72 64" fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" aria-hidden="true">
             <path pathLength="1" d="M8 58V34" />
             <path pathLength="1" d="M26 58V20" />
