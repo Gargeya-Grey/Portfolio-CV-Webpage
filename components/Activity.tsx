@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import activity from "@/lib/activity.json";
 
 /** Two figures of 28 December 2026 that the script does not update. TOKENS is Gargeya's own, for all his tools.
@@ -44,10 +44,10 @@ export default function Activity() {
           <p className="chart-name">Pull requests merged each week</p>
           <div className="bars-by-week" aria-hidden="true">
             {weeks.map((week, index) => (
-              <span key={week.start.getTime()} data-side={["left", "middle", "right"][Math.floor((index / weeks.length) * 3)]}>
-                <i style={{ height: `${(week.count / most) * 100}%` }} />
+              <span key={week.start.getTime()} style={{ "--tall": `${(week.count / most) * 100}%` } as CSSProperties} data-side={["left", "middle", "right"][Math.floor((index / weeks.length) * 3)]}>
+                <i />
                 {week.count === most && <small>{week.count}</small>}
-                <em><b>{week.count}</b> {day(week.start)} to {day(week.end)}</em>
+                <em><b>{week.count} pull requests</b>{day(week.start)} to {day(week.end)}</em>
               </span>
             ))}
           </div>
@@ -65,7 +65,7 @@ export default function Activity() {
               </tbody>
             </table>
           </div>
-          <p className="note">In my company and personal projects. I direct AI coding agents, and they write most of the code. The token and cost figures are from December 2026. The cost is an estimate of those tokens at API list prices, not what I paid.</p>
+          <p className="note">In my company and personal projects. I direct AI coding agents, and they write most of the code. Tokens and cost are from December 2026; the cost is an estimate, not what I paid.</p>
         </div>
       </div>
     </section>

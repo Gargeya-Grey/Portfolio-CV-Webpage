@@ -173,7 +173,7 @@ export const studies: readonly Entry[] = [
 
 /** The PDF's opening. The screen has its own, warmer one in components/Cv.tsx. */
 export const summary =
-  "AI engineer and founder who takes applications on large language models (LLMs) from idea to working product: AI agents and multi-agent systems, LLM evaluation, Model Context Protocol (MCP) servers, and speech-to-text tools. Founder of Edudojo, a Socratic AI coach in beta. Before that: founding member and lead AI architect at Evvolv; data scientist at RVS Consensus+, with Python and SQL pipelines over 10M+ rows from 15+ global banks; and machine learning consultant at Imperial College London. MSc in Artificial Intelligence with Distinction, and co-author of a journal paper on deep learning for computer vision. Began in professional theatre, and cares how a system speaks and listens.";
+  "AI engineer and founder who takes applications on large language models (LLMs) from idea to working product: AI agents and multi-agent systems, LLM evaluation, Model Context Protocol (MCP) servers, and speech-to-text tools. Founder of Edudojo, a Socratic AI coach in beta. Before that: founding member and lead AI architect at Evvolv; data scientist at RVS Consensus+, with Python and SQL pipelines over 10M+ rows from 15+ global banks; and machine learning consultant at Imperial College London. MSc in Artificial Intelligence with Distinction, and co-author of a journal paper on deep learning for computer vision. Began in professional theatre, and cares how a system speaks and listens. Open to consulting.";
 
 /** Each item is shown by a job on this page, a public repository or the public profile. Nothing else goes in. */
 export const skills: readonly { name: string; items: readonly string[] }[] = [
@@ -195,7 +195,7 @@ export const skills: readonly { name: string; items: readonly string[] }[] = [
   },
   {
     name: "Ways of working",
-    items: ["AI solution architecture", "technical leadership", "rapid prototyping", "directing AI coding agents (Claude Code, Codex)", "technical writing"],
+    items: ["AI consulting", "AI solution architecture", "technical leadership", "rapid prototyping", "directing AI coding agents (Claude Code, Codex)", "technical writing"],
   },
 ];
 

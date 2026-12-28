@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight } from "lucide-react";
+import CueField from "@/components/CueField";
 import Dimmer from "@/components/Dimmer";
 import Him from "@/components/Him";
 import { MenuButton } from "@/components/Menu";
@@ -20,7 +21,7 @@ export type CastEntry = {
 };
 
 const BIO =
-  "I build AI systems for learning, assessment and automation. I started in theatre, which is why I care so much about how a system speaks, listens and teaches.";
+  "I build AI for learning, assessment and automation, around how people think. I started in theatre, which is why I care so much about how a system speaks, listens and teaches.";
 
 /** The rows that answer a cue come first, also those that are not on the poster otherwise. The number of rows stays. */
 function castFor(everyone: readonly CastEntry[], lit: readonly string[]) {
@@ -32,6 +33,9 @@ function castFor(everyone: readonly CastEntry[], lit: readonly string[]) {
 
 // The same line as the phone layout of the poster in globals.css.
 const WIDE = "(min-width: 821px) and (min-aspect-ratio: 6/5)";
+
+/** Long enough to follow his eyes to the row, short enough that he is not staring at it. */
+const GLANCE_MS = 1_900;
 
 /** The first screen: name, portrait, roles, and one light that is a disc by day and a beam in the evening. */
 export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] }) {
@@ -61,6 +65,7 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
   }
 
   const lookAgain = useRef<(at?: Element | null) => void>(undefined);
+  const lookBack = useRef<() => void>(undefined);
 
   // The portrait looks at the role that is open, else at the mouse or the control in focus. The cords swing after it.
   useEffect(() => {
@@ -146,6 +151,7 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
       lookAtBox(at);
       frame ||= requestAnimationFrame(step);
     };
+    lookBack.current = rest;
     window.addEventListener("pointermove", follow, { passive: true });
     document.documentElement.addEventListener("pointerleave", rest);
     document.addEventListener("focusin", glance);
@@ -181,11 +187,15 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
   }, [cue]);
   useEffect(() => {
     if (!cue) return;
-    lookAgain.current?.(cue.lit.length ? rows.current[0] : title.current);
+    // He shows where to look, then looks back at the visitor. On a phone the answer is right under him and the rows are not.
+    const beside = window.matchMedia(WIDE).matches;
+    lookAgain.current?.(beside ? (cue.lit.length ? rows.current[0] : title.current) : answer.current);
+    const back = setTimeout(() => lookBack.current?.(), GLANCE_MS);
     // The whole answer stands above the band, with as much of him as there is room for.
     const under = answer.current?.getBoundingClientRect().bottom ?? 0;
     const band = document.querySelector(".band")?.getBoundingClientRect().height ?? 0;
     window.scrollTo({ top: Math.max(0, window.scrollY + under + band - window.innerHeight) });
+    return () => clearTimeout(back);
   }, [cue]);
 
   // The beam swings to the line that is being read. Observers stay mounted for the lifetime of the poster,
@@ -331,7 +341,8 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
             </div>
           )}
         </div>
-        <p className="at">Jaipur, India. Working&nbsp;remotely.</p>
+        <p className="at"><b>Open to consulting.</b> Jaipur,&nbsp;India, working&nbsp;remotely.</p>
+        <CueField place="stage" />
       </div>
 
       <div
@@ -340,7 +351,7 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
         onPointerLeave={(event) => event.pointerType === "mouse" && setShown(held)}
         onBlur={(event) => event.currentTarget.contains(event.relatedTarget) || setShown(held)}
       >
-        <h2>{lead === null ? "Roles and training, latest first" : "Roles and training, yours first"}</h2>
+        <h2>{lead === null ? "Roles and training, latest first" : "Start with these"}</h2>
         <ul ref={list}>
           {cast.map((entry, index) => (
             <li key={entry.id} data-id={entry.id} data-lit={cue?.lit.includes(entry.id) || undefined}>

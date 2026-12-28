@@ -1,13 +1,15 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { call, getDesk, getQuietDesk, subscribeToDesk, warmDesk } from "@/lib/desk";
 
-const INVITATION = "Tell the lights why you’re here";
+const INVITATION = "What brings you here?";
 
-/** One line for the light desk, in the orange band of the poster. The answer appears in place of the introduction. */
-export default function CueField() {
+/** One line for the light desk: in the orange band on a wide screen, under his words on a phone. The answer appears in
+ *  place of the introduction. */
+export default function CueField({ place }: { place: "band" | "stage" }) {
+  const note = useId();
   const { cue } = useSyncExternalStore(subscribeToDesk, getDesk, getQuietDesk);
   const [words, setWords] = useState("");
 
@@ -21,7 +23,7 @@ export default function CueField() {
   }
 
   return (
-    <form className="cue-field" onSubmit={send}>
+    <form className={"cue-field in-" + place} onSubmit={send}>
       <div>
         <input
           type="text"
@@ -29,15 +31,15 @@ export default function CueField() {
           maxLength={160}
           autoComplete="off"
           enterKeyHint="go"
-          placeholder={cue ? "Try another line" : INVITATION}
+          placeholder={cue ? "Try another line" : place === "band" ? INVITATION + " Try “I’m hiring”" : INVITATION}
           aria-label={INVITATION}
-          aria-describedby="cue-note"
+          aria-describedby={note}
           onFocus={warmDesk}
           onChange={(event) => setWords(event.target.value)}
         />
-        <button type="submit" aria-label="Send it to the lights"><ArrowRight size={20} aria-hidden="true" /></button>
+        <button type="submit" aria-label="Send"><ArrowRight size={20} aria-hidden="true" /></button>
       </div>
-      <p id="cue-note">An outside service picks the cue. I keep no copy.</p>
+      <p id={note}>An outside AI picks my reply. I keep no copy.</p>
     </form>
   );
 }

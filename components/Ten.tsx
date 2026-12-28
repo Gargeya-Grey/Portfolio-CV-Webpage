@@ -65,7 +65,7 @@ export default function Ten() {
       </p>
       <p className="next">
         <GoButton to="one">Got a minute? Read on</GoButton>
-        <a href={"mailto:" + SITE.email}>Write to me</a>
+        <a className="write" href={"mailto:" + SITE.email}>Write to me</a>
       </p>
     </section>
   );

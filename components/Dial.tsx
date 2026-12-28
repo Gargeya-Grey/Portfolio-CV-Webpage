@@ -152,7 +152,7 @@ export default function Dial() {
 
   return (
     <div className="band" data-vt="band" role="group" aria-label="Reading time">
-      <CueField />
+      <CueField place="band" />
       <div className="band-top">
         <a className="home" href="#bio" aria-label="Back to the poster">
           <Logo variant="onLight" size={34} alt="" />

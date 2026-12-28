@@ -8,7 +8,8 @@ The professional, shareable overview of Gargeya's work at `cv.sgargeya.com`. The
 
 1. **Poster** (`components/Poster.tsx`): name, portrait, five roles, one light. The question "How long have you got?" and its three buttons are on the first screen at every size.
 2. **10 seconds** (`components/Ten.tsx`): one sentence at reading size.
-3. **1 minute** (`components/Cv.tsx`): every job and study in a table with a time axis, then the short list of papers and tools.
+3. **1 minute** (`components/Cv.tsx`): every job and study in a table with a time axis, then the tools, the papers and the last three months. Air does the separating: one thin line between rows, no grid, and `--air` between parts. Below 1100px the dates stand alone, without bars. It ends on the invitation.
+   - **The invitation** (`components/Invite.tsx`, owner, 28 Dec 2026: "an invitation card"): psychology, bespoke work, consulting. Every reason has its proof beside it, and it ends with one easy thing to do. In five minutes it stands before the contact.
 4. **5 minutes** (`components/Cv.tsx`, `components/Lab.tsx`, `components/Footer.tsx`): everything, with the skills, the project filters and the contact. A browser without JavaScript gets it too. It is always in the HTML; a search engine that runs the page sees the poster first and finds the rest in the HTML, which is an accepted trade.
 
 The orange band (`components/Dial.tsx`) is one element in all views: at the bottom of the poster, then at the top as the dial. It is the only large orange area besides the poster's disc.
@@ -50,10 +51,10 @@ League Gothic for the poster's name and job names. Instrument Sans for all else.
 
 ## The light desk
 
-One field in the orange band of the poster: "Tell the lights why you’re here" (owner, 28 Dec 2026: "I want them to just have fun with this"). `lib/desk.ts` runs it, `lib/cues.ts` has every reply.
+One field, "What brings you here?", in the orange band of the poster and on a phone under his words (owner, 28 Dec 2026: "I want them to just have fun with this"). `lib/desk.ts` runs it, `lib/cues.ts` has every reply.
 
-- **It surprises, it does not teach.** No label for the technique, no percentages, no "how it did that". Replies are short, in his voice, and flatter the visitor, never him. A serious line gets a crisp answer with proof.
-- **A cue:** the stage goes a third darker (0.2 s, no spinner), the house lights go down, the beam finds the row that answers and he looks at it, then his line appears in place of the introduction. That row comes first, also when it is not on the poster otherwise. In one minute the visitor's line stands on top.
+- **It surprises, it does not teach.** The note says that an AI picks the reply (owner, 28 Dec 2026: where it is used must be "super clear"). No percentages, no "how it did that". Replies are short, in his voice, and flatter the visitor, never him. A serious line gets a crisp answer with proof.
+- **A cue:** the stage goes a third darker (0.2 s, no spinner), the house lights go down, the beam finds the row that answers and he glances at it, then looks back at the visitor (on a phone he glances down at the answer: the rows are not on the screen), then his line appears in place of the introduction. That row comes first, also when it is not on the poster otherwise. In one minute the visitor's line stands on top.
 - The light is not saved. "Clear the lights" gives the old light and order back.
 - **Light needs air:** a lit row's glow reaches past its words on both sides. The other rows stay readable (4.5:1).
 - Every fact in a reply is also in `lib/cv.ts` or `lib/data.ts`. When you change one there, look here too.

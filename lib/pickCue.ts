@@ -32,6 +32,7 @@ const MEANS: Record<CueId, string> = {
   teaching: "Teaching, schools, universities, exams, helping students learn, or his company Edudojo.",
   research: "Research, papers, machine learning as a science, a PhD.",
   voice: "Speech, dictation, typing by voice, mobile apps.",
+  mind: "Psychology, how people think and behave, user experience, design for people.",
   code: "Wants to see code, open source, GitHub or his projects.",
   skills: "Asks which technologies, skills or how much experience he has.",
   founder: "The visitor is a founder or runs a small company, or talks about startups.",

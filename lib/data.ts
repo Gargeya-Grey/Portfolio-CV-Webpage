@@ -25,8 +25,8 @@ export const projects: Project[] = [
     {
         title: "Odicto",
         description: "Free, open-source voice typing for Windows, with early macOS and Linux support. Tap a hotkey, speak, and your words land at the cursor in any app.",
-        contribution: "Built speech-to-text dictation with local Whisper by default (zero telemetry), live captions, LLM editing of selected text, thread memory, terminal-safe typing, and an auto-updating installer (v1.5.0).",
-        brief: { title: "Odicto", line: "Voice typing for Windows: tap, speak, and the words land at the cursor." },
+        contribution: "Built speech-to-text dictation with local Whisper by default (zero telemetry), live captions, LLM editing of selected text, thread memory, terminal-safe typing, and an auto-updating installer.",
+        brief: { title: "Odicto", line: "Voice typing for your computer. Press two keys, speak, and the words land at the cursor." },
         tags: ["Speech-to-Text", "Whisper", "Python", "PySide6"],
         href: "https://github.com/Gargeya-Grey/Odicto",
         isLatest: true,
@@ -35,10 +35,20 @@ export const projects: Project[] = [
     {
         title: "Odicto-Mobile",
         description: "Open-source Android voice keyboard that opens as a voice bar: dictate as spoken, ask AI to edit, or stream live transcription into any text field.",
-        contribution: "Built four modes: raw speech-to-text (Groq Whisper), AI editing (Gemini or OpenRouter), live streaming, and polish. Users bring their own API keys, kept in Android Keystore, with no backend server (v1.9.0 beta).",
+        contribution: "Built raw speech-to-text (Gemini or Groq Whisper), AI editing (Gemini or OpenRouter), and live streaming. Users bring their own API keys, kept in Android Keystore, with no backend server. In beta.",
+        brief: { title: "Odicto Mobile", line: "The same for your phone: an Android keyboard that writes what you say." },
         tags: ["Android", "Kotlin", "Capacitor", "Speech-to-Text"],
         href: "https://github.com/Gargeya-Grey/Odicto-Mobile",
         isLatest: true,
+        type: "repo"
+    },
+    {
+        title: "TwinAatma",
+        description: "Local-first memory you own and carry between AI assistants. Notes stay as Markdown with a local SQLite full-text search index exposed over the Model Context Protocol (MCP), and changes to your profile require your explicit approval.",
+        brief: { title: "TwinAatma", line: "One memory for all your AI assistants. It stays on your disk, and none of them can quietly rewrite who you are." },
+        tags: ["AI Agents", "MCP", "Python", "SQLite"],
+        href: "https://github.com/Gargeya-Grey/TwinAatma",
+        isLatest: false,
         type: "repo"
     },
     {
@@ -75,17 +85,9 @@ export const projects: Project[] = [
         type: "repo"
     },
     {
-        title: "TwinAatma",
-        description: "Local-first memory you own and carry between AI assistants. Notes stay as Markdown with a local SQLite full-text search index exposed over the Model Context Protocol (MCP), and changes to your profile require your explicit approval.",
-        tags: ["AI Agents", "MCP", "Python", "SQLite"],
-        href: "https://github.com/Gargeya-Grey/TwinAatma",
-        isLatest: false,
-        type: "repo"
-    },
-    {
         title: "Portfolio-CV-Webpage",
         description: "The source for this digital CV: a responsive Next.js site with research citations, project filters, and a printable layout.",
-        tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+        tags: ["Next.js", "TypeScript", "Cloudflare Workers"],
         href: "https://github.com/Gargeya-Grey/Portfolio-CV-Webpage",
         isLatest: false,
         type: "repo"
