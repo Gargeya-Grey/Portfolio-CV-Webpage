@@ -25,7 +25,7 @@ The orange band (`components/Dial.tsx`) is one element in all views: at the bott
 A linocut in place of the photo (owner, 28 Dec 2026: "a part of the website rather than something as a sticker put on the top of it"). `components/Him.tsx`:
 
 - True vector art in six inks and one orange, cut into parts: the inside of the hood, the head, the eyes, the hoodie, the two cords, and the shade of the evening. No part is a photo.
-- **It looks at what the visitor looks at:** the head turns at most 1.7 degrees and the irises move towards the mouse, the job that is being read or the control in focus. The cords swing after it. `components/Poster.tsx` sets `--look-x`, `--look-y` and `--sway`.
+- **It looks at what the visitor looks at:** the head turns at most 1.7 degrees and the irises move towards the role that is open, else the mouse or the control in focus. The cords swing after it, never more than 10 degrees, and at the same speed on every screen. `components/Poster.tsx` sets `--look-x`, `--look-y` and `--sway`.
 - The inks are printed one after the other when the page opens (inside the SVG files). In the evening the shade leaves light only where the beam falls.
 - The small face in the other views is a picture of the same print, `public/img/linocut-head.webp`. The photo stays only as the Person picture for search engines (`lib/seo.ts`).
 - Never a retouched photo, and never a second style of portrait beside it.

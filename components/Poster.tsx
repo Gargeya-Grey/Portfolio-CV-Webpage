@@ -36,52 +36,101 @@ export default function Poster() {
   const [shown, setShown] = useState<number | null>(null);
   const [held, setHeld] = useState<number | null>(null);
 
-  // The portrait looks at the line that is being read, else at the mouse. The cords swing after it.
+  const lookAgain = useRef<() => void>(undefined);
+
+  // The portrait looks at the role that is open, else at the mouse or the control in focus. The cords swing after it.
   useEffect(() => {
     const el = stage.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const now = { x: 0, y: 0, sway: 0, speed: 0 };
     const goal = { x: 0, y: 0 };
+    let mouse: { x: number; y: number } | null = null;
+    let aimed = true;
     let frame = 0;
-    const step = () => {
-      const before = now.x;
-      now.x += (goal.x - now.x) * 0.09;
-      now.y += (goal.y - now.y) * 0.09;
-      now.speed = (now.speed - now.sway * 0.05 - (now.x - before) * 1.4) * 0.94;
-      now.sway += now.speed;
+    let last = 0;
+    const paint = () => {
       el.style.setProperty("--look-x", now.x.toFixed(3));
       el.style.setProperty("--look-y", now.y.toFixed(3));
-      el.style.setProperty("--sway", now.sway.toFixed(3));
+      el.style.setProperty("--sway", Math.tanh(now.sway).toFixed(3)); // never past 1, however fast the mouse is
+    };
+    const step = (time: number) => {
+      const ticks = last ? Math.min(3, (time - last) / (1000 / 60)) : 1; // the same speed on every screen
+      last = time;
+      if (mouse && !aimed) {
+        aimed = true;
+        const open = el.querySelector('.part[aria-expanded="true"]');
+        if (open) lookAtBox(open);
+        else lookAt(mouse.x, mouse.y);
+      }
+      const before = now.x;
+      const near = 1 - 0.91 ** ticks;
+      now.x += (goal.x - now.x) * near;
+      now.y += (goal.y - now.y) * near;
+      now.speed = (now.speed - now.sway * 0.05 * ticks - (now.x - before) * 0.5) * 0.94 ** ticks;
+      now.sway += now.speed * ticks;
+      paint();
       const left = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) + Math.abs(now.sway) + Math.abs(now.speed);
       frame = left > 0.004 ? requestAnimationFrame(step) : 0;
+      if (!frame) last = 0;
     };
     const lookAt = (x: number, y: number) => {
       const box = el.getBoundingClientRect();
       if (!box.width) return; // another view is open
       goal.x = Math.max(-1, Math.min(1, (x - (box.left + box.width / 2)) / (box.width * 0.36)));
       goal.y = Math.max(-1, Math.min(1, (y - (box.top + box.height * 0.28)) / (box.height * 0.6)));
+    };
+    const lookAtBox = (target: Element) => {
+      const box = target.getBoundingClientRect();
+      lookAt(box.left + box.width / 2, box.top + box.height / 2);
+    };
+    const aim = () => {
+      if (!mouse || still.matches) return;
+      aimed = false;
       frame ||= requestAnimationFrame(step);
     };
-    const follow = (event: PointerEvent) => event.pointerType === "mouse" && lookAt(event.clientX, event.clientY);
+    const follow = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      mouse = { x: event.clientX, y: event.clientY };
+      aim();
+    };
     const rest = () => {
+      if (still.matches) return;
+      mouse = null;
       goal.x = goal.y = 0;
       frame ||= requestAnimationFrame(step);
     };
     const glance = (event: FocusEvent) => {
-      const box = (event.target as HTMLElement).getBoundingClientRect();
-      lookAt(box.left + box.width / 2, box.top + box.height / 2);
+      if (still.matches) return;
+      mouse = null;
+      lookAtBox(event.target as HTMLElement);
+      frame ||= requestAnimationFrame(step);
     };
+    const freeze = () => {
+      if (!still.matches) return;
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+      mouse = null;
+      goal.x = goal.y = now.x = now.y = now.sway = now.speed = 0;
+      paint();
+    };
+    lookAgain.current = aim;
     window.addEventListener("pointermove", follow, { passive: true });
     document.documentElement.addEventListener("pointerleave", rest);
     document.addEventListener("focusin", glance);
+    still.addEventListener("change", freeze);
     return () => {
       window.removeEventListener("pointermove", follow);
       document.documentElement.removeEventListener("pointerleave", rest);
       document.removeEventListener("focusin", glance);
+      still.removeEventListener("change", freeze);
       cancelAnimationFrame(frame);
     };
   }, []);
+
+  // A role opened or closed under a mouse that has already stopped.
+  useEffect(() => lookAgain.current?.(), [shown]);
 
   // The beam swings to the line that is being read.
   useEffect(() => {
