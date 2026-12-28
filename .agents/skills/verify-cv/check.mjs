@@ -47,6 +47,12 @@ const audit = () => {
     if (!text || !el.checkVisibility() || el.closest("script,style,.sr-only,.skip-link")) continue;
     const style = getComputedStyle(el), stack = [];
     for (let x = el; x; x = x.parentElement) { const g = rgba(getComputedStyle(x).backgroundColor); if (g[3] > 0) stack.push(g); if (g[3] === 1) break; }
+    // In the strip the orange is drawn by the track, under the words on its left.
+    const track = !el.closest("html[data-view=poster]") && el.closest(".band") && document.querySelector(".track");
+    if (track && el.closest(".stops, .band-top")) {
+      const end = track.getBoundingClientRect().right - parseFloat(getComputedStyle(track, "::before").right);
+      if (el.closest(".band-top") || el.getBoundingClientRect().right <= end + 1) stack.unshift(rgba(getComputedStyle(track, "::before").backgroundColor));
+    }
     let ground = [255, 255, 255, 1];
     for (const g of stack.reverse()) ground = over(g, ground);
     const ink = rgba(style.color);
@@ -69,6 +75,17 @@ const looks = async (width, height, scheme) => {
     check(`${name} ${id} contrast`, seen.faint.length === 0, seen.faint);
     check(`${name} ${id} nothing over the edge`, seen.wide.length === 0 && seen.scroll <= 0, seen);
     check(`${name} ${id} dates fit their column`, await page.evaluate(() => [...document.querySelectorAll(".row .when")].every((e) => e.scrollWidth <= e.clientWidth + 1)));
+    if (label) {
+      const strip = await page.evaluate(() => {
+        const track = document.querySelector(".track"), box = track.getBoundingClientRect(), dial = document.querySelector("#dial");
+        const end = box.right - parseFloat(getComputedStyle(track, "::before").right);
+        const words = [...document.querySelectorAll(".stops button")].map((b) => { const r = document.createRange(); r.selectNodeContents(b); const w = r.getBoundingClientRect(); return { left: w.left, right: w.right, on: b.getAttribute("aria-pressed") === "true" }; });
+        const chosen = words.findIndex((w) => w.on), question = document.querySelector(".band-top label").getBoundingClientRect(), below = question.bottom <= box.top + 1;
+        return { end, chosen, words, value: dial.value, before: below ? -2 : question.right, room: document.querySelector(".tools").getBoundingClientRect().left - question.right, logo: document.querySelector(".band .home").getBoundingClientRect().width };
+      });
+      check(`${name} ${id} the orange ends right behind the chosen time`, strip.chosen >= 0 && strip.value === String(strip.chosen) && strip.words.every((w, i) => (i <= strip.chosen ? w.right <= strip.end - 4 : w.left >= strip.end + 4)), strip);
+      check(`${name} ${id} the times have air`, strip.logo >= 40 && strip.room >= 4 && strip.words.every((w, i) => w.left >= (i ? strip.words[i - 1].right : strip.before) + 8), strip);
+    }
     if (label) check(`${name} ${id} has one link to write`, (await page.locator("a.to-write, a.id-write, .ten a[href^='mailto:']").filter({ visible: true }).count()) >= 1);
     if (id === "poster") {
       const fit = await page.evaluate(() => {
@@ -281,6 +298,9 @@ const ways = async () => {
   const knob = await still.locator("#dial").boundingBox();
   await still.mouse.click(knob.x + knob.width / 2, knob.y + knob.height / 2);
   await still.waitForTimeout(200);
+  await still.locator("#dial").focus();
+  await still.keyboard.press("Shift");
+  check("high contrast shows the focus of the dial", await still.locator("#dial").evaluate((e) => getComputedStyle(e).outlineStyle === "solid"));
   check("the dial keeps whole steps", (await still.locator("#dial").getAttribute("step")) === "1");
   await still.screenshot({ path: `${out}/high-contrast-one.png` });
   await still.goto(url + "#bio");
@@ -363,10 +383,22 @@ const keyboard = async () => {
   const box = await page.locator("#dial").boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.62, box.y + box.height / 2, { steps: 6 });
+  await page.waitForTimeout(300);
+  check("the orange follows the knob", await page.evaluate((at) => { const fill = Number(document.querySelector(".band").style.getPropertyValue("--fill")); const track = document.querySelector(".track"), end = track.getBoundingClientRect().right - parseFloat(getComputedStyle(track, "::before").right); return fill > 1.05 && fill < 1.5 && Math.abs(end - at) < 16; }, box.x + box.width * 0.62));
   await page.mouse.move(box.x + box.width * 0.9, box.y + box.height / 2, { steps: 12 });
   await page.mouse.up();
   await page.waitForTimeout(1000);
   check("dragging picks and the knob settles", (await view(page)) === "five" && (await page.locator("#dial").inputValue()) === "2", await page.locator("#dial").inputValue());
+  // Let go between two times and press again while it glides: it must not stay there.
+  await page.mouse.move(box.x + box.width - 12, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.72, box.y + box.height / 2, { steps: 6 });
+  await page.mouse.up();
+  await page.mouse.down();
+  await page.mouse.up();
+  await page.waitForTimeout(700);
+  check("a press during the glide does not stop the orange between two times", await page.evaluate(() => { const fill = document.querySelector(".band").style.getPropertyValue("--fill"); return fill === String(Math.round(fill)) && document.querySelector("#dial").step === "1"; }), await page.locator(".band").getAttribute("style"));
   await page.context().close();
 
   const phone = await open(390, 844, "light");

@@ -36,7 +36,7 @@
   --rule: rgb(28 25 21 / 20%);
   --name-lit: #1c1915;
   --name-dim: #1c1915;
-  --signal: #ff7a00;
+  --signal: #ee7d2b;
   --on-signal: #1c1915;
   --pad: clamp(20px, 3.9vw, 104px);
   --text: clamp(16px, 0.5vw + 9px, 19px);
@@ -319,6 +319,7 @@ html[data-listening] .poster::after { opacity: 0.35; transition: opacity 0.18s v
    THE BAND: the question on the poster, the dial after the pick. The one orange thing in every view.
    ========================================================================== */
 .band { z-index: 5; background: var(--signal); color: var(--on-signal); }
+html[data-view="poster"] .track { display: contents; }
 .band label { white-space: nowrap; font-weight: 600; font-size: 1.6em; line-height: 1.2; letter-spacing: -0.016em; }
 .band-top { display: flex; align-items: center; gap: 0.8em; }
 
@@ -346,39 +347,60 @@ html[data-view="poster"] .stops button:active { translate: 0 2px; }
 
 /* Lines and tables stop growing on a very wide screen; the colours still run to its edges. */
 html:not([data-view="poster"]) { --pad: max(clamp(20px, 3.9vw, 104px), 50vw - 900px); }
-html:not([data-view="poster"]) .band { position: sticky; top: 0; padding: clamp(10px, 0.8vw, 20px) var(--pad) clamp(4px, 0.4vw, 12px); }
-.band .home { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -5px; border-radius: 50%; }
-.sections { display: none; gap: 1.5em; margin-left: 1.4em; }
+/* The orange fills up with the reader's time. --fill (components/Dial.tsx) is 0, 1 or 2 and what lies between:
+   the end of the orange stands behind that time. The three columns are equal, so that the knob keeps its place there. */
+html:not([data-view="poster"]) .band { --row: 76px; position: sticky; top: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: var(--row); align-items: center; padding-inline: var(--pad); overflow-x: clip; background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--rule); }
+html[data-view="one"] .band { --fill: 1; }
+html[data-view="five"] .band { --fill: 2; }
+html:not([data-view="poster"]) .band-top { z-index: 1; color: var(--on-signal); }
+.band .home { display: grid; flex: none; place-items: center; width: 44px; height: 44px; margin: 0 -5px; border-radius: 50%; }
+html:not([data-view="poster"]) .track { position: relative; align-self: stretch; }
+html:not([data-view="poster"]) .track::before { content: ""; position: absolute; inset: 0 calc((2 - var(--fill, 0)) * 100% / 3) 0 -100vw; background: var(--signal); }
+html:not([data-view="poster"]) .stops { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 100%; }
+html:not([data-view="poster"]) .stops button { --under: clamp(0, (var(--fill, 0) - var(--at)) * 3 + 1, 1); padding: 0.08em 22px 0 0; text-align: right; font: 400 38px / 1 var(--font-league-gothic), Impact, sans-serif; letter-spacing: 0.012em; text-transform: uppercase; white-space: nowrap; color: color-mix(in oklab, var(--on-signal) calc(var(--under) * 100%), var(--ink-2)); }
+.stops button { --at: 0; }
+.stops button:nth-child(2) { --at: 1; }
+.stops button:nth-child(3) { --at: 2; }
+html:not([data-view="poster"]) .stops button:focus-visible { outline-offset: -6px; }
+@media (hover: hover) { html:not([data-view="poster"]) .stops button[aria-pressed="false"]:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; } }
+/* Only its knob takes the pointer; a press beside it goes to the times below. */
+#dial { appearance: none; position: absolute; z-index: 1; inset: 0 0 0 calc(100% / 3 - 24px); width: auto; height: 100%; margin: 0; background: none; pointer-events: none; }
+#dial::-webkit-slider-runnable-track { height: var(--row); background: none; }
+#dial::-moz-range-track { height: var(--row); background: none; }
+#dial::-webkit-slider-thumb { appearance: none; width: 24px; height: var(--row); background: linear-gradient(var(--on-signal), var(--on-signal)) 100% 50% / 4px 100% no-repeat; pointer-events: auto; cursor: grab; touch-action: pan-y; }
+#dial::-moz-range-thumb { width: 24px; height: var(--row); border: 0; border-radius: 0; background: linear-gradient(var(--on-signal), var(--on-signal)) 100% 50% / 4px 100% no-repeat; pointer-events: auto; cursor: grab; touch-action: pan-y; }
+#dial:active::-webkit-slider-thumb { cursor: grabbing; background-size: 8px 100%; }
+#dial:active::-moz-range-thumb { cursor: grabbing; background-size: 8px 100%; }
+#dial:focus-visible { outline: none; }
+#dial:focus-visible::-webkit-slider-thumb { box-shadow: inset 0 0 0 2px var(--on-signal); }
+#dial:focus-visible::-moz-range-thumb { box-shadow: inset 0 0 0 2px var(--on-signal); }
+.tools { display: flex; align-items: center; gap: 1.4em; padding-left: 2em; }
+.sections { display: none; grid-column: 1 / -1; gap: 1.8em; margin-inline: calc(var(--pad) * -1); padding: 0 var(--pad); border-top: 1px solid var(--rule); }
 html[data-view="five"] .sections { display: flex; }
-.tools { display: flex; align-items: center; gap: 1.4em; margin-left: auto; }
-.band-top a:not(.home) { padding: 0.45em 0; text-decoration: none; border-bottom: 1.5px solid transparent; white-space: nowrap; }
-.band-top a:not(.home):is(:hover, [aria-current]) { border-color: currentColor; }
-.band-top a[aria-current] { font-weight: 600; }
-.band-top a.to-write { background: var(--on-signal); color: #f7f4ec; border: 0; border-radius: 3px; padding: 0.5em 1.1em; font-weight: 600; }
-#dial { appearance: none; display: block; width: 100%; height: 44px; background: none; margin: 0; cursor: grab; touch-action: pan-y; }
-#dial:active { cursor: grabbing; }
-#dial::-webkit-slider-runnable-track { height: 44px; background: linear-gradient(currentColor, currentColor) 0 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 1px 50% / 2px 14px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 2px 14px no-repeat, linear-gradient(currentColor, currentColor) calc(100% - 1px) 50% / 2px 14px no-repeat; }
-#dial::-moz-range-track { height: 44px; background: linear-gradient(currentColor, currentColor) 0 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 1px 50% / 2px 14px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 2px 14px no-repeat, linear-gradient(currentColor, currentColor) calc(100% - 1px) 50% / 2px 14px no-repeat; }
-#dial::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: 9px; border-radius: 50%; background: var(--on-signal); transition: scale 0.16s; }
-#dial::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--on-signal); }
-#dial:active::-webkit-slider-thumb { scale: 1.14; }
-#dial:focus-visible { outline-offset: 0; }
-html:not([data-view="poster"]) .stops { display: grid; grid-template-columns: 1fr auto 1fr; margin-top: -8px; }
-html:not([data-view="poster"]) .stops button { padding: 0.35em 0 0.5em; justify-self: start; }
-html:not([data-view="poster"]) .stops button:nth-child(2) { justify-self: center; }
-html:not([data-view="poster"]) .stops button:nth-child(3) { justify-self: end; }
-html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight: 700; }
+.band :is(.tools, .sections) a { padding: 0.45em 0; text-decoration: none; border-bottom: 1.5px solid transparent; white-space: nowrap; }
+.band :is(.tools, .sections) a:is(:hover, [aria-current]) { border-color: currentColor; }
+.sections a[aria-current] { font-weight: 600; }
+.band .tools a.to-write { background: var(--ink); color: var(--paper); border: 0; border-radius: 3px; padding: 0.5em 1.1em; font-weight: 600; }
 
-@media screen and (max-width: 1199px) {
-  html[data-view="five"] .to-poster { display: none; }
+@media screen and (max-width: 1360px) {
+  html:not([data-view="poster"]) .band label { font-size: 1.16em; }
+  html:not([data-view="poster"]) .stops button { font-size: 32px; padding-right: 18px; }
+}
+@media screen and (max-width: 1099px) {
+  .to-poster { display: none; }
+  html:not([data-view="poster"]) .stops button { font-size: 30px; }
 }
 @media screen and (max-width: 959px) {
   html { scroll-padding-top: 146px; }
   .band .menu-trigger { display: grid; }
-  .sections, html[data-view="five"] .sections, .to-poster, .to-write { display: none; }
+  .sections, html[data-view="five"] .sections, .to-write { display: none; }
+  /* Two rows: the question is all orange, the times below it fill up from edge to edge. */
+  html:not([data-view="poster"]) .band { --row: 54px; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 52px var(--row); background: linear-gradient(var(--signal), var(--signal)) 0 0 / 100% 52px no-repeat, var(--paper); }
+  html:not([data-view="poster"]) .track { grid-area: 2 / 1 / auto / -1; margin-inline: calc(var(--pad) * -1); }
+  html:not([data-view="poster"]) .stops button { font-size: clamp(24px, 7.8vw, 32px); padding-right: 15px; }
   .id-write { display: inline; }
   .id nav .id-write { background: var(--ink); color: var(--paper); border-radius: 3px; padding: 0.55em 1.1em; font-weight: 600; text-decoration: none; }
-  .tools { gap: 2px; margin-right: -10px; }
+  .tools { gap: 2px; margin-right: -10px; padding: 0; color: var(--on-signal); }
   .band label { font-size: 1.16em; }
   .band-top { gap: 0.6em; }
 }
@@ -391,11 +413,13 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
   html[data-view="poster"] .stops { gap: 8px; }
   html[data-view="poster"] .stops button { padding: 0.8em 0.2em; font-size: 1em; }
 }
-@media screen and (max-width: 820px) {
-  html:not([data-view="poster"]) .stops button { min-height: 44px; }
-}
 @media screen and (max-width: 380px) {
-  .band label { font-size: 1.02em; }
+  .band label, html:not([data-view="poster"]) .band label { font-size: 1.02em; }
+}
+@media screen and (max-width: 340px) {
+  html:not([data-view="poster"]) .band label { font-size: 0.92em; }
+  html:not([data-view="poster"]) .band-top { gap: 0.3em; }
+  .band .tools .icon-button { width: 40px; }
 }
 /* A phone on its side: a fixed dial would take half the screen. */
 @media screen and (max-height: 460px) {
@@ -426,7 +450,6 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
 /* The sentence is a title card: in the middle of what the band leaves. */
 @media screen and (min-width: 821px) and (min-height: 620px) {
   html[data-view="ten"] .ten { display: grid; align-content: center; justify-items: start; min-height: calc(100svh - 160px); padding-block: 32px 48px; }
-  html[data-view="ten"] .to-write { display: none; }
 }
 @media screen and (min-width: 1700px) { html[data-view="ten"] .ten { justify-content: center; } }
 .face { display: inline-block; overflow: clip; background: var(--sage); vertical-align: -0.1em; height: 0.86em; width: 1.16em; border-radius: 0.2em; }
@@ -717,13 +740,15 @@ html[data-move="light"]::view-transition-new(root) { z-index: 1; }
 
 /* High contrast in Windows removes backgrounds and shadows, and these are drawn with them. */
 @media (forced-colors: active) {
-  .dimmer input, #dial { appearance: auto; }
-  .dimmer input::-webkit-slider-thumb, #dial::-webkit-slider-thumb { appearance: auto; }
+  .dimmer input { appearance: auto; }
+  .dimmer input::-webkit-slider-thumb { appearance: auto; }
+  #dial::-webkit-slider-thumb { border: 2px solid CanvasText; }
+  #dial::-moz-range-thumb { border: 2px solid CanvasText; }
   i.work, i.study { border: 2px solid CanvasText; }
   i.work, .bars-by-week i { background: CanvasText; forced-color-adjust: none; }
   .band { border-block: 1px solid CanvasText; }
   html[data-view="poster"] .stops button, .bar nav .write, .not-found a { border: 1.5px solid ButtonText; }
-  .dimmer input:focus-visible { outline: 2px solid; }
+  .dimmer input:focus-visible, #dial:focus-visible { outline: 2px solid; }
   .stops button[aria-pressed="true"] { text-decoration: underline; }
 }
 
