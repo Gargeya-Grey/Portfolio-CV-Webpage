@@ -41,7 +41,7 @@ export default function Ten() {
         </li>
         <li>
           I helped a FinTech team go from <Word>idea to production</Word> about <Word><span className="n">20× faster</span></Word>. My automation tools saved{" "}
-          <Word><span className="n">5+ more hours</span></Word> on its busiest days. Its data came from{" "}
+          another <Word><span className="n">5+ hours a day</span></Word> at its busiest time of the month. Its data came from{" "}
           <Word id="banks">15+ <span className="n">top-tier</span> <span className="n">global banks</span>.</Word>
         </li>
         <li>

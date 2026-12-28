@@ -86,9 +86,9 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2024, 7],
     end: [2025, 11],
-    short: "Idea to production about 20× faster, and 5+ more hours saved on the busiest days. Data from 15+ top-tier global banks.",
+    short: "Idea to production about 20× faster, plus 5+ hours a day saved at the busiest time of the month. Data from 15+ top-tier global banks.",
     long: {
-      text: "Built Python and SQL data pipelines and real-time dashboards (Dash, Plotly) processing 10M+ transaction rows from SIX, Reuters, and 15+ global Tier-1 banks, including four of the 29 banks the Financial Stability Board names as globally systemically important.",
+      text: "Built Python and SQL data pipelines and real-time dashboards (Dash, Plotly) for a FinTech team, processing 10M+ transaction rows from SIX, Reuters, and 15+ global Tier-1 banks, including four of the 29 banks the Financial Stability Board names as globally systemically important.",
       points: [
         "Made the path from idea to demo to production approximately 20× faster by standardizing Python prototyping and dashboard templates across the team. Clients saw bespoke ideas as working demos, and their feedback went straight back in.",
         "The shared templates also made the work easier to maintain, share and reproduce, and helped the team decide faster.",
@@ -98,7 +98,7 @@ export const work: readonly Entry[] = [
     },
     poster: {
       proof: "Idea to production about 20× faster",
-      line: "Idea to production about 20× faster. A suite of automation tools saved 5+ more hours a day at mid-month and month end, the busiest time. The data: 10 million+ transaction rows from SIX, Reuters and 15+ top-tier global banks.",
+      line: "Idea to production about 20× faster. A suite of automation tools saved another 5+ hours a day at mid-month and month end, the busiest time. The data: 10 million+ transaction rows from SIX, Reuters and 15+ top-tier global banks.",
     },
     fly: { id: "banks", words: ["15+ top-tier global banks", "15+ global Tier-1 banks"] },
   },
