@@ -21,7 +21,7 @@ Welcome to the repository for my personal brand and interactive digital CV. Buil
 * **Styling:** Custom CSS (minimal reset + design tokens)
 * **Animation:** CSS and the View Transitions API
 * **Icons:** [Lucide React](https://lucide.dev/)
-* **Deployment/Hosting:** Cloudflare Pages with [@opennextjs/cloudflare](https://github.com/opennextjs/opennextjs-cloudflare)
+* **Deployment/Hosting:** [Vercel](https://vercel.com/)
 
 ---
 
@@ -56,16 +56,9 @@ npm run build
 
 ## ☁️ Deployment
 
-This project is configured to build and deploy to **Cloudflare Pages** using OpenNext:
+Vercel builds every push. `main` goes live on [cv.sgargeya.com](https://cv.sgargeya.com); every other branch gets its own preview address.
 
-* **Preview builds:**
-  ```bash
-  npm run preview
-  ```
-* **Deploy to Cloudflare:**
-  ```bash
-  npm run deploy
-  ```
+`OPENROUTER_API_KEY` is optional: without it, the light desk answers by its own rules.
 
 ---
 
@@ -78,8 +71,7 @@ This project is configured to build and deploy to **Cloudflare Pages** using Ope
 ├── scripts/              # The weekly count of merged pull requests, and the PDF
 ├── public/               # Static assets (logos, images, favicons)
 ├── package.json          # Node dependencies and project scripts
-├── tsconfig.json         # TypeScript compiler configuration
-└── wrangler.jsonc        # Cloudflare Wrangler pages environment configuration
+└── tsconfig.json         # TypeScript compiler configuration
 ```
 
 ---

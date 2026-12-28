@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react"],
     agentUpgrade: "security",
   },
-  serverExternalPackages: ["@opennextjs/cloudflare"],
   async headers() {
     return [
       {
@@ -57,7 +56,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
-import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
-// Not in a build: it starts the Cloudflare runtime, which the build machines of Vercel cannot run.
-if (process.env.NODE_ENV === "development") initOpenNextCloudflareForDev();
