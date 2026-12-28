@@ -112,12 +112,12 @@ export default function Cv() {
           <picture>
             <source
               type="image/avif"
-              srcSet="/img/linocut-head-240.avif?v=2 240w, /img/linocut-head.avif?v=2 480w"
+              srcSet="/img/linocut-head-240.avif?v=3 240w, /img/linocut-head.avif?v=3 480w"
               sizes="(max-width: 820px) 76px, 140px"
             />
             <img
-              src="/img/linocut-head.webp?v=2"
-              srcSet="/img/linocut-head-240.webp?v=2 240w, /img/linocut-head.webp?v=2 480w"
+              src="/img/linocut-head.webp?v=3"
+              srcSet="/img/linocut-head-240.webp?v=3 240w, /img/linocut-head.webp?v=3 480w"
               sizes="(max-width: 820px) 76px, 140px"
               alt="Linocut of Gargeya Sharma, smiling"
               width={480}
@@ -130,11 +130,11 @@ export default function Cv() {
         <div>
           <h1 data-heading><span data-vt="name">{SITE.name}</span></h1>
           <p className="short">
-            <strong>I turn AI into <span data-vt="tools" className="whole">tools people use</span>.</strong>
+            <strong>I architect AI <span data-vt="tools" className="whole">systems that ship</span>.</strong>
             AI engineer and founder. Published in computer vision, trained to read people by theatre and <span data-vt="bar" className="whole">VIP bartending</span> in central London. Open to consulting. Jaipur, India, working remotely.
           </p>
           <p className="long">
-            <strong>I turn AI into <span data-vt="tools" className="whole">tools people use</span>.</strong>
+            <strong>I architect AI <span data-vt="tools" className="whole">systems that ship</span>.</strong>
             AI engineer and founder. I work on learning, assessment and automation, and I combine research with product engineering. I started in professional theatre before moving into AI, which is
             why I care so much about how a system speaks, listens and teaches. Jaipur, India, working remotely.
           </p>

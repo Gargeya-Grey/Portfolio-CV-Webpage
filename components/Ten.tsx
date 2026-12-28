@@ -16,12 +16,12 @@ export default function Ten() {
           <picture>
             <source
               type="image/avif"
-              srcSet="/img/linocut-head-240.avif?v=2 240w, /img/linocut-head.avif?v=2 480w"
+              srcSet="/img/linocut-head-240.avif?v=3 240w, /img/linocut-head.avif?v=3 480w"
               sizes="(max-width: 820px) 76px, 140px"
             />
             <img
-              src="/img/linocut-head.webp?v=2"
-              srcSet="/img/linocut-head-240.webp?v=2 240w, /img/linocut-head.webp?v=2 480w"
+              src="/img/linocut-head.webp?v=3"
+              srcSet="/img/linocut-head-240.webp?v=3 240w, /img/linocut-head.webp?v=3 480w"
               sizes="(max-width: 820px) 76px, 140px"
               alt=""
               width={480}
@@ -32,8 +32,8 @@ export default function Ten() {
           </picture>
         </span>{" "}
         <span className="n"><Word id="name">{SITE.name}</Word><Word>.</Word></span>{" "}
-        <span className="n">I turn <Word>AI</Word> into</span>{" "}
-        <Word id="tools">tools <span className="n">people use</span>.</Word>
+        <span className="n">I architect <Word>AI</Word></span>{" "}
+        <Word id="tools">systems <span className="n">that ship</span>.</Word>
       </p>
       <ul>
         <li>

@@ -24,7 +24,7 @@ export type CastEntry = {
 /** What he does, in the size of a headline, and then the proof. */
 const BIO = (
   <>
-    <strong>I turn AI into tools people use.</strong>
+    <strong>I architect AI systems that ship.</strong>
     A 3,000-student institute is testing Edudojo, my AI coach. I helped a FinTech team go from idea to production about 20× faster, and saved it another 5+ hours a day at peak times.
   </>
 );
@@ -39,23 +39,6 @@ function castFor(everyone: readonly CastEntry[], lit: readonly string[]) {
 
 // The same line as the phone layout of the poster in globals.css.
 const WIDE = "(min-width: 821px) and (min-aspect-ratio: 6/5)";
-
-/** Long enough to follow his eyes to the row, short enough that he is not staring at it. */
-const GLANCE_MS = 1_900;
-
-/** One soft blink: the lid falls faster than it rises, as a real one does. */
-const BLINK_MS = 400;
-const BLINK = [
-  { transform: "translateY(-40px)", easing: "cubic-bezier(0.45, 0, 0.55, 1)" },
-  { transform: "translateY(0)", offset: 0.34 },
-  { transform: "translateY(0)", offset: 0.42, easing: "cubic-bezier(0.3, 0, 0.3, 1)" },
-  { transform: "translateY(-40px)" },
-];
-/** People blink every 2 to 7 seconds, never on a beat, and now and then twice, but not three times. */
-const TWICE_MS = 550;
-const blinkGap = (last: number) => (last !== TWICE_MS && Math.random() < 0.12 ? TWICE_MS : 2_200 + Math.random() * 4_300);
-/** After a blink, a long look to the side does not bring the next one before this. */
-const BLINK_REST_MS = 1_600;
 
 /** The first screen: name, portrait, roles, and one light that is a disc by day and a beam in the evening. */
 export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] }) {
@@ -84,127 +67,7 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
     setHeld(null);
   }
 
-  const lookAgain = useRef<(at?: Element | null) => void>(undefined);
-  const lookBack = useRef<() => void>(undefined);
-
-  // The portrait looks at the role that is open, else at the mouse or the control in focus. The cords swing after it.
-  useEffect(() => {
-    const el = stage.current;
-    if (!el) return;
-
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const now = { x: 0, y: 0, sway: 0, speed: 0 };
-    const goal = { x: 0, y: 0 };
-    let mouse: { x: number; y: number } | null = null;
-    let aimed = true;
-    let frame = 0;
-    let last = 0;
-    let blinked = 0;
-    let gap = 0;
-    let nextBlink: ReturnType<typeof setTimeout>;
-    const blink = () => {
-      clearTimeout(nextBlink);
-      gap = blinkGap(gap);
-      nextBlink = setTimeout(blink, gap);
-      if (still.matches || document.hidden || !el.offsetWidth) return; // offsetWidth is 0 while another view is open
-      blinked = performance.now();
-      for (const lid of el.querySelectorAll(".lid")) lid.animate(BLINK, BLINK_MS);
-    };
-    const paint = () => {
-      el.style.setProperty("--look-x", now.x.toFixed(3));
-      el.style.setProperty("--look-y", now.y.toFixed(3));
-      el.style.setProperty("--sway", Math.tanh(now.sway).toFixed(3)); // never past 1, however fast the mouse is
-    };
-    const step = (time: number) => {
-      const ticks = last ? Math.min(3, (time - last) / (1000 / 60)) : 1; // the same speed on every screen
-      last = time;
-      if (mouse && !aimed) {
-        aimed = true;
-        const open = el.querySelector('.part[aria-expanded="true"]');
-        if (open) lookAtBox(open);
-        else lookAt(mouse.x, mouse.y);
-      }
-      // People blink when their eyes travel far.
-      if (Math.abs(goal.x - now.x) > 0.9 && performance.now() - blinked > BLINK_REST_MS) blink();
-      const before = now.x;
-      const near = 1 - 0.91 ** ticks;
-      now.x += (goal.x - now.x) * near;
-      now.y += (goal.y - now.y) * near;
-      now.speed = (now.speed - now.sway * 0.05 * ticks - (now.x - before) * 0.5) * 0.94 ** ticks;
-      now.sway += now.speed * ticks;
-      paint();
-      const left = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) + Math.abs(now.sway) + Math.abs(now.speed);
-      frame = left > 0.004 ? requestAnimationFrame(step) : 0;
-      if (!frame) last = 0;
-    };
-    const lookAt = (x: number, y: number) => {
-      const box = el.getBoundingClientRect();
-      if (!box.width) return; // another view is open
-      goal.x = Math.max(-1, Math.min(1, (x - (box.left + box.width / 2)) / (box.width * 0.36)));
-      goal.y = Math.max(-1, Math.min(1, (y - (box.top + box.height * 0.28)) / (box.height * 0.6)));
-    };
-    const lookAtBox = (target: Element) => {
-      const box = target.getBoundingClientRect();
-      lookAt(box.left + box.width / 2, box.top + box.height / 2);
-    };
-    const aim = () => {
-      if (!mouse || still.matches) return;
-      aimed = false;
-      frame ||= requestAnimationFrame(step);
-    };
-    const follow = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      mouse = { x: event.clientX, y: event.clientY };
-      aim();
-    };
-    const rest = () => {
-      if (still.matches) return;
-      mouse = null;
-      goal.x = goal.y = 0;
-      frame ||= requestAnimationFrame(step);
-    };
-    const glance = (event: FocusEvent) => {
-      if (still.matches) return;
-      mouse = null;
-      lookAtBox(event.target as HTMLElement);
-      frame ||= requestAnimationFrame(step);
-    };
-    const freeze = () => {
-      if (!still.matches) return;
-      cancelAnimationFrame(frame);
-      for (const lid of el.querySelectorAll(".lid")) lid.getAnimations().forEach((run) => run.cancel());
-      frame = last = 0;
-      mouse = null;
-      goal.x = goal.y = now.x = now.y = now.sway = now.speed = 0;
-      paint();
-    };
-    lookAgain.current = (at) => {
-      if (!at) return aim();
-      if (still.matches) return;
-      aimed = true;
-      lookAtBox(at);
-      frame ||= requestAnimationFrame(step);
-    };
-    lookBack.current = rest;
-    nextBlink = setTimeout(blink, 1_800);
-    window.addEventListener("pointermove", follow, { passive: true });
-    document.documentElement.addEventListener("pointerleave", rest);
-    document.addEventListener("focusin", glance);
-    still.addEventListener("change", freeze);
-    return () => {
-      window.removeEventListener("pointermove", follow);
-      document.documentElement.removeEventListener("pointerleave", rest);
-      document.removeEventListener("focusin", glance);
-      still.removeEventListener("change", freeze);
-      cancelAnimationFrame(frame);
-      clearTimeout(nextBlink);
-    };
-  }, []);
-
-  // A role opened or closed under a mouse that has already stopped.
-  useEffect(() => lookAgain.current?.(), [shown]);
-
-  // A cue: he looks at the row that answers it, and the rows travel to their new places.
+  // A cue: the rows travel to their new places.
   useLayoutEffect(() => {
     const items = [...(list.current?.children ?? [])] as HTMLElement[];
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -223,16 +86,12 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
   }, [cue]);
   useEffect(() => {
     if (!cue) return;
-    // He shows where to look, then looks back at the visitor. On a phone the answer is right under him and the rows are not.
     const beside = window.matchMedia(WIDE).matches;
-    lookAgain.current?.(beside ? (cue.lit.length ? rows.current[0] : title.current) : answer.current);
-    const back = setTimeout(() => lookBack.current?.(), GLANCE_MS);
     // The whole answer stands above the band, on a phone with the rows it speaks of, and with as much of him as there is room for.
     const last = beside || !cue.lit.length ? answer.current : rows.current[cue.lit.length - 1];
     const under = (last?.getBoundingClientRect().bottom ?? 0) + 12;
     const band = document.querySelector(".band")?.getBoundingClientRect().height ?? 0;
     window.scrollTo({ top: Math.max(0, window.scrollY + under + band - window.innerHeight) });
-    return () => clearTimeout(back);
   }, [cue]);
 
   // The beam swings to the line that is being read. Observers stay mounted for the lifetime of the poster,
@@ -363,7 +222,14 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
 
       <div className="line">
         <p className="say" key={shown === null ? "bio" : cast[shown].id} data-moved={shown !== null} data-cue={!!cue}>
-          <span className="say-line">{shown === null ? BIO : cast[shown].line}</span>
+          <span className="say-line">
+            {shown === null ? BIO : (
+              <>
+                <strong>{cast[shown].name}</strong>
+                {cast[shown].line}
+              </>
+            )}
+          </span>
           <span className="say-bio">{BIO}</span>
         </p>
         <div className="answer" ref={answer} role="status" data-open={!!cue && shown === null}>
@@ -389,7 +255,15 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
         onPointerLeave={(event) => event.pointerType === "mouse" && setShown(held)}
         onBlur={(event) => event.currentTarget.contains(event.relatedTarget) || setShown(held)}
       >
-        <h2>{lead === null ? "Roles and training, latest first" : "Start with these"}</h2>
+        <h2>
+          {lead === null ? (
+            <>
+              Roles and training <span className="cast-hint">Select for proof</span>
+            </>
+          ) : (
+            "Start with these"
+          )}
+        </h2>
         <ul ref={list}>
           {cast.map((entry, index) => (
             <li key={entry.id} data-id={entry.id} data-lit={cue?.lit.includes(entry.id) || undefined}>
