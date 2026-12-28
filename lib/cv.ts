@@ -86,7 +86,7 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2024, 7],
     end: [2025, 11],
-    short: "Idea to production about 20× faster, plus 5+ hours a day saved at the busiest time of the month. Data from 15+ top-tier global banks.",
+    short: "Idea to production about 20× faster, plus 5+ hours a day saved at peak times. Data from 15+ top-tier global banks.",
     long: {
       text: "Built Python and SQL data pipelines and real-time dashboards (Dash, Plotly) for a FinTech team, processing 10M+ transaction rows from SIX, Reuters, and 15+ global Tier-1 banks, including four of the 29 banks the Financial Stability Board names as globally systemically important.",
       points: [
@@ -132,7 +132,7 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2022, 12],
     end: [2025, 11],
-    short: "Alongside the rest, a packed bar full of tourists in central London: reading a room, staying a team under pressure.",
+    short: "Alongside the rest, served thousands of customers in central London: reading a room, staying a team under pressure.",
     long: {
       text: "Alongside the technical work, and while pursuing my master’s. A hands-on education in customer communication, reading a room, teamwork under pressure, and thinking on my feet.",
       tags: [],

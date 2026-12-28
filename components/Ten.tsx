@@ -49,7 +49,7 @@ export default function Ten() {
           <Word id="drones"><span className="n">flapping-wing</span> drones.</Word>
         </li>
         <li>
-          Serving tourists at a <Word id="bar">packed bar</Word> in central London taught me to <Word><span className="n">read people.</span></Word>
+          Serving <Word>thousands</Word> as a <Word id="bar">VIP bartender</Word> in central London taught me to <Word><span className="n">read people.</span></Word>
         </li>
       </ul>
       </div>
