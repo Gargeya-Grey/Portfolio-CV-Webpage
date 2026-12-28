@@ -51,8 +51,9 @@ const BLINK = [
   { transform: "translateY(0)", offset: 0.42, easing: "cubic-bezier(0.3, 0, 0.3, 1)" },
   { transform: "translateY(-40px)" },
 ];
-/** People blink every 2 to 7 seconds, never on a beat, and now and then twice. */
-const blinkGap = () => (Math.random() < 0.12 ? 550 : 2_200 + Math.random() * 4_300);
+/** People blink every 2 to 7 seconds, never on a beat, and now and then twice, but not three times. */
+const TWICE_MS = 550;
+const blinkGap = (last: number) => (last !== TWICE_MS && Math.random() < 0.12 ? TWICE_MS : 2_200 + Math.random() * 4_300);
 /** After a blink, a long look to the side does not bring the next one before this. */
 const BLINK_REST_MS = 1_600;
 
@@ -99,11 +100,13 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
     let frame = 0;
     let last = 0;
     let blinked = 0;
+    let gap = 0;
     let nextBlink: ReturnType<typeof setTimeout>;
     const blink = () => {
       clearTimeout(nextBlink);
-      nextBlink = setTimeout(blink, blinkGap());
-      if (still.matches || document.hidden) return;
+      gap = blinkGap(gap);
+      nextBlink = setTimeout(blink, gap);
+      if (still.matches || document.hidden || !el.offsetWidth) return; // offsetWidth is 0 while another view is open
       blinked = performance.now();
       for (const lid of el.querySelectorAll(".lid")) lid.animate(BLINK, BLINK_MS);
     };
@@ -169,6 +172,7 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
     const freeze = () => {
       if (!still.matches) return;
       cancelAnimationFrame(frame);
+      for (const lid of el.querySelectorAll(".lid")) lid.getAnimations().forEach((run) => run.cancel());
       frame = last = 0;
       mouse = null;
       goal.x = goal.y = now.x = now.y = now.sway = now.speed = 0;
