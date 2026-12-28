@@ -98,6 +98,25 @@ const steady = async () => {
     await context.close();
   }
 };
+/** The portrait looks at the role under the mouse; with reduced motion it does not move. */
+const portrait = async () => {
+  const look = (page) => page.evaluate(() => Number(document.querySelector(".poster").style.getPropertyValue("--look-x")));
+  const page = await open(1440, 900, "light");
+  await page.locator(".part").first().hover();
+  await page.waitForTimeout(900);
+  const left = await look(page);
+  await page.locator(".bar .write").hover();
+  await page.waitForTimeout(900);
+  const right = await look(page);
+  check("the portrait looks at what is pointed at", left < -0.8 && right > 0.8, { left, right });
+  check("the parts of the portrait load", await page.evaluate(() => [...document.querySelectorAll(".him img")].every((i) => i.complete && i.naturalWidth > 0)));
+  await page.context().close();
+  const still = await open(1440, 900, "light", { reducedMotion: "reduce" });
+  await still.locator(".part").first().hover();
+  await still.waitForTimeout(300);
+  check("with reduced motion the portrait stays still", (await look(still)) === 0);
+  await still.context().close();
+};
 const innerHeightOk = (height) => height < 600; // very low windows scroll
 
 const half = async () => {
@@ -389,7 +408,7 @@ const paper = async () => {
 };
 
 const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [900, 600], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [768, 1024], [667, 375], [480, 300], [360, 640], [320, 568]];
-const jobs = [steady, half, beam, ways, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
+const jobs = [steady, portrait, half, beam, ways, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
 const queue = [...jobs];
 await Promise.all(Array.from({ length: 12 }, async () => {
   for (let job = queue.shift(); job; job = queue.shift()) await job().catch((e) => check("ran to the end", false, e.message.slice(0, 400)));

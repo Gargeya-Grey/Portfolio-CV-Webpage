@@ -140,7 +140,13 @@ strong { font-weight: 600; }
 .pool { position: absolute; z-index: 1; left: var(--cx); bottom: calc(var(--u) * -7); width: calc(var(--u) * 66); height: calc(var(--u) * 17); translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, #ffd9a359, transparent); opacity: calc((1 - var(--lx)) * var(--pool, 1)); }
 
 .poster h1 { position: absolute; z-index: 2; left: 50vw; translate: -50% 0; top: calc(var(--u) * 7.4); display: flex; gap: calc(var(--u) * 7.6); font: 400 calc(var(--u) * 18.1) / 0.86 var(--font-league-gothic), Impact, sans-serif; text-transform: uppercase; white-space: nowrap; color: transparent; background: radial-gradient(circle calc(var(--u) * 46) at var(--light-x, 51%) 40%, var(--name-lit) 18%, var(--name-dim) 100%); background-clip: text; -webkit-background-clip: text; }
-.him { position: absolute; z-index: 3; left: var(--cx); top: calc(var(--u) * 5.1); height: calc(var(--u) * 61); width: auto; max-width: none; translate: -41% 0; filter: grayscale(var(--lx)) contrast(calc(1 + var(--lx) * 0.12)) brightness(calc(var(--photo-light, 1) * (0.94 + var(--lx) * 0.12))); mask-image: linear-gradient(#000 calc(52% + var(--lx) * 44%), transparent calc(96% + var(--lx) * 30%)); }
+.him { position: absolute; z-index: 3; left: var(--cx); top: calc(var(--u) * 5.1); height: calc(var(--u) * 61); aspect-ratio: 3 / 4; translate: -41% 0; }
+.him > *, .him-head > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
+.him-head { transform-origin: 42.5% 40%; transform: rotate(calc(var(--look-x, 0) * 1.7deg)); will-change: transform; }
+.iris { transform: translate(calc(var(--look-x, 0) * 10px), calc(var(--look-y, 0) * 3px)); }
+.cord { transform: rotate(calc(var(--sway, 0) * 26deg)); }
+/* In the evening the print goes back into the dark, except where the beam falls. */
+.him-shade { background: radial-gradient(ellipse 58% 42% at 41% 20%, transparent 30%, var(--paper) 165%), linear-gradient(transparent 48%, var(--paper) 92%); opacity: calc((1 - var(--lx)) * (1.5 - var(--photo-light, 1) * 0.6)); mask: url("/img/him-shape.svg") 0 0 / 100% 100% no-repeat; }
 
 .cast, .line { position: absolute; z-index: 4; top: calc(var(--u) * 25.4); }
 .cast { left: var(--edge); width: calc(var(--u) * 26.8); }

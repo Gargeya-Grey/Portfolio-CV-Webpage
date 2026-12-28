@@ -6,7 +6,7 @@ The professional, shareable overview of Gargeya's work at `cv.sgargeya.com`. The
 
 "It opens on the poster with his photo and name. Then the reader picks 10 seconds, 1 minute or 5 minutes, and the CV rearranges itself." (Chosen by the owner on 28 Dec 2026 from working screens.)
 
-1. **Poster** (`components/Poster.tsx`): name, photo, five roles, one light. The question "How long have you got?" and its three buttons are on the first screen at every size.
+1. **Poster** (`components/Poster.tsx`): name, portrait, five roles, one light. The question "How long have you got?" and its three buttons are on the first screen at every size.
 2. **10 seconds** (`components/Ten.tsx`): one sentence at reading size.
 3. **1 minute** (`components/Cv.tsx`): every job and study in a table with a time axis, then the short list of papers and tools.
 4. **5 minutes** (`components/Cv.tsx`, `components/Lab.tsx`, `components/Footer.tsx`): everything, with the skills, the project filters and the contact. A browser without JavaScript gets it too. It is always in the HTML; a search engine that runs the page sees the poster first and finds the rest in the HTML, which is an accepted trade.
@@ -19,6 +19,16 @@ The orange band (`components/Dial.tsx`) is one element in all views: at the bott
 - **Dark mode (charcoal):** `--paper: #141210`, `--raised: #1d1a17`, `--ink: #efeae0`, `--ink-2: #b5ac9e`. No pure white text.
 - **Signal:** `#ff7a00`, always with `#1c1915` on it. Never orange text on paper.
 - **One light (`lib/light.ts`):** papers mix from `--lx` (1 day, 0 evening). `html.dark` and `localStorage.theme` hold the choice. The poster's dimmer can stop in between; it jumps over the middle greys and moves the second ink towards the first, so all text keeps 4.5:1.
+
+## The portrait
+
+A linocut in place of the photo (owner, 28 Dec 2026: "a part of the website rather than something as a sticker put on the top of it"). `components/Him.tsx`:
+
+- True vector art in six inks and one orange, cut into parts: the inside of the hood, the head, the eyes, the hoodie, the two cords, and the shade of the evening. No part is a photo.
+- **It looks at what the visitor looks at:** the head turns at most 1.7 degrees and the irises move towards the mouse, the job that is being read or the control in focus. The cords swing after it. `components/Poster.tsx` sets `--look-x`, `--look-y` and `--sway`.
+- The inks are printed one after the other when the page opens (inside the SVG files). In the evening the shade leaves light only where the beam falls.
+- The small face in the other views is a picture of the same print, `public/img/linocut-head.webp`. The photo stays only as the Person picture for search engines (`lib/seo.ts`).
+- Never a retouched photo, and never a second style of portrait beside it.
 
 ## Type
 
@@ -34,7 +44,7 @@ League Gothic for the poster's name and job names. Instrument Sans for all else.
 ## Motion
 
 - Changing the view and changing the light both animate the page root, so both go through `lib/move.ts`. A new press ends the old animation; the last press always wins.
-- From the poster the band, the name and the photo travel to their new place. Between the reading times the dark words and the rows travel. Everything else fades.
+- From the poster the band, the name and the portrait travel to their new place. Between the reading times the dark words and the rows travel. Everything else fades.
 - The switch in the band changes the light with a round wipe from the press (600 ms).
 - `prefers-reduced-motion: reduce` turns all of it off.
 
