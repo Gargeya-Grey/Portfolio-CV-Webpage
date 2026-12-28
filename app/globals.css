@@ -209,6 +209,7 @@ html:not([data-view="poster"]) .cue-field, .cue-field.in-stage { display: none; 
 /* His answer takes the place of the introduction. */
 /* Empty it stays in the page, so that a screen reader hears the first answer arrive. */
 .answer[data-open="false"]:not(:empty) { display: none; }
+.line > .answer:empty { padding: 0; margin: 0; }
 .say[data-cue="true"]:not([data-moved="true"]) { display: none; }
 .asked { color: var(--ink-2); line-height: 1.35; margin-bottom: 0.7em; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .says { font-size: 1.5em; line-height: 1.25; font-weight: 500; letter-spacing: -0.018em; text-wrap: pretty; }

@@ -1,5 +1,5 @@
 import type { Cue } from "@/lib/cues";
-import { DAY, EVENING, fadeLight, getLight } from "@/lib/light";
+import { fadeLight, getChoices, getGoal } from "@/lib/light";
 
 /** The light desk: a visitor's line goes in, a cue comes out, and the lights and the CV follow it. */
 type Desk = { listening: boolean; words: string; cue: Cue | null };
@@ -15,6 +15,7 @@ let desk = QUIET;
 let latest = 0;
 /** The house lights before the first cue, to give them back. */
 let before: number | null = null;
+let choicesBefore = 0;
 const listeners = new Set<() => void>();
 
 export const getDesk = () => desk;
@@ -64,7 +65,10 @@ export async function call(line: string) {
     await dip;
     if (mine !== latest) return; // a newer line was sent
     const cue = cueOf(isCue(picked) ? picked : heard);
-    before ??= getLight();
+    if (before === null) {
+      before = getGoal();
+      choicesBefore = getChoices();
+    }
     set({ listening: false, words, cue });
     fadeLight(cue.light, { save: false, ms: FADE_MS });
   } catch {
@@ -74,9 +78,8 @@ export async function call(line: string) {
 
 export function clearDesk() {
   latest++;
-  // Not when the visitor has moved the lights since: then that is the choice.
-  const ours = desk.cue && (getLight() < 50 ? EVENING : DAY) === desk.cue.light;
   set(QUIET);
-  if (before !== null && ours) fadeLight(before, { save: false, ms: FADE_MS });
+  // Not when the visitor has moved the lights since: then that is the choice.
+  if (before !== null && getChoices() === choicesBefore) fadeLight(before, { save: false, ms: FADE_MS });
   before = null;
 }

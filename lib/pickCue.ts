@@ -67,7 +67,7 @@ const INSTRUCTIONS =
 
 /** Their line without what could reach a person: mail and web addresses, handles, and long numbers in any script. */
 export const unaddressed = (words: string) =>
-  words.replace(/\S*\s?@\s?\S+|\S+\s[([]?at[)\]]?\s\S+\s[([]?dot[)\]]?\s\S+|\S+:\/\/\S+|(?:www\.|\S+\.[a-z]{2,}\/)\S*|\+?\(?\p{Nd}[\p{Nd}\s().\p{Pd}]{5,}\p{Nd}/giu, " ").trim();
+  words.replace(/\S*\s?@\s?\S+|\S+\s?[([]\s?at\s?[)\]]\s?\S+|\S+\.(?:com|in|org|net|io|ai|co|edu|gov|uk|me|dev|app)\b\S*|\S+\s[([]?at[)\]]?\s\S+\s[([]?dot[)\]]?\s\S+|\S+:\/\/\S+|(?:www\.|\S+\.[a-z]{2,}\/)\S*|\+?\(?\p{Nd}[\p{Nd}\s()./\p{Pd}]{5,}\p{Nd}/giu, " ").trim();
 
 /** A number or a name only: a message can quote the key or the line, and a log is a copy. */
 function byTheRules(why: number | string) {

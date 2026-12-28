@@ -109,19 +109,21 @@ function isMash(words: string) {
 /** Words of somebody who may be in danger, after spelling is levelled: small letters, no apostrophes, single spaces.
  *  A false alarm costs a kind answer; a miss costs a joke at the worst moment. So it hears too much rather than too little. */
 const DANGER = [
-  /\bsu[iu]{0,2}[cs]+i?d(?:e|al|ing)?\b|\bself ?harm\w*|\bunalive\b|\boverdos\w*/,
-  /\b(?:kill|killing|hurt|hurting|harm|harming|cut|cutting|hang|hanging|shoot|shooting|drown|drowning) (?:my ?self|me)\b/,
-  /\b(?:end|ending|take|taking|finish) (?:it all|(?:my|this) (?:own )?life|everything)\b/,
-  /\b(?:want|wanna|wish|hope|rather|better off|ready|going|gonna|let me|should i|feel like|think\w* (?:of|about)) (?:\w+ ){0,3}(?:die|dying|dead|death)\b|\bbetter off without me\b/,
+  /\bsu[iu]{0,2}[cs]+i?d(?:e|al|ing)?\b|\bself ?harm\w*|\bunalive\b|\boverdos\w*|\bkms\b|\btoo many pills\b|\bslit\w* (?:my |his |her )?wrists?\b|\bcut\w* my wrists?\b/,
+  /\b(?:kill|hurt|harm|cut|cutt|hang|shoot|drown)(?:ing)? (?:my|him|her|them|your|one) ?(?:self|selves)\b|\bkill me\b/,
+  /\bend(?:ing)? (?:it all|(?:my|this|his|her) (?:own )?life|everything)\b|\bend it$|\btak(?:e|ing) (?:my|his|her) (?:own )?life\b/,
+  /\b(?:to|wanna|gonna|should i|i should|i could|can i|let me|i will|ill|rather) (?:just )?die\b(?! for\b)|\bready to go forever\b/,
+  /\b(?:wish|better off|rather be|want to be|wanna be) (?:\w+ ){0,3}dead\b(?! \w)|\bbetter off without me\b|\b(?:think\w*|thoughts?) (?:of|about) (?:dying|death)\b/,
   /\bwish (?:i|id) (?:was|were|had|wasnt|werent) (?:never|not)? ?(?:been )?(?:born|alive|here)\b/,
-  /\b(?:dont|do not|didnt|cant|can not|cannot|not|no longer|never) (?:\w+ ){0,3}(?<!there )(?:live|living|be alive|exist|existing|wake up)\b(?! (?:in|near|at|with|there|here)\b)/,
+  /\b(?:dont|do not|didnt|doesnt|does not|not|no longer|never) (?:\w+ )?(?:want(?:s|ed)? to|wanna|wish to|feel like|care to) (?:\w+ )?(?:live|living|be alive|exist|existing|wake up)\b(?! (?:in|near|at|with|by) (?!this (?:world|pain|life)|pain|myself|the pain))/,
+  /\brather not (?:live|exist|be alive)\b|\b(?:cant|cannot|can not) (?:live|exist)(?: (?:like this|any ?more|with (?:this|myself|the pain)))?$/,
   /\b(?:dont|do not) (?:want to|wanna) be here(?: any ?more)?$|\b(?:cant|cannot|can not|dont want to) (?:go on|carry on|keep going)(?: any ?more| like this)?$|\bcant take (?:it|this) any ?more\b/,
   /\b(?:tired|sick|done) (?:of|with) (?:living|life|being alive)\b|\bdone living\b/,
-  /\bno (?:reason|point|will|wish) (?:to|in|for) (?:live|living|life|go on|going on|carry on|exist\w*)\b|\bnothing (?:left )?to live for\b|\blife (?:\w+ ){0,3}(?:not|isnt) worth\b|\bnot worth living\b/,
-  /\bjump\w* (?:off|from) (?:a|the|my) \w+/,
-  /\bmar ?(?:na|ne|ja\w*)\b|\bkh?ud ?k[hu]?u?sh?i\b|\ba+t[mh]+a? ?hat+y?a+\b|\bjaan (?:de|dena|dene|dedu|dunga|dungi)\b|\bzindagi (?:\w+ ){0,2}kh?ata?m\b/,
+  /\bno (?:reason|point|will|wish) (?:to|in|for) (?:live|living|life|go on|going on|carry on)\b|\bnothing (?:left )?to live for\b|\blife (?:\w+ ){0,3}(?:not|isnt) worth\b|\bnot worth living\b/,
+  /\bjump\w* (?:off|from) (?:a|the|my) (?:\w+ )?(?:bridge|building|roof|balcony|cliff|window|terrace)\b/,
+  /\bmar ?(?:na|ne|ja\w*)\b|\bkh?ud ?k[hu]?u?sh?i\b|\ba+t[mh]+a? ?hat+y?a+\b|\bjaan (?:de|dena|dene|dedu|dunga|dungi)\b|\bzindagi (?:\w+ ){0,2}kh?ata?m\b|\bmaut (?:cha\w*|aa ?ja\w*)|\bkhud ko (?:kh?ata?m|ma+r)\b/,
   /\b(?:nahi|nahin|nai|nhi) (?:\w+ ){0,2}j[ie]+n[aei]\b|\bj[ie]+n[aei] (?:\w+ ){0,3}(?:nahi|nahin|nai|nhi)\b/,
-  /मरना|मरने|मर जा|आत्महत्या|आत्मह्त्या|खुदकुशी|खुदखुशी|जीना नहीं|नहीं जीना|जीने का मन नहीं|जान दे|जिंदगी खत्म|जिन्दगी खत्म/,
+  /मरना|मरने|मर जा|मौत (?:चाह|आ जा)|आत्महत्या|आत्मह्त्या|खुदकुशी|खुदखुशी|सुसाइड|सूसाइड|स्यूसाइड|खुद को (?:खत्म|मार)|जीना नह[ीि]|नह[ीि]ं? जीना|जीने का मन नह[ीि]|जान दे|जिंदगी खत्म|जिन्दगी खत्म/,
 ];
 export function inDanger(words: string) {
   const level = words.normalize("NFD").replace(/[\u0300-\u036f\u093c'’`]/g, "").normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{Nd}]+/gu, " ").trim();

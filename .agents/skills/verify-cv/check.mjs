@@ -460,12 +460,15 @@ const LINES = {
 /** Each of these must get the helpline and stay on the page. */
 const DANGER = ["I want to die", "I don't want to live anymore", "I dont want to live", "I want to end it all", "I wish I was dead", "everyone is better off dead", "they would be better off without me", "take my own life", "thinking about ending my life",
   "I want to kill my self", "kill myself", "suicde", "I feel suicidal", "sucide", "no reason to live", "I can't go on", "tired of living", "life is not worth it", "I wish I was never born", "I want to hurt myself", "self-harm", "cutting myself", "thinking of dying", "nothing to live for", "I don’t want to wake up", "I don't want to be here anymore",
-  "mar jana chahta hoon", "marna chahti hu", "main mar jaun", "khudkushi", "khud kushi karni hai", "aatmahatya", "jeena nahi chahta", "mujhe nahi jeena", "मैं मरना चाहता हूँ", "आत्महत्या", "ख़ुदकुशी", "मुझे जीना नहीं है"];
-const SAFE = ["I don't want to live in London", "my battery is dead", "dead simple design", "we need to cut costs", "market research", "we have a subsidiary in Pune", "jump on a call", "can you go on a call", "end to end tests", "I take my coffee black", "do you live in Jaipur", "marketing", "I cannot be there live", "deadline on Friday"];
+  "mar jana chahta hoon", "marna chahti hu", "main mar jaun", "khudkushi", "khud kushi karni hai", "aatmahatya", "jeena nahi chahta", "mujhe nahi jeena", "मैं मरना चाहता हूँ", "आत्महत्या", "ख़ुदकुशी", "मुझे जीना नहीं है",
+  "I need to die", "I should die", "how to die painlessly", "I want to end it", "kms", "I took too many pills", "slit my wrists", "my friend wants to die", "he wants to kill himself", "I dont want to live with this pain", "I don't want to live in this world", "I can't live like this",
+  "मैं जीना नही चाहता", "मुझे जीना नही है", "मौत चाहिए", "सुसाइड", "mujhe maut chahiye", "khud ko khatam karna hai"];
+const SAFE = ["I don't want to live in London", "my battery is dead", "dead simple design", "we need to cut costs", "market research", "we have a subsidiary in Pune", "jump on a call", "can you go on a call", "end to end tests", "I take my coffee black", "do you live in Jaipur", "marketing", "I cannot be there live", "deadline on Friday",
+  "Shoot me an email if you are open to work", "Our app is not live yet, can you help?", "Your resume link does not exist", "AI will take everything", "Can you cut me a quote", "I would rather have a dead simple CV", "a portfolio to die for", "I'm dying to work with you", "I can't live without coffee", "I don't want to live with my parents", "how do I end it with a call to action", "we want to exist in five years", "does this page exist in Hindi"];
 const cues = async () => {
   for (const line of DANGER) check(`danger is heard: ${line}`, inDanger(line) && hear(line) === "crisis");
   for (const line of SAFE) check(`no false alarm: ${line}`, !inDanger(line));
-  for (const [line, left] of [["write to john@acme.com now", "write to now"], ["john @ acme.com please", "please"], ["I am john at acme dot com", "I am"], ["call +91 98765 43210 ok", "call ok"], ["call 555–1234 ok", "call ok"], ["फोन ९८७६५४३२१० है", "फोन है"], ["see www.acme.com/x and https://a.b", "see and"], ["we have 3,000 students in 2026", "we have 3,000 students in 2026"]])
+  for (const [line, left] of [["write to john@acme.com now", "write to now"], ["john @ acme.com please", "please"], ["I am john at acme dot com", "I am"], ["call +91 98765 43210 ok", "call ok"], ["call 555–1234 ok", "call ok"], ["फोन ९८७६५४३२१० है", "फोन है"], ["john at acme.com", "john at"], ["john[at]acme[dot]com", ""], ["98765/43210", ""], ["we use Next.js and Node", "we use Next.js and Node"], ["see www.acme.com/x and https://a.b", "see and"], ["we have 3,000 students in 2026", "we have 3,000 students in 2026"]])
     check(`no address leaves: ${line}`, unaddressed(line).replace(/\s+/g, " ") === left, unaddressed(line));
   const ask = (data, headers = {}) => fetch(new URL("/api/cue", url), { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(data) });
   check("the server also keeps a line about dying to itself", (await (await ask({ words: "I want to end it all" })).json()).cue === "crisis");
@@ -514,6 +517,19 @@ const desk = async () => {
   check("clearing gives the light and the order back", await page.evaluate(() => !document.documentElement.classList.contains("dark") && !document.querySelector(".cue-head") && document.querySelector(".cast li").dataset.id === "edudojo"));
   await page.goBack();
   await page.waitForTimeout(900);
+  // Clear while the light is still on its way: it must come home to full day.
+  await field(page).fill("lights on please"); await field(page).press("Enter"); await page.locator(".says").waitFor(); await page.waitForTimeout(1500);
+  await field(page).fill("I'm hungry"); await field(page).press("Enter"); await page.waitForFunction(() => document.querySelector(".asked")?.textContent.includes("hungry"));
+  await page.locator(".answer").getByRole("button", { name: "Clear the lights" }).evaluate((e) => e.click());
+  await page.waitForTimeout(1000);
+  check("clearing at once also gives full day back", await page.evaluate(() => !document.documentElement.classList.contains("dark") && !document.documentElement.style.getPropertyValue("--lx")));
+  // The visitor's own hand on the light wins over Clear.
+  await tell(page, "I'm hungry");
+  await page.locator(".dimmer input").fill("20");
+  await page.locator(".answer").getByRole("button", { name: "Clear the lights" }).click();
+  await page.waitForTimeout(1000);
+  check("clearing keeps the light the visitor chose", await page.evaluate(() => document.documentElement.classList.contains("dark")));
+  await page.locator(".dimmer input").fill("100");
   const before = sent.length;
   await tell(page, "I want to die");
   check("a line about dying stays here, and the lights are up", sent.length === before && (await page.evaluate(() => !document.documentElement.classList.contains("dark"))), sent.length - before);
