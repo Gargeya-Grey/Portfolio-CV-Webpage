@@ -35,6 +35,10 @@ A linocut in place of the photo (owner, 28 Dec 2026: "a part of the website rath
 
 League Gothic for the poster's name and job names. Instrument Sans for all else. No third family.
 
+**Letters stop growing at a window of about 1400px** (owner, 28 Dec 2026: on a big screen the ten seconds were "very hard to read"). The sentence stays at 62px or less, 19.5em wide, and stands in the middle of a big screen. More room becomes air, never bigger text. Only the poster's name and portrait grow with the window.
+
+The poster and the one minute open with the same line, "I build AI that asks before it answers.", so a stranger knows what he does before reading a role.
+
 ## Facts
 
 - Jobs and studies are in `lib/cv.ts`, projects in `lib/data.ts`. Every view and the print read from there; do not write a fact into a component (the ten-second sentence is the one exception: it is prose).
@@ -53,12 +57,12 @@ League Gothic for the poster's name and job names. Instrument Sans for all else.
 
 One field, "What brings you here?", in the orange band of the poster and on a phone under his words (owner, 28 Dec 2026: "I want them to just have fun with this"). `lib/desk.ts` runs it, `lib/cues.ts` has every reply.
 
-- **It surprises, it does not teach.** The note says that an AI picks the reply (owner, 28 Dec 2026: where it is used must be "super clear"). No percentages, no "how it did that". Replies are short, in his voice, and flatter the visitor, never him. A serious line gets a crisp answer with proof.
+- **It surprises, it does not teach.** The eye in the field says that an AI picks the reply, on hover, focus or tap. It is not a line on the page (owner, 28 Dec 2026: "no point in adding this line so visible"). No percentages, no "how it did that". Replies are short, in his voice, and flatter the visitor, never him. A serious line gets a crisp answer with proof.
 - **A cue:** the stage goes a third darker (0.2 s, no spinner), the house lights go down, the beam finds the row that answers and he glances at it, then looks back at the visitor (on a phone he glances down at the answer: the rows are not on the screen), then his line appears in place of the introduction. That row comes first, also when it is not on the poster otherwise. In one minute the visitor's line stands on top.
 - The light is not saved. "Clear the lights" gives the old light and order back.
 - **Light needs air:** a lit row's glow reaches past its words on both sides. The other rows stay readable (4.5:1).
 - Every fact in a reply is also in `lib/cv.ts` or `lib/data.ts`. When you change one there, look here too.
-- **Privacy:** the note under the field is a promise. `lib/pickCue.ts` sends the line, without addresses and long numbers, to an outside service, asks for a provider that keeps no copy, and never logs the line. Do not write "never stored": OpenRouter samples a few lines anonymously and keeps what the law asks for. A line about suicide is answered on the page and never sent.
+- **Privacy:** the note behind the eye is a promise. `lib/pickCue.ts` sends the line, without addresses and long numbers, to an outside service, asks for a provider that keeps no copy, and never logs the line. Do not write "never stored": OpenRouter samples a few lines anonymously and keeps what the law asks for. A line about suicide is answered on the page and never sent.
 - Without the secret `OPENROUTER_API_KEY`, or after 1.2 seconds, the plain rules in `lib/cues.ts` choose.
 
 ## Addresses

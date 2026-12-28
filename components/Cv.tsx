@@ -129,7 +129,8 @@ export default function Cv() {
         <div>
           <h1 data-heading><span data-vt="name">{SITE.name}</span></h1>
           <p className="short">
-            AI engineer and founder. I build <span data-vt="asks" className="whole">AI that asks</span> before it answers, shaped around how people think. Started in{" "}
+            <strong>I build <span data-vt="asks" className="whole">AI that asks</span> before it answers.</strong>
+            AI engineer and founder, working around how people think. Started in{" "}
             <span data-vt="stage" className="whole">theatre</span>. Open to consulting. Jaipur, India, working remotely.
           </p>
           <p className="long">

@@ -20,8 +20,13 @@ export type CastEntry = {
   listed: boolean;
 };
 
-const BIO =
-  "I build AI for learning, assessment and automation, around how people think. I started in theatre, which is why I care so much about how a system speaks, listens and teaches.";
+/** What he does, in the size of a headline, and then why it is different. */
+const BIO = (
+  <>
+    <strong>I build AI that asks before it answers.</strong>
+    For learning, assessment and automation, shaped around how people think. I started in theatre.
+  </>
+);
 
 /** The rows that answer a cue come first, also those that are not on the poster otherwise. The number of rows stays. */
 function castFor(everyone: readonly CastEntry[], lit: readonly string[]) {

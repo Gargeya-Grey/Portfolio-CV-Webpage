@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Eye } from "lucide-react";
 import { call, getDesk, getQuietDesk, subscribeToDesk, warmDesk } from "@/lib/desk";
 
 const INVITATION = "What brings you here?";
@@ -12,6 +12,7 @@ export default function CueField({ place }: { place: "band" | "stage" }) {
   const note = useId();
   const { cue } = useSyncExternalStore(subscribeToDesk, getDesk, getQuietDesk);
   const [words, setWords] = useState("");
+  const [told, setTold] = useState(false);
 
   function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,13 +34,24 @@ export default function CueField({ place }: { place: "band" | "stage" }) {
           enterKeyHint="go"
           placeholder={cue ? "Try another line" : place === "band" ? INVITATION + " Try “I’m hiring”" : INVITATION}
           aria-label={INVITATION}
-          aria-describedby={note}
           onFocus={warmDesk}
           onChange={(event) => setWords(event.target.value)}
         />
+        <span
+          className="cue-eye"
+          data-open={told}
+          onPointerEnter={(event) => event.pointerType === "mouse" && setTold(true)}
+          onPointerLeave={(event) => event.pointerType === "mouse" && setTold(false)}
+          onKeyDown={(event) => event.key === "Escape" && setTold(false)}
+          onBlur={() => setTold(false)}
+        >
+          <button type="button" aria-label="Who reads this line?" aria-describedby={note} onFocus={(event) => event.currentTarget.matches(":focus-visible") && setTold(true)} onClick={() => setTold(true)}>
+            <Eye size={18} aria-hidden="true" />
+          </button>
+          <span id={note} role="tooltip">An outside AI picks my reply. I keep no copy.</span>
+        </span>
         <button type="submit" aria-label="Send"><ArrowRight size={20} aria-hidden="true" /></button>
       </div>
-      <p id={note}>An outside AI picks my reply. I keep no copy.</p>
     </form>
   );
 }
