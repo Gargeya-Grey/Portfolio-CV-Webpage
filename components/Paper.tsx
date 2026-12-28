@@ -51,6 +51,7 @@ export default function Paper() {
   // The two that say most about the work with language models first.
   const lead = ["Harness Arena", "TwinAatma"];
   const code = projects.filter((project) => project.type === "repo").sort((a, b) => Number(lead.includes(b.title)) - Number(lead.includes(a.title)));
+  // The research code of the master's is linked under Education.
   const written = projects.filter((project) => project.publication || project.type === "writing");
   return (
     <div className="paper">

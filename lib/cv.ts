@@ -47,7 +47,7 @@ export const work: readonly Entry[] = [
         "Edudojo is piloting with Parishkar, a 3,000-student institute whose management is invested in testing and improving it.",
         "Building progress tracking for learners, teachers, and evaluators to measure support over time. Individual journeys help teachers and AI tailor its content, approach, and timing.",
       ],
-      tags: ["AI architecture", "Generative AI", "LLM agents", "OpenRouter", "Supabase", "Google Cloud", "Vercel", "Product strategy"],
+      tags: ["AI architecture", "Generative AI", "LLM agents", "OpenRouter", "Supabase", "Google Cloud", "Vercel", "Education strategy"],
     },
     poster: {
       line: "Socratic AI for learning and assessment, in English and Hindi. Edudojo is piloting with Parishkar, a 3,000-student institute whose management is invested in testing and improving it.",
@@ -87,7 +87,7 @@ export const work: readonly Entry[] = [
       text: "Built Python and SQL data pipelines and real-time dashboards (Dash, Plotly) processing 10M+ transaction rows from SIX, Reuters, and 15+ global Tier-1 banks, including four of the 29 banks the Financial Stability Board names as globally systemically important.",
       points: [
         "Made the path from idea to demo to production approximately 20× faster by standardizing Python prototyping and dashboard templates across the team.",
-        "Saved 5+ hours a day around mid-month and month-end reporting by automating bank rate-submission operations.",
+        "Saved 5+ hours a day in the mid-month and month-end reporting periods by automating bank rate-submission operations.",
       ],
       tags: ["Python", "SQL", "Data pipelines", "Data visualization", "Dash", "Plotly", "Process automation"],
     },
@@ -173,7 +173,7 @@ export const studies: readonly Entry[] = [
 
 /** The PDF's opening. The screen has its own, warmer one in components/Cv.tsx. */
 export const summary =
-  "AI engineer and founder who takes applications on large language models (LLMs) from idea to working product: AI agents and multi-agent systems, LLM evaluation, Model Context Protocol (MCP) servers, and speech-to-text tools. Founder of Edudojo, a Socratic AI coach in beta. Before that: founding member and lead AI architect at Evvolv; data scientist at RVS Consensus+, with Python and SQL pipelines over 10M+ rows from 15+ global banks; and machine learning consultant at Imperial College London. MSc in Artificial Intelligence with Distinction, and co-author of a journal paper on deep learning for computer vision. Began in professional theatre, and cares about how a system speaks, listens and teaches.";
+  "AI engineer and founder who takes applications on large language models (LLMs) from idea to working product: AI agents and multi-agent systems, LLM evaluation, Model Context Protocol (MCP) servers, and speech-to-text tools. Founder of Edudojo, a Socratic AI coach in beta. Before that: founding member and lead AI architect at Evvolv; data scientist at RVS Consensus+, with Python and SQL pipelines over 10M+ rows from 15+ global banks; and machine learning consultant at Imperial College London. MSc in Artificial Intelligence with Distinction, and co-author of a journal paper on deep learning for computer vision. Began in professional theatre, and cares how a system speaks and listens.";
 
 /** Each item is shown by a job on this page, a public repository or the public profile. Nothing else goes in. */
 export const skills: readonly { name: string; items: readonly string[] }[] = [

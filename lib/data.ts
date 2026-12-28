@@ -24,7 +24,7 @@ export type Project = {
 export const projects: Project[] = [
     {
         title: "Odicto",
-        description: "Free, open-source voice typing for Windows, macOS and Linux (X11). Tap a hotkey, speak, and your words land at the cursor in any app.",
+        description: "Free, open-source voice typing for Windows, with early macOS and Linux support. Tap a hotkey, speak, and your words land at the cursor in any app.",
         contribution: "Built speech-to-text dictation with local Whisper by default (zero telemetry), live captions, LLM editing of selected text, thread memory, terminal-safe typing, and an auto-updating installer (v1.5.0).",
         brief: { title: "Odicto", line: "Voice typing for Windows: tap, speak, and the words land at the cursor." },
         tags: ["Speech-to-Text", "Whisper", "Python", "PySide6"],
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     },
     {
         title: "Harness Arena",
-        description: "An LLM evaluation lab. It runs the same 80 tasks, in five levels of difficulty, through Claude Code, Codex, Gemini CLI and other coding agents, scores the answers automatically, and compares models side by side in a local dashboard on quality, cost, latency, tokens, and reliability.",
+        description: "An LLM evaluation lab. It runs the same tasks, 80 of them in five levels of difficulty, through Claude Code, Codex, OpenCode and other coding agents, scores the answers automatically, and compares models side by side in a local dashboard on quality, cost, latency, tokens, and reliability.",
         brief: { title: "Harness Arena", line: "The same test for every coding agent, compared side by side." },
         tags: ["LLM Evaluation", "Benchmarking", "Node.js", "CLI Harnesses"],
         href: "https://github.com/Gargeya-Grey/harness-arena",

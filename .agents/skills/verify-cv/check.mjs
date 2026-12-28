@@ -337,20 +337,20 @@ const moves = async () => {
 /** What software gets out of a PDF: PyMuPDF gives the order in the file, pdftotext its own guess from the layout. */
 const python = (...args) => execFileSync("python", [new URL("../../../scripts/pdf.py", import.meta.url).pathname.replace(/^\/(\w:)/, "$1"), ...args], { encoding: "utf8" });
 const readers = { pymupdf: (file) => python("--text", file), pdftotext: (file) => execFileSync("pdftotext", ["-enc", "UTF-8", file, "-"], { encoding: "utf8" }) };
-const letters = (text) => text.replace(/[\s•\f]+/g, "");
+const words = (text) => text.replace(/•/g, " ").replace(/\s+/g, " ").trim();
 const firstGap = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return { page: a.slice(Math.max(0, i - 40), i + 40), pdf: b.slice(Math.max(0, i - 40), i + 40) }; };
 
 const paper = async () => {
   const page = await open(1440, 900, "dark", { reducedMotion: "reduce" });
   await page.locator(".dimmer input").fill("30");
-  await page.pdf({ path: `${out}/from-poster.pdf`, preferCSSPageSize: true });
+  await page.pdf({ path: `${out}/from-poster.pdf`, preferCSSPageSize: true, tagged: true });
   // The words of the page in reading order: each date and result directly after its job.
+  await page.emulateMedia({ media: "print" });
   const sheet = await page.locator(".paper").evaluate((e) => ({
-    text: e.textContent,
+    text: e.innerText,
     sections: [...e.querySelectorAll("h2")].map((h) => h.textContent),
     jobs: [...e.querySelectorAll(".where")].map((p) => p.textContent),
   }));
-  await page.emulateMedia({ media: "print" });
   const pale = await page.locator(".paper").evaluate((e) => [e, ...e.querySelectorAll("*")].filter((x) => { const s = getComputedStyle(x); return !/^rgb\((17, 17, 17|68, 68, 68)\)$/.test(s.color) || parseFloat(s.fontSize) < 11 || !x.checkVisibility({ opacityProperty: true, visibilityProperty: true }); }).map((x) => x.outerHTML.slice(0, 80)));
   check("the PDF has no pale, tiny or hidden words", pale.length === 0, pale);
   await page.emulateMedia({ media: null });
@@ -361,14 +361,18 @@ const paper = async () => {
   for (const [name, file] of [["print", `${out}/from-poster.pdf`], ["offered file", offered]])
     for (const [reader, read] of Object.entries(readers)) {
       let seen = "";
-      try { seen = letters(read(file)); } catch (e) { seen = "could not read: " + e.message.slice(0, 200); }
-      check(`${name}, read by ${reader}: the same words in the same order as the page`, seen === letters(sheet.text), firstGap(letters(sheet.text), seen));
+      try { seen = read(file); } catch (e) { seen = "could not read: " + e.message.slice(0, 200); }
+      check(`${name}, read by ${reader}: the same words in the same order as the page`, words(seen) === words(sheet.text), firstGap(words(sheet.text), words(seen)));
+      const lines = seen.split(/[\r\n\f]+/).map((line) => line.trim());
+      check(`${name}, read by ${reader}: each section name has its own line`, sheet.sections.every((s) => lines.includes(s)), lines.slice(0, 12));
     }
-  const about = readFileSync(offered, "latin1");
-  check("the offered file names its author, subject and keywords", ["/Author", "/Subject", "/Keywords"].every((key) => about.includes(key)));
+  let about = {};
+  try { about = JSON.parse(python("--look", offered)); } catch (e) { about = { error: e.message.slice(0, 200) }; }
+  check("the offered file has only dark letters of 9pt or more and no pictures", about.colours?.every((c) => ["111111", "444444"].includes(c)) && about.smallest >= 9 && !about.clear && !about.images, about);
+  check("the offered file has tags, author, subject and keywords", about.tagged && about.author === "Gargeya Sharma" && !!about.subject && !!about.keywords, about);
   await stop(page, "5 minutes").click();
   await page.getByRole("button", { name: "Writing", exact: true }).click();
-  await page.pdf({ path: `${out}/from-five-filtered.pdf`, preferCSSPageSize: true });
+  await page.pdf({ path: `${out}/from-five-filtered.pdf`, preferCSSPageSize: true, tagged: true });
   await page.context().close();
   for (const name of ["from-poster", "from-five-filtered", "offered"]) {
     const sheets = readFileSync(`${out}/${name}.pdf`, "latin1").match(/\/Type\s*\/Page\b(?!s)/g)?.length;
