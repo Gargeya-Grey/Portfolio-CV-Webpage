@@ -3,6 +3,7 @@
 | Feature | File | Where |
 |---|---|---|
 | Poster and light | [poster.md](poster.md) | `#bio` or no hash |
+| Light desk | [light-desk.md](light-desk.md) | The field in the band of the poster |
 | Dial, views and menu | [dial.md](dial.md) | The orange band in every view |
 | The last three months | [activity.md](activity.md) | `#one-minute`, `#five-minutes` |
 | Project filters | [project-filters.md](project-filters.md) | `#lab` |

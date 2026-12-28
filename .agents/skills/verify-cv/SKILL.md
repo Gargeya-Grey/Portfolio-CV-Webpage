@@ -22,6 +22,7 @@ The surface is one public web page (`/`) plus a 404 page. `check.mjs` in this fo
 - keyboard, dragging the knob, the menu dialog, and where the focus goes;
 - the dial and the light pressed inside each other;
 - the beam on every role, read from the pixels; the way back from the 404 page; the page in a later year;
+- the light desk: what the rules hear, the lights, the order, clearing, and every reply at five sizes;
 - the graph of the last 13 weeks: every bar, the right total, and hidden when its data is old;
 - print from the poster and from a filtered list (three pages or fewer), and the page without JavaScript;
 - the PDF as software reads it: PyMuPDF and `pdftotext` must both give the words of the page in the same order, for the print and for the file that "Download PDF" gives. No pale, tiny or hidden words.

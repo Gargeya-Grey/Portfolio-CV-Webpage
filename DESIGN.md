@@ -48,6 +48,18 @@ League Gothic for the poster's name and job names. Instrument Sans for all else.
 - The switch in the band changes the light with a round wipe from the press (600 ms).
 - `prefers-reduced-motion: reduce` turns all of it off.
 
+## The light desk
+
+One field in the orange band of the poster: "Tell the lights why you’re here" (owner, 28 Dec 2026: "I want them to just have fun with this"). `lib/desk.ts` runs it, `lib/cues.ts` has every reply.
+
+- **It surprises, it does not teach.** No label for the technique, no percentages, no "how it did that". Replies are short, in his voice, and flatter the visitor, never him. A serious line gets a crisp answer with proof.
+- **A cue:** the stage goes a third darker (0.2 s, no spinner), the house lights go down, the beam finds the row that answers and he looks at it, then his line appears in place of the introduction. That row comes first, also when it is not on the poster otherwise. In one minute the visitor's line stands on top.
+- The light is not saved. "Clear the lights" gives the old light and order back.
+- **Light needs air:** a lit row's glow reaches past its words on both sides. The other rows stay readable (4.5:1).
+- Every fact in a reply is also in `lib/cv.ts` or `lib/data.ts`. When you change one there, look here too.
+- **Privacy:** the note under the field is a promise. `lib/pickCue.ts` sends the line, without addresses and long numbers, to an outside service, asks for a provider that keeps no copy, and never logs the line. Do not write "never stored": OpenRouter samples a few lines anonymously and keeps what the law asks for. A line about suicide is answered on the page and never sent.
+- Without the secret `OPENROUTER_API_KEY`, or after 1.2 seconds, the plain rules in `lib/cues.ts` choose.
+
 ## Addresses
 
 `#ten-seconds`, `#one-minute`, `#five-minutes`; `#bio` or none is the poster. `#ventures`, `#education`, `#lab`, `#contact` and `#experience-<id>` open the five minutes at that place, because old links use them (`lib/view.ts`). Leaving the poster adds one step to the history and turning the dial adds none, so Back from a reading time returns to the poster. A section link is a step of its own.

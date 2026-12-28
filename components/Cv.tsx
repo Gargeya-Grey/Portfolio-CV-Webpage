@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Activity from "@/components/Activity";
+import CueHead from "@/components/CueHead";
 import GoButton from "@/components/GoButton";
 import Lab from "@/components/Lab";
 import PdfLink from "@/components/PdfLink";
@@ -103,6 +104,7 @@ function Brief({ title, published }: { title: string; published: boolean }) {
 export default function Cv() {
   return (
     <div className="cv" style={{ "--years": COUNT } as CSSProperties}>
+      <CueHead />
       <header className="id">
         <span className="face" data-vt="face">
           <picture>

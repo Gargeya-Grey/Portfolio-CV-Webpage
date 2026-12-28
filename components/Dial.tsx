@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import CueField from "@/components/CueField";
 import Logo from "@/components/Logo";
 import { MenuButton, SECTIONS } from "@/components/Menu";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -151,6 +152,7 @@ export default function Dial() {
 
   return (
     <div className="band" data-vt="band" role="group" aria-label="Reading time">
+      <CueField />
       <div className="band-top">
         <a className="home" href="#bio" aria-label="Back to the poster">
           <Logo variant="onLight" size={34} alt="" />

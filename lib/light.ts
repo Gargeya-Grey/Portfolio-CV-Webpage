@@ -71,10 +71,12 @@ export function setLight(value: number) {
   paint(value);
 }
 
-/** The dimmer's Down and Up. */
-export function fadeLight(to: number) {
+/** The dimmer's Down and Up, and a cue from the light desk, which does not change the saved choice. */
+export function fadeLight(to: number, { save = true, ms = 1100 } = {}) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setLight(to);
+    cancelAnimationFrame(fade);
+    want(to, save);
+    paint(to);
     return;
   }
   cancelAnimationFrame(fade);
@@ -83,7 +85,7 @@ export function fadeLight(to: number) {
   let lastDark = from < 50;
   const begin = performance.now();
   const step = (now: number) => {
-    const k = Math.min(1, Math.max(0, (now - begin) / 1100));
+    const k = Math.min(1, Math.max(0, (now - begin) / ms));
     const value = k === 1 ? to : from + (to - from) * (1 - Math.pow(1 - k, 3));
     const rounded = Math.round(value);
     const nowDark = value < 50;
@@ -92,7 +94,7 @@ export function fadeLight(to: number) {
       lastNotified = rounded;
       lastDark = nowDark;
     }
-    want(value, true, shouldNotify, k === 1);
+    want(value, save, shouldNotify, k === 1);
     paint(value);
     if (k < 1) fade = requestAnimationFrame(step);
   };

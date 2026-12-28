@@ -96,7 +96,7 @@ strong { font-weight: 600; }
    ========================================================================== */
 @media screen {
   .paper { display: none; }
-  html:not([data-view]) :is(.band, .ten, .cv .short, .briefs, .id, .dimmer, .menu-trigger, .project-filters, .copy-button),
+  html:not([data-view]) :is(.band, .ten, .cv .short, .briefs, .id, .dimmer, .cue-field, .menu-trigger, .project-filters, .copy-button),
   html[data-view="poster"] :is(.ten, .cv, .contact),
   html[data-view="ten"] :is(.poster, .cv, .contact),
   html[data-view="one"] :is(.poster, .ten, .contact, .cv .long, #lab),
@@ -183,6 +183,48 @@ strong { font-weight: 600; }
 .at { color: var(--ink-2); padding-top: 0.9em; }
 @keyframes rise { from { opacity: 0; translate: 0 8px; } }
 
+/* ==========================================================================
+   THE LIGHT DESK: one line from the visitor, and the lights and the CV answer (lib/desk.ts).
+   The field stands under his words on a large screen, and in the orange band on all others.
+   ========================================================================== */
+.cue-field { position: relative; flex: 1; min-width: 0; max-width: 600px; }
+.cue-field > div { display: flex; align-items: center; padding-left: 16px; border-radius: 3px; background: #f7f4ec; color: var(--on-signal); }
+.cue-field > div:has(input:focus-visible) { box-shadow: 0 0 0 2px var(--signal), 0 0 0 4px var(--on-signal); }
+.cue-field input { flex: 1; min-width: 0; height: 52px; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 1.08em; text-overflow: ellipsis; }
+.cue-field input:focus-visible { outline: none; }
+.cue-field input::placeholder { color: #5b544a; opacity: 1; }
+.cue-field button { display: grid; place-items: center; flex: none; width: 52px; height: 52px; }
+.cue-field > p { position: absolute; top: calc(100% + 5px); left: 0; font-size: 13px; line-height: 1.3; white-space: nowrap; }
+html[data-view="poster"] .band-top { margin-left: auto; }
+html:not([data-view="poster"]) .cue-field { display: none; }
+
+/* His answer takes the place of the introduction. */
+.answer { display: none; }
+.answer[data-open="true"] { display: block; }
+.say[data-cue="true"]:not([data-moved="true"]) { display: none; }
+.asked { color: var(--ink-2); line-height: 1.35; margin-bottom: 0.7em; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.says { font-size: 1.5em; line-height: 1.25; font-weight: 500; letter-spacing: -0.018em; text-wrap: pretty; }
+.onward { display: flex; flex-wrap: wrap; gap: 0 1.5em; padding-top: 0.7em; }
+.onward > * { padding: 0.55em 0; }
+.onward a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.24em; }
+.onward button { color: var(--ink-2); }
+.answer .asked { animation: rise 0.3s var(--ease-out) 0.3s both; }
+.answer .says { animation: rise 0.45s var(--ease-out) 0.42s both; }
+.answer .onward { animation: arrive 0.4s ease 0.75s both; }
+.line:has(.answer[data-open="true"]) .at { display: none; }
+
+/* While the desk listens the stage goes a third darker. No spinner. It lets go only when the house
+   lights are already on their way down, else the day flashes up in between. */
+.poster::after { content: ""; position: absolute; inset: 0; z-index: 5; background: #141210; opacity: 0; transition: opacity 0.4s ease 0.2s; pointer-events: none; }
+html[data-listening] .poster::after { opacity: 0.35; transition: opacity 0.18s var(--ease-out); }
+
+/* The rows that answer. The light needs air around the words. */
+.cast li { position: relative; }
+.cast li::before { content: ""; position: absolute; inset: 0 -18px; border-radius: 6px; background: linear-gradient(90deg, #ffd9a338, #ffd9a314); opacity: 0; transition: opacity 0.4s ease 0.25s; }
+.cast li[data-lit]::before { opacity: 1; }
+.cast li > * { position: relative; }
+.cast[data-cue="true"] .part :is(span, i) { color: var(--ink); }
+
 /* A low window: the list gives up air before it gives up a line. */
 @media screen and (min-width: 821px) and (max-height: 760px) {
   .poster { --band-h: 88px; }
@@ -192,12 +234,18 @@ strong { font-weight: 600; }
   .part { padding: calc(var(--u) * 0.2) 0 calc(var(--u) * 0.26); }
   .part i { line-height: 1.2; }
   .say { font-size: 1.05em; }
+  .asked { -webkit-line-clamp: 1; }
+  .says { font-size: 1.3em; }
 }
 
 @media screen and (min-width: 821px) and (max-width: 1180px) {
   .disc { width: calc(var(--u) * 39); top: calc(var(--u) * 24.5); }
   .cast { font-size: 14px; width: calc(var(--u) * 27); }
   .say { font-size: 1.05em; }
+  .asked { -webkit-line-clamp: 1; }
+  .says { font-size: 1.12em; }
+  .onward { padding-top: 0.3em; }
+  .onward > * { padding: 0.35em 0; }
   .line { width: calc(var(--u) * 18.4); }
 }
 
@@ -222,6 +270,8 @@ strong { font-weight: 600; }
   .say-line { display: none; }
   .say-bio { display: inline; }
   .say[data-moved="true"] { animation: none; }
+  .answer { padding-bottom: 10px; }
+  .cast li::before { inset-inline: -12px; }
   .cast { padding-top: 32px; }
   .part { padding: 13px 0 14px; }
   .part b { font-size: 30px; white-space: normal; }
@@ -261,8 +311,16 @@ html[data-view="poster"] .stops button { background: var(--on-signal); color: #f
 html[data-view="poster"] .stops button:active { translate: 0 2px; }
 /* The poster is never taller than the photo; the question takes what is left. */
 @media screen and (min-width: 821px) { html[data-view="poster"] .band { min-height: max(104px, calc(100svh - 62vw)); } }
+@media screen and (min-width: 821px) and (max-width: 1180px) {
+  html[data-view="poster"] .band { gap: 18px; }
+  html[data-view="poster"] .stops button { padding-inline: 0.95em; font-size: 1em; }
+}
 @media (hover: hover) { html[data-view="poster"] .stops button:hover { background: #3a332b; } }
-@media screen and (min-width: 821px) and (max-height: 760px) { html[data-view="poster"] .band { min-height: 88px; padding-block: 10px; } }
+@media screen and (min-width: 821px) and (max-height: 760px) {
+  html[data-view="poster"] .band { min-height: 88px; padding-block: 10px; }
+  .cue-field :is(input, button) { height: 44px; }
+  .cue-field > p { top: calc(100% + 3px); }
+}
 
 /* Lines and tables stop growing on a very wide screen; the colours still run to its edges. */
 html:not([data-view="poster"]) { --pad: max(clamp(20px, 3.9vw, 104px), 50vw - 900px); }
@@ -302,6 +360,9 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
 }
 @media screen and (max-width: 820px), screen and (max-aspect-ratio: 6/5) {
   html[data-view="poster"] .band { flex-direction: column; align-items: stretch; gap: 10px; min-height: 0; padding-block: 12px max(14px, env(safe-area-inset-bottom)); }
+  .cue-field { flex: none; max-width: none; }
+  html[data-view="poster"] .band-top { margin-left: 0; }
+  .cue-field > p { position: static; white-space: normal; padding-top: 5px; }
   html[data-view="poster"] .stops { gap: 8px; }
   html[data-view="poster"] .stops button { padding: 0.8em 0.2em; font-size: 1em; }
 }
@@ -316,8 +377,10 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
   html { scroll-padding-top: 20px; }
   html:not([data-view="poster"]) .band { position: static; }
 }
+@media screen and (max-height: 460px) { html[data-view="poster"] .cue-field { display: none; } }
 @media screen and (max-height: 460px) and (min-width: 640px) {
   html[data-view="poster"] .band { flex-direction: row; align-items: center; min-height: 0; padding-block: 6px; }
+
   html[data-view="poster"] .stops button { padding: 0.6em 0.9em; }
 }
 
@@ -385,13 +448,25 @@ html[data-view="five"] .id nav { grid-column: 2; justify-content: flex-start; pa
 .time i { position: absolute; top: 1.16em; height: 0.62em; border-radius: 99px; }
 i.work { background: var(--ink); }
 i.study { box-shadow: inset 0 0 0 2px var(--ink); }
-.when { position: absolute; top: 2.1em; font-size: 0.9em; line-height: 1.35; color: var(--ink-2); white-space: nowrap; background: var(--paper); padding: 0 0.35em; margin: 0 -0.35em; }
+.when { position: absolute; top: 2.1em; font-size: 0.9em; line-height: 1.35; color: var(--ink-2); white-space: nowrap; background: color-mix(in oklab, #ffd9a3 var(--tint, 0%), var(--paper)); padding: 0 0.35em; margin: 0 -0.35em; }
 .axis { border-top: 0; color: var(--ink-2); font-size: 0.88em; }
 .axis > * { padding: 0 0 0.35em; }
 .axis .time { background: none; height: 1.9em; }
 .axis .time span { position: absolute; top: 0.1em; }
 .key { display: flex; gap: 1.4em; }
 .key i { display: inline-block; width: 1.9em; height: 0.6em; border-radius: 99px; margin-right: 0.5em; }
+
+/* A cue in the table: the line that was typed, and light with room around the rows that answer it. */
+.cue-head { display: grid; justify-items: start; gap: 0.35em; padding: 0.4em 0 clamp(28px, 2.6vw, 64px); }
+.cue-head .cue-words { font-weight: 500; font-size: clamp(28px, 3vw, 80px); line-height: 1.12; letter-spacing: -0.032em; max-width: 24em; text-wrap: balance; overflow-wrap: anywhere; }
+.cue-head p:not(.cue-words) { font-size: 1.2em; line-height: 1.4; }
+.cue-head button { color: var(--ink-2); padding: 0.55em 0; }
+html[data-view="one"] .cv section:has(> .row) { display: flex; flex-direction: column; }
+.row { position: relative; }
+.row::before { content: ""; position: absolute; z-index: 0; inset: 0 calc(var(--pad) * -0.6); padding: 0; border-radius: 8px; background: linear-gradient(90deg, color-mix(in oklab, #ffd9a3 34%, var(--paper)), color-mix(in oklab, #ffd9a3 10%, var(--paper))); opacity: var(--lit, 0); transition: opacity 0.4s ease; pointer-events: none; }
+:root.dark .row::before { background: linear-gradient(90deg, color-mix(in oklab, #ffd9a3 22%, var(--paper)), color-mix(in oklab, #ffd9a3 7%, var(--paper))); }
+.row > * { position: relative; }
+.when { --tint: calc(var(--lit, 0) * 12%); }
 
 .section-title { font-weight: 500; font-size: clamp(26px, 2.3vw, 58px); line-height: 1.1; letter-spacing: -0.03em; padding: 1.3em 0 0.45em; }
 #ventures .section-title { padding-top: 0.3em; }
