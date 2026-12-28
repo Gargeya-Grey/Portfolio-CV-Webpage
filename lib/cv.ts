@@ -23,7 +23,9 @@ export type Entry = {
   /** The whole entry, for five minutes and for paper. */
   long: { text: string; points?: readonly string[]; tags: readonly string[] };
   /** The poster's list: its own names where a reader meets the entry for the first time. */
-  poster?: { name?: string; role?: string; line: string };
+  poster?: { name?: string; role?: string; line: string; /** In a few words, when the light desk puts the light on it. */ proof?: string };
+  /** A job next to the others: a thin line on the axis, so that it does not outweigh them. */
+  beside?: true;
   /** A word that keeps moving between the views: its id, and how it reads in each text. */
   fly?: { id: string; words: readonly string[] };
 };
@@ -38,7 +40,7 @@ export const work: readonly Entry[] = [
     start: [2026, 5],
     end: null,
     link: { href: "https://edudojo.ai" },
-    short: "Socratic AI for learning and assessment. In beta, in English and Hindi.",
+    short: "Socratic AI for learning and assessment. In beta, and in a pilot with a 3,000-student institute.",
     long: {
       text: "Founded and architected Edudojo end to end: a Socratic AI coach for learning and assessment, built on large language models (LLMs) and shaped around how each learner thinks. Launched, in beta.",
       points: [
@@ -50,6 +52,7 @@ export const work: readonly Entry[] = [
       tags: ["AI architecture", "Generative AI", "LLM agents", "OpenRouter", "Supabase", "Google Cloud", "Vercel", "Education strategy"],
     },
     poster: {
+      proof: "In a pilot with a 3,000-student institute",
       line: "Socratic AI for learning and assessment, in English and Hindi. Edudojo is piloting with Parishkar, a 3,000-student institute whose management is invested in testing and improving it.",
     },
   },
@@ -71,6 +74,7 @@ export const work: readonly Entry[] = [
       tags: ["Multi-agent systems", "AI agents", "Workflow automation", "Python", "n8n", "Solution architecture"],
     },
     poster: {
+      proof: "Multi-agent AI workers for small businesses",
       line: "Co-founded it as an AI consultancy, then led the architecture of multi-agent AI workers for small and medium businesses.",
     },
   },
@@ -82,7 +86,7 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2024, 7],
     end: [2025, 11],
-    short: "Data from 15+ global banks, 10M+ rows. Idea to production about 20× faster.",
+    short: "Data from 15+ top-tier global banks, 10M+ rows. Idea to production about 20× faster.",
     long: {
       text: "Built Python and SQL data pipelines and real-time dashboards (Dash, Plotly) processing 10M+ transaction rows from SIX, Reuters, and 15+ global Tier-1 banks, including four of the 29 banks the Financial Stability Board names as globally systemically important.",
       points: [
@@ -92,9 +96,10 @@ export const work: readonly Entry[] = [
       tags: ["Python", "SQL", "Data pipelines", "Data visualization", "Dash", "Plotly", "Process automation"],
     },
     poster: {
-      line: "More than 10 million transaction rows from SIX, Reuters and 15+ global banks. Idea to production about 20× faster, and 5+ hours saved every day.",
+      proof: "15+ top-tier global banks, delivery about 20× faster",
+      line: "More than 10 million transaction rows from SIX, Reuters and 15+ top-tier global banks. Idea to production about 20× faster, and 5+ hours saved on each reporting day.",
     },
-    fly: { id: "banks", words: ["15+ global banks", "15+ global Tier-1 banks"] },
+    fly: { id: "banks", words: ["15+ top-tier global banks", "15+ global Tier-1 banks"] },
   },
   {
     id: "imperial",
@@ -104,18 +109,21 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2023, 7],
     end: [2023, 10],
-    short: "Data-driven control for flapping-wing drones.",
+    // The rank is new every June: look at topuniversities.com, and change the ten seconds with it.
+    short: "AI control for flapping-wing drones, at a university ranked 2nd in the world (QS 2027).",
     long: {
       text: "Developed data-driven machine learning control methods for flapping-wing micro-aerial vehicles at the Flapping Wing MAV Lab.",
       tags: ["Machine learning", "Robotics", "Control systems"],
     },
     poster: {
+      proof: "Control for flapping-wing drones",
       line: "Data-driven control for flapping-wing micro-aerial vehicles, at the Flapping Wing MAV Lab.",
     },
     fly: { id: "drones", words: ["flapping-wing drones", "flapping-wing micro-aerial vehicles"] },
   },
   {
     id: "mitchells",
+    beside: true,
     kind: "work",
     name: "All Bar One, Leicester Square",
     role: "VIP Bartender",
@@ -123,7 +131,7 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2022, 12],
     end: [2025, 11],
-    short: "Alongside the rest: reading a room, staying a team under pressure.",
+    short: "Alongside the rest, a packed bar full of tourists in central London: reading a room, staying a team under pressure.",
     long: {
       text: "Alongside the technical work, and while pursuing my master’s. A hands-on education in customer communication, reading a room, teamwork under pressure, and thinking on my feet.",
       tags: [],
@@ -173,7 +181,7 @@ export const studies: readonly Entry[] = [
 
 /** The PDF's opening. The screen has its own, warmer one in components/Cv.tsx. */
 export const summary =
-  "AI engineer and founder who takes applications on large language models (LLMs) from idea to working product: AI agents and multi-agent systems, LLM evaluation, Model Context Protocol (MCP) servers, and speech-to-text tools. Founder of Edudojo, a Socratic AI coach in beta. Before that: founding member and lead AI architect at Evvolv; data scientist at RVS Consensus+, with Python and SQL pipelines over 10M+ rows from 15+ global banks; and machine learning consultant at Imperial College London. MSc in Artificial Intelligence with Distinction, and co-author of a journal paper on deep learning for computer vision. Began in professional theatre, and cares how a system speaks and listens.";
+  "AI engineer and founder who takes applications on large language models (LLMs) from idea to working product: AI agents and multi-agent systems, LLM evaluation, Model Context Protocol (MCP) servers, and speech-to-text tools. Founder of Edudojo, a Socratic AI coach in beta. Before that: founding member and lead AI architect at Evvolv; data scientist at RVS Consensus+, with Python and SQL pipelines over 10M+ rows from 15+ global banks; and machine learning consultant at Imperial College London. MSc in Artificial Intelligence with Distinction, and co-author of a journal paper on deep learning for computer vision. Began in professional theatre, and cares how a system speaks and listens. Open to consulting.";
 
 /** Each item is shown by a job on this page, a public repository or the public profile. Nothing else goes in. */
 export const skills: readonly { name: string; items: readonly string[] }[] = [
@@ -195,7 +203,7 @@ export const skills: readonly { name: string; items: readonly string[] }[] = [
   },
   {
     name: "Ways of working",
-    items: ["AI solution architecture", "technical leadership", "rapid prototyping", "directing AI coding agents (Claude Code, Codex)", "technical writing"],
+    items: ["AI consulting", "AI solution architecture", "technical leadership", "rapid prototyping", "directing AI coding agents (Claude Code, Codex)", "technical writing"],
   },
 ];
 

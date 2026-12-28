@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight } from "lucide-react";
+import CueField from "@/components/CueField";
 import Dimmer from "@/components/Dimmer";
 import Him from "@/components/Him";
 import { MenuButton } from "@/components/Menu";
+import { clearDesk, getDesk, getQuietDesk, subscribeToDesk } from "@/lib/desk";
 import { getLight, subscribeToLight } from "@/lib/light";
 import { SITE } from "@/lib/site";
 
@@ -14,27 +16,62 @@ export type CastEntry = {
   role: string;
   years: string;
   line: string;
+  proof?: string;
+  /** Not listed: it comes on only when a cue calls it. */
+  listed: boolean;
 };
 
-const BIO =
-  "I build AI systems for learning, assessment and automation. I started in theatre, which is why I care so much about how a system speaks, listens and teaches.";
+/** What he does, in the size of a headline, and then the proof. */
+const BIO = (
+  <>
+    <strong>I turn AI into tools people use.</strong>
+    A 3,000-student institute is testing Edudojo, my AI coach. I made dashboards about 20× faster to build, with data from 15+ top-tier global banks.
+  </>
+);
+
+/** The rows that answer a cue come first, also those that are not on the poster otherwise. The number of rows stays. */
+function castFor(everyone: readonly CastEntry[], lit: readonly string[]) {
+  const usual = everyone.filter((entry) => entry.listed);
+  if (!lit.length) return usual;
+  const first = lit.flatMap((id) => everyone.find((entry) => entry.id === id) ?? []);
+  return [...first, ...usual.filter((entry) => !lit.includes(entry.id))].slice(0, usual.length);
+}
 
 // The same line as the phone layout of the poster in globals.css.
 const WIDE = "(min-width: 821px) and (min-aspect-ratio: 6/5)";
 
+/** Long enough to follow his eyes to the row, short enough that he is not staring at it. */
+const GLANCE_MS = 1_900;
+
 /** The first screen: name, portrait, roles, and one light that is a disc by day and a beam in the evening. */
-export default function Poster({ cast }: { cast: readonly CastEntry[] }) {
+export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] }) {
   const stage = useRef<HTMLElement>(null);
   const beam = useRef<HTMLDivElement>(null);
   const pool = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const rows = useRef<(HTMLButtonElement | null)[]>([]);
-  const shownRef = useRef<number | null>(null);
+  const openRef = useRef<number | null>(null);
   const aimRef = useRef<(jump: boolean) => void>(() => {});
+  const list = useRef<HTMLUListElement>(null);
+  const answer = useRef<HTMLDivElement>(null);
+  const places = useRef(new Map<string, number>());
   const [shown, setShown] = useState<number | null>(null);
   const [held, setHeld] = useState<number | null>(null);
 
-  const lookAgain = useRef<() => void>(undefined);
+  const { cue, words } = useSyncExternalStore(subscribeToDesk, getDesk, getQuietDesk);
+  const cast = castFor(everyone, cue?.lit ?? []);
+  // The beam's place when no role is open: the first row that answers the cue, else him.
+  const lead = cue?.lit.length ? 0 : null;
+  const open = shown ?? lead;
+  const [answered, setAnswered] = useState(cue);
+  if (answered !== cue) {
+    setAnswered(cue);
+    setShown(null);
+    setHeld(null);
+  }
+
+  const lookAgain = useRef<(at?: Element | null) => void>(undefined);
+  const lookBack = useRef<() => void>(undefined);
 
   // The portrait looks at the role that is open, else at the mouse or the control in focus. The cords swing after it.
   useEffect(() => {
@@ -113,7 +150,14 @@ export default function Poster({ cast }: { cast: readonly CastEntry[] }) {
       goal.x = goal.y = now.x = now.y = now.sway = now.speed = 0;
       paint();
     };
-    lookAgain.current = aim;
+    lookAgain.current = (at) => {
+      if (!at) return aim();
+      if (still.matches) return;
+      aimed = true;
+      lookAtBox(at);
+      frame ||= requestAnimationFrame(step);
+    };
+    lookBack.current = rest;
     window.addEventListener("pointermove", follow, { passive: true });
     document.documentElement.addEventListener("pointerleave", rest);
     document.addEventListener("focusin", glance);
@@ -129,6 +173,37 @@ export default function Poster({ cast }: { cast: readonly CastEntry[] }) {
 
   // A role opened or closed under a mouse that has already stopped.
   useEffect(() => lookAgain.current?.(), [shown]);
+
+  // A cue: he looks at the row that answers it, and the rows travel to their new places.
+  useLayoutEffect(() => {
+    const items = [...(list.current?.children ?? [])] as HTMLElement[];
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const old = places.current;
+    places.current = new Map(items.map((item) => [item.dataset.id ?? "", item.offsetTop]));
+    if (!old.size || still) return;
+    for (const item of items) {
+      const from = old.get(item.dataset.id ?? "");
+      const by = (from ?? item.offsetTop) - item.offsetTop;
+      if (from !== undefined && !by) continue;
+      item.animate(
+        from === undefined ? [{ opacity: 0 }, { opacity: 1 }] : [{ translate: `0 ${by}px` }, { translate: "0 0" }],
+        { duration: 500, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+      );
+    }
+  }, [cue]);
+  useEffect(() => {
+    if (!cue) return;
+    // He shows where to look, then looks back at the visitor. On a phone the answer is right under him and the rows are not.
+    const beside = window.matchMedia(WIDE).matches;
+    lookAgain.current?.(beside ? (cue.lit.length ? rows.current[0] : title.current) : answer.current);
+    const back = setTimeout(() => lookBack.current?.(), GLANCE_MS);
+    // The whole answer stands above the band, on a phone with the rows it speaks of, and with as much of him as there is room for.
+    const last = beside || !cue.lit.length ? answer.current : rows.current[cue.lit.length - 1];
+    const under = (last?.getBoundingClientRect().bottom ?? 0) + 12;
+    const band = document.querySelector(".band")?.getBoundingClientRect().height ?? 0;
+    window.scrollTo({ top: Math.max(0, window.scrollY + under + band - window.innerHeight) });
+    return () => clearTimeout(back);
+  }, [cue]);
 
   // The beam swings to the line that is being read. Observers stay mounted for the lifetime of the poster,
   // and each CSS variable is written directly to its leaf element so hover frames never recalc the whole tree.
@@ -166,8 +241,8 @@ export default function Poster({ cast }: { cast: readonly CastEntry[] }) {
     const aim = (jump: boolean) => {
       const box = el.getBoundingClientRect();
       if (!box.width) return; // another view is open
-      const active = shownRef.current;
-      const row = active === null ? null : rows.current[active];
+      const open = openRef.current;
+      const row = open === null ? null : rows.current[open];
       const top = light.offsetTop;
       const centre = light.offsetLeft + light.offsetWidth / 2;
       let x = centre;
@@ -175,9 +250,13 @@ export default function Poster({ cast }: { cast: readonly CastEntry[] }) {
       goal.width = 1;
       goal.pool = 1;
       if (row && wide.matches) {
-        const r = row.getBoundingClientRect();
-        x = r.left + r.width * 0.42 - box.left;
-        y = r.top + r.height / 2 - box.top;
+        // Where the row will stand, not where it is on its way.
+        x = row.offsetWidth * 0.42;
+        y = row.offsetHeight / 2;
+        for (let part: HTMLElement | null = row; part && part !== el; part = part.offsetParent as HTMLElement | null) {
+          x += part.offsetLeft;
+          y += part.offsetTop;
+        }
         goal.width = 0.52;
         goal.pool = 0.5;
       }
@@ -185,7 +264,9 @@ export default function Poster({ cast }: { cast: readonly CastEntry[] }) {
       const middle = name.offsetTop + name.offsetHeight / 2;
       goal.x = centre - Math.tan((goal.angle * Math.PI) / 180) * (middle - top) - (name.getBoundingClientRect().left - box.left);
       cancelAnimationFrame(frame);
-      if (jump || still.matches || getLight() >= 99) {
+      // By day the beam cannot be seen, so it need not travel, except when a cue is about to take the lights down.
+      const unseen = getLight() >= 99 && !el.querySelector('.cast[data-cue="true"]');
+      if (jump || still.matches || unseen) {
         Object.assign(now, goal);
         paint();
       } else frame = requestAnimationFrame(step);
@@ -205,10 +286,10 @@ export default function Poster({ cast }: { cast: readonly CastEntry[] }) {
   }, []);
 
   useEffect(() => {
-    if (shownRef.current === shown) return;
-    shownRef.current = shown;
+    if (openRef.current === open) return;
+    openRef.current = open;
     aimRef.current(false);
-  }, [shown]);
+  }, [open]);
 
   useEffect(() => {
     if (shown === null) return;
@@ -251,22 +332,37 @@ export default function Poster({ cast }: { cast: readonly CastEntry[] }) {
       <Him />
 
       <div className="line">
-        <p className="say" key={shown ?? "bio"} data-moved={shown !== null}>
+        <p className="say" key={shown === null ? "bio" : cast[shown].id} data-moved={shown !== null} data-cue={!!cue}>
           <span className="say-line">{shown === null ? BIO : cast[shown].line}</span>
           <span className="say-bio">{BIO}</span>
         </p>
-        <p className="at">Jaipur, India. Working&nbsp;remotely.</p>
+        <div className="answer" ref={answer} role="status" data-open={!!cue && shown === null}>
+          {cue && (
+            <div key={words + cue.id}>
+              <p className="asked">“{words}”</p>
+              <p className="says">{cue.says}</p>
+              <p className="onward">
+                <a href={cue.next.href} download={cue.next.href.endsWith(".pdf") || undefined}>{cue.next.label}</a>
+                {cue.id === "hire" && <a href={"mailto:" + SITE.email}>Write to me</a>}
+                <button type="button" onClick={clearDesk}>Clear the lights</button>
+              </p>
+            </div>
+          )}
+        </div>
+        <p className="at"><b>Open to consulting.</b> Jaipur,&nbsp;India, working&nbsp;remotely.</p>
+        <CueField place="stage" />
       </div>
 
       <div
         className="cast"
+        data-cue={lead !== null}
         onPointerLeave={(event) => event.pointerType === "mouse" && setShown(held)}
         onBlur={(event) => event.currentTarget.contains(event.relatedTarget) || setShown(held)}
       >
-        <h2>Roles and training, latest first</h2>
-        <ul>
+        <h2>{lead === null ? "Roles and training, latest first" : "Start with these"}</h2>
+        <ul ref={list}>
           {cast.map((entry, index) => (
-            <li key={entry.id}>
+            <li key={entry.id} data-id={entry.id} data-lit={cue?.lit.includes(entry.id) || undefined}>
               <button
                 type="button"
                 className="part"
@@ -275,13 +371,15 @@ export default function Poster({ cast }: { cast: readonly CastEntry[] }) {
                 }}
                 aria-expanded={shown === index}
                 aria-describedby={shown === index ? "part-line-" + entry.id : undefined}
-                onPointerEnter={(event) => event.pointerType === "mouse" && setShown(index)}
+                // Not "enter": a row that slides under a resting mouse must not hide the answer.
+                onPointerMove={(event) => event.pointerType === "mouse" && setShown(index)}
                 onFocus={(event) => event.currentTarget.matches(":focus-visible") && setShown(index)}
                 onClick={(event) => press(index, (event.nativeEvent as PointerEvent).pointerType === "mouse")}
               >
                 <b>{entry.name}</b>
                 <span>{entry.years}</span>
                 <i>{entry.role}</i>
+                {cue?.lit.includes(entry.id) && entry.proof && <em>{entry.proof}</em>}
               </button>
               <p id={"part-line-" + entry.id} className="part-line">{entry.line}</p>
             </li>

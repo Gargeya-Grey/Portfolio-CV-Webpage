@@ -10,17 +10,15 @@ import { studies, work, years } from "@/lib/cv";
 import { viewInitScript } from "@/lib/view";
 import { profileStructuredData } from "@/lib/seo";
 
-const cast: readonly CastEntry[] = [...work, ...studies].flatMap((entry) =>
-  entry.poster
-    ? [{
-        id: entry.id,
-        name: entry.poster.name ?? entry.name,
-        role: entry.poster.role ?? entry.role,
-        years: years(entry),
-        line: entry.poster.line,
-      }]
-    : [],
-);
+const cast: readonly CastEntry[] = [...work, ...studies].map((entry) => ({
+  id: entry.id,
+  name: entry.poster?.name ?? entry.name,
+  role: entry.poster?.role ?? entry.role,
+  years: years(entry),
+  line: entry.poster?.line ?? entry.short,
+  proof: entry.poster?.proof,
+  listed: !!entry.poster,
+}));
 
 export const metadata: Metadata = {
   robots: {

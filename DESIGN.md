@@ -6,10 +6,11 @@ The professional, shareable overview of Gargeya's work at `cv.sgargeya.com`. The
 
 "It opens on the poster with his photo and name. Then the reader picks 10 seconds, 1 minute or 5 minutes, and the CV rearranges itself." (Chosen by the owner on 28 Dec 2026 from working screens.)
 
-1. **Poster** (`components/Poster.tsx`): name, portrait, five roles, one light. The question "How long have you got?" and its three buttons are on the first screen at every size.
-2. **10 seconds** (`components/Ten.tsx`): one sentence at reading size.
-3. **1 minute** (`components/Cv.tsx`): every job and study in a table with a time axis, then the short list of papers and tools.
-4. **5 minutes** (`components/Cv.tsx`, `components/Lab.tsx`, `components/Footer.tsx`): everything, with the skills, the project filters and the contact. A browser without JavaScript gets it too. It is always in the HTML; a search engine that runs the page sees the poster first and finds the rest in the HTML, which is an accepted trade.
+1. **Poster** (`components/Poster.tsx`): name, portrait, five roles, one light. The question "How long have you got?" and its three buttons are on the first screen at every size. All letters of the name can be read beside his hair, and his strongest proof stands under the headline.
+2. **10 seconds** (`components/Ten.tsx`): what he changed and for whom, in a few short sentences at reading size.
+3. **1 minute** (`components/Cv.tsx`): every job and study in a table with a time axis, then the tools, the papers and the last three months. Air does the separating: one thin line between rows, no grid, and `--air` between parts. Below 1100px the dates stand alone, without bars. It ends on the invitation.
+   - **The invitation** (`components/Invite.tsx`, owner, 28 Dec 2026: "an invitation card"): psychology, bespoke work, consulting. Every reason has its proof beside it, and it ends with one easy thing to do. In five minutes the contact goes on from it on the same charcoal, so the page has one ending. The address stands there in full, with a button that copies it.
+4. **5 minutes** (`components/Cv.tsx`, `components/Lab.tsx`, `components/Footer.tsx`): everything, with the skills, the project filters and the contact. No time bars here: the long texts need their room. A browser without JavaScript gets it too. It is always in the HTML; a search engine that runs the page sees the poster first and finds the rest in the HTML, which is an accepted trade.
 
 The orange band (`components/Dial.tsx`) is one element in all views: at the bottom of the poster, then at the top as the dial. It is the only large orange area besides the poster's disc.
 
@@ -34,6 +35,14 @@ A linocut in place of the photo (owner, 28 Dec 2026: "a part of the website rath
 
 League Gothic for the poster's name and job names. Instrument Sans for all else. No third family.
 
+**Letters stop growing at a window of about 1400px** (owner, 28 Dec 2026: on a big screen the ten seconds were "very hard to read"). The sentence stays at 62px or less, 21.3em wide, and stands in the middle of a big screen. More room becomes air, never bigger text. Only the poster's name and portrait grow with the window.
+
+The poster, the ten seconds and the CV open with the same line, "I turn AI into tools people use.", so a stranger knows what he does before reading a role. **Every clause of the ten seconds says what changed for somebody** (owner, 28 Dec 2026: "They don't understand what do I mean here"): no bare company name, no "founded" as a boast, no line that needs decoding. Edudojo is tested *by* a 3,000-student institute; it is not a pilot of 3,000 students. Imperial's rank (joint 2nd, QS 2027) is new every June. "Packed" is his own word for the bar; "one of the busiest in London" has no source, so it is not on the page. Outside the job list the place is "central London", with the tourists said plainly: a stranger may not know Leicester Square. The banks line says what is true: dashboards about 20× faster *to build*, with data *from* the banks; never "work for" them. No small drawings in the text (28 Dec 2026): readers took them for a help button, phone signal and a flower. The headline stands alone at full size, then one proof a line in smaller letters: four readers in a row found one block too heavy for ten seconds. The link back is "Home"; nobody knew what "Poster" opens.
+
+## The products in use
+
+`components/Shown.tsx`, in one and five minutes (owner, 28 Dec 2026): Edudojo's coach and Odicto over a mail, drawn in HTML in the inks of this page, so they stay sharp and follow the light. The coach's exchange is a real one from the beta, shortened as on edudojo.ai; the mail and the pill are those of Odicto's demo film. Never a real student, never an invented exchange.
+
 ## Facts
 
 - Jobs and studies are in `lib/cv.ts`, projects in `lib/data.ts`. Every view and the print read from there; do not write a fact into a component (the ten-second sentence is the one exception: it is prose).
@@ -47,6 +56,18 @@ League Gothic for the poster's name and job names. Instrument Sans for all else.
 - From the poster the band, the name and the portrait travel to their new place. Between the reading times the dark words and the rows travel. Everything else fades.
 - The switch in the band changes the light with a round wipe from the press (600 ms).
 - `prefers-reduced-motion: reduce` turns all of it off.
+
+## The light desk
+
+One field, "What brings you here?", in the orange band of the poster and on a phone under his words (owner, 28 Dec 2026: "I want them to just have fun with this"). `lib/desk.ts` runs it, `lib/cues.ts` has every reply.
+
+- **It surprises, it does not teach.** The eye in the field says that an AI picks the reply, on hover, focus or tap. It is not a line on the page (owner, 28 Dec 2026: "no point in adding this line so visible"). No percentages, no "how it did that". Replies are short, in his voice, and flatter the visitor, never him. A serious line gets a crisp answer with proof.
+- **A cue:** the stage goes a third darker (0.2 s, no spinner), the house lights go down, the beam finds the row that answers and he glances at it, then looks back at the visitor (on a phone he glances down at the answer: the rows are not on the screen), then his line appears in place of the introduction. A lit row adds its proof in a few words (`proof` in `lib/cv.ts`), and on a phone the lit rows stand on the same screen as the answer. That row comes first, also when it is not on the poster otherwise. In one minute the visitor's line stands on top.
+- The light is not saved. "Clear the lights" gives the old light and order back.
+- **Light needs air:** a lit row's glow reaches past its words on both sides. The other rows stay readable (4.5:1).
+- Every fact in a reply is also in `lib/cv.ts` or `lib/data.ts`. When you change one there, look here too.
+- **Privacy:** the note behind the eye is a promise. `lib/pickCue.ts` sends the line, without addresses and long numbers, to an outside service, asks for a provider that keeps no copy, and never logs the line. Do not write "never stored": OpenRouter samples a few lines anonymously and keeps what the law asks for. A line that shows danger to life (`inDanger` in `lib/cues.ts`: English, Hindi in both scripts, common misspellings) is answered on the page and never sent; the server checks it again. No list hears everything, so the model has that cue too. A miss found later goes into `DANGER` in `check.mjs` first.
+- Without the secret `OPENROUTER_API_KEY`, or after 1.2 seconds, the plain rules in `lib/cues.ts` choose.
 
 ## Addresses
 

@@ -1,55 +1,19 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import CopyEmail from "@/components/CopyEmail";
 import Logo from "@/components/Logo";
 import { SITE } from "@/lib/site";
 
 export default function Footer() {
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => () => { if (resetTimer.current) clearTimeout(resetTimer.current); }, []);
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(SITE.email);
-      setCopyState("copied");
-    } catch {
-      setCopyState("failed");
-    }
-    if (resetTimer.current) clearTimeout(resetTimer.current);
-    resetTimer.current = setTimeout(() => setCopyState("idle"), 4000);
-  }
-
   return (
     <footer id="contact" className="contact" aria-labelledby="contact-heading">
       <div className="contact-inner">
         <div className="contact-grid">
           <div className="contact-main">
             <h2 id="contact-heading">
-              Good work starts with <span className="whole">a conversation.</span>
+              Tell me the problem in two lines, and I’ll tell you honestly if I can help.
             </h2>
-            <div className="contact-email">
-              <a href={"mailto:" + SITE.email}>
-                {SITE.email}
-              </a>
-              <button
-                type="button"
-                className="copy-button"
-                onClick={copyEmail}
-                aria-label="Copy email address"
-              >
-                {copyState === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-              </button>
-            </div>
-            <p role="status" className="copy-status">
-              {copyState === "copied"
-                ? "Email copied to clipboard."
-                : copyState === "failed"
-                  ? "Couldn’t copy. Select the email address or open it to get in touch."
-                  : ""}
-            </p>
+            <p className="invite-links"><a href={"mailto:" + SITE.email}>Write to me</a></p>
+            <CopyEmail />
             <div className="contact-socials">
               <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn <ArrowUpRight size={14} aria-hidden="true" />

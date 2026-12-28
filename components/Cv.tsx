@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Activity from "@/components/Activity";
-import GoButton from "@/components/GoButton";
+import CueHead from "@/components/CueHead";
+import Invite from "@/components/Invite";
 import Lab from "@/components/Lab";
 import PdfLink from "@/components/PdfLink";
+import Shown from "@/components/Shown";
 import { dates, skills, studies, work, type Entry, type YearMonth } from "@/lib/cv";
 import { projects } from "@/lib/data";
 import { SITE } from "@/lib/site";
@@ -28,9 +30,8 @@ function Text({ text, entry }: { text: string; entry: Entry }) {
 function Row({ entry, index }: { entry: Entry; index: number }) {
   const from = at(entry.start, false);
   const to = entry.end ? at(entry.end, true) : 100;
-  const span = from > 50 ? { right: `${100 - to}%` } : { left: `${from}%` };
-  // Only words that the ten seconds also has travel on their own; the rest moves with its row.
-  const travels = ["edudojo", "evolve", "msc"].includes(entry.id) ? entry.id : undefined;
+  // Only a name that the ten seconds also has travels on its own; the rest moves with its row.
+  const travels = entry.id === "edudojo" ? entry.id : undefined;
   const [head, ...rest] = entry.name.split(",");
 
   return (
@@ -78,31 +79,34 @@ function Row({ entry, index }: { entry: Entry; index: number }) {
         </div>
       </div>
       <div className="time">
-        <i className={entry.kind} style={{ left: `${from}%`, width: `${to - from}%` }} aria-hidden="true" />
-        <span className="when" style={span}>{dates(entry)}</span>
+        <i className={entry.beside ? "work beside" : entry.kind} style={{ left: `${from}%`, width: `${to - from}%` }} aria-hidden="true" />
       </div>
+      <p className="when">{dates(entry)}</p>
     </article>
   );
 }
 
-function Brief({ title, published }: { title: string; published: boolean }) {
+function Briefs({ title, published }: { title: string; published: boolean }) {
   return (
-    <div>
+    <section className={published ? "briefs" : "briefs made"}>
       <h2>{title}</h2>
-      {projects.filter((project) => project.brief && !!project.publication === published).map((project) => (
-        <p key={project.href}>
-          <a href={project.href} target="_blank" rel="noopener noreferrer">{project.brief?.title}</a>.{" "}
-          <span>{project.brief?.line}</span>
-        </p>
-      ))}
-    </div>
+      <ul>
+        {projects.filter((project) => project.brief && !!project.publication === published).map((project) => (
+          <li key={project.href}>
+            <a href={project.href} target="_blank" rel="noopener noreferrer">{project.brief?.title}</a>
+            <p>{project.brief?.line}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
 /** One minute and five minutes: the same rows, with a short and a long text. */
 export default function Cv() {
   return (
-    <div className="cv" style={{ "--years": COUNT } as CSSProperties}>
+    <div className="cv">
+      <CueHead />
       <header className="id">
         <span className="face" data-vt="face">
           <picture>
@@ -126,12 +130,12 @@ export default function Cv() {
         <div>
           <h1 data-heading><span data-vt="name">{SITE.name}</span></h1>
           <p className="short">
-            AI engineer and founder. I build <span data-vt="asks" className="whole">AI that asks</span> before it answers. Started in{" "}
-            <span data-vt="stage" className="whole">theatre</span>. Jaipur, India, working remotely.
+            <strong>I turn AI into <span data-vt="tools" className="whole">tools people use</span>.</strong>
+            AI engineer and founder. Published in computer vision, trained to read people by theatre and a <span data-vt="bar" className="whole">packed bar</span> in central London. Open to consulting. Jaipur, India, working remotely.
           </p>
           <p className="long">
-            AI engineer and founder. I build AI systems for learning, assessment, and automation, combining research with product
-            engineering. I started in professional <span data-vt="stage" className="whole">theatre</span> before moving into AI, which is
+            <strong>I turn AI into <span data-vt="tools" className="whole">tools people use</span>.</strong>
+            AI engineer and founder. I work on learning, assessment and automation, and I combine research with product engineering. I started in professional theatre before moving into AI, which is
             why I care so much about how a system speaks, listens and teaches. Jaipur, India, working remotely.
           </p>
         </div>
@@ -163,6 +167,8 @@ export default function Cv() {
         {studies.map((entry, index) => <Row key={entry.id} entry={entry} index={work.length + index} />)}
       </section>
 
+      <Shown />
+
       <section className="long" aria-labelledby="skills-heading">
         <h2 id="skills-heading" className="section-title">Skills</h2>
         {skills.map((group) => (
@@ -173,14 +179,11 @@ export default function Cv() {
         ))}
       </section>
 
+      <Briefs title="Made, and open source" published={false} />
+      <Briefs title="Published" published />
       <Activity />
-
-      <div className="briefs">
-        <Brief title="Published" published />
-        <Brief title="Made, and open source" published={false} />
-        <p className="next"><GoButton to="five">Got five? Read all of it</GoButton></p>
-      </div>
       <Lab />
+      <Invite />
     </div>
   );
 }

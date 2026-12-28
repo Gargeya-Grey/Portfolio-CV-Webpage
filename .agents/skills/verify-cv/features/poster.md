@@ -5,7 +5,7 @@
 - House lights: a dimmer with Down and Up. It moves the same light as the switch in the band.
 
 ## How to get to it (user POV)
-Open `/`, or press the mark or "Poster" in the band.
+Open `/`, or press the mark or "Home" in the band.
 
 ## Driving it
 - `.dimmer input` takes 0 to 100. Below 50, `html.dark` is set; between the ends `--lx` is inline on `html`.

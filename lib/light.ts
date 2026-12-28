@@ -10,12 +10,19 @@ export const EVENING = 0;
 
 let level: number | null = null;
 let fade = 0;
+/** Where the light is or is on its way to. */
+let goal: number | null = null;
+/** Counts what the visitor did to the light, so that nobody else undoes it. */
+let choices = 0;
 let lastSaved: "dark" | "light" | null = null;
 const listeners = new Set<() => void>();
 
 export function getLight(): number {
   return (level ??= document.documentElement.classList.contains("dark") ? EVENING : DAY);
 }
+
+export const getGoal = () => goal ?? getLight();
+export const getChoices = () => choices;
 
 export function isDark(): boolean {
   return getLight() < 50;
@@ -66,15 +73,21 @@ function want(value: number, save: boolean, notify = true, forceSave = true) {
 
 /** The dimmer under the finger. */
 export function setLight(value: number) {
+  goal = value;
+  choices++;
   cancelAnimationFrame(fade);
   want(value, true, true, false);
   paint(value);
 }
 
-/** The dimmer's Down and Up. */
-export function fadeLight(to: number) {
+/** The dimmer's Down and Up, and a cue from the light desk, which does not change the saved choice. */
+export function fadeLight(to: number, { save = true, ms = 1100 } = {}) {
+  goal = to;
+  if (save) choices++;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setLight(to);
+    cancelAnimationFrame(fade);
+    want(to, save);
+    paint(to);
     return;
   }
   cancelAnimationFrame(fade);
@@ -83,7 +96,7 @@ export function fadeLight(to: number) {
   let lastDark = from < 50;
   const begin = performance.now();
   const step = (now: number) => {
-    const k = Math.min(1, Math.max(0, (now - begin) / 1100));
+    const k = Math.min(1, Math.max(0, (now - begin) / ms));
     const value = k === 1 ? to : from + (to - from) * (1 - Math.pow(1 - k, 3));
     const rounded = Math.round(value);
     const nowDark = value < 50;
@@ -92,7 +105,7 @@ export function fadeLight(to: number) {
       lastNotified = rounded;
       lastDark = nowDark;
     }
-    want(value, true, shouldNotify, k === 1);
+    want(value, save, shouldNotify, k === 1);
     paint(value);
     if (k < 1) fade = requestAnimationFrame(step);
   };
@@ -103,6 +116,8 @@ export function fadeLight(to: number) {
 export function switchLight(x: number, y: number) {
   cancelAnimationFrame(fade);
   const next = getLight() < 50 ? DAY : EVENING;
+  goal = next;
+  choices++;
   want(next, true);
   move(
     "light",
@@ -130,6 +145,7 @@ export function followSystemLight() {
     if (saved) return;
     cancelAnimationFrame(fade);
     const value = event.matches ? EVENING : DAY;
+    goal = value;
     want(value, false);
     paint(value);
   };
