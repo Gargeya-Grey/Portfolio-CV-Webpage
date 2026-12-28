@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, League_Gothic } from "next/font/google";
+import { Geist, League_Gothic } from "next/font/google";
 import SkipLink from "@/components/SkipLink";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { SEO } from "@/lib/seo";
 
-// Two families: League Gothic for the name and the job names on the poster, Instrument Sans for all else.
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
+// Two families: League Gothic for the name and the job names on the poster, Geist for all else.
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
 });
@@ -97,7 +97,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
-        className={`${instrumentSans.variable} ${leagueGothic.variable} antialiased`}
+        className={`${geist.variable} ${leagueGothic.variable} antialiased`}
       >
         <SkipLink />
         {children}

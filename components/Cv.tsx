@@ -112,12 +112,12 @@ export default function Cv() {
           <picture>
             <source
               type="image/avif"
-              srcSet="/img/linocut-head-240.avif 240w, /img/linocut-head.avif 480w"
+              srcSet="/img/linocut-head-240.avif?v=2 240w, /img/linocut-head.avif?v=2 480w"
               sizes="(max-width: 820px) 76px, 140px"
             />
             <img
-              src="/img/linocut-head.webp"
-              srcSet="/img/linocut-head-240.webp 240w, /img/linocut-head.webp 480w"
+              src="/img/linocut-head.webp?v=2"
+              srcSet="/img/linocut-head-240.webp?v=2 240w, /img/linocut-head.webp?v=2 480w"
               sizes="(max-width: 820px) 76px, 140px"
               alt="Linocut of Gargeya Sharma, smiling"
               width={480}

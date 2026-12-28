@@ -27,13 +27,15 @@ A linocut in place of the photo (owner, 28 Dec 2026: "a part of the website rath
 
 - True vector art in six inks and one orange, cut into parts: the inside of the hood, the head, the eyes, the hoodie, the two cords, and the shade of the evening. No part is a photo.
 - **It looks at what the visitor looks at:** the head turns at most 1.7 degrees and the irises move towards the role that is open, else the mouse or the control in focus. The cords swing after it, never more than 10 degrees, and at the same speed on every screen. `components/Poster.tsx` sets `--look-x`, `--look-y` and `--sway`.
+- **Eyes that move also blink** (owner, 28 Dec 2026: moving without a blink is "creepy"): soft, 0.4 seconds, every 2 to 7 seconds with no beat, sometimes twice, and with a long look to the side. Never with reduced motion.
 - The inks are printed one after the other when the page opens (inside the SVG files). In the evening the shade leaves light only where the beam falls.
-- The small face in the other views is a picture of the same print, `public/img/linocut-head.webp`. The photo stays only as the Person picture for search engines (`lib/seo.ts`).
+- **The eyes smile, they never stare** (owner, 28 Dec 2026: wide, bright eyes looked "cringy"): narrow openings as in his photo, whites toned to the skin, a large dark iris, a dark lash line. The skin is calm: broad planes of light, few small scratches. The teeth and the light in the eyes keep the brightest ink of the face.
+- The small face in the other views is a picture of the same print, `public/img/linocut-head.webp`. When the print changes, remake it, `public/og-image.png` and the PDF, and raise the `?v=` of each picture. The photo stays only as the Person picture for search engines (`lib/seo.ts`).
 - Never a retouched photo, and never a second style of portrait beside it.
 
 ## Type
 
-League Gothic for the poster's name and job names. Instrument Sans for all else. No third family.
+League Gothic for the poster's name and job names. Geist for all else (owner, 28 Dec 2026, in place of Instrument Sans, whose letters and words stood too close). No third family. Geist is drawn tight already: never less than -0.022em on headlines, near 0 on small text.
 
 **Letters stop growing at a window of about 1400px** (owner, 28 Dec 2026: on a big screen the ten seconds were "very hard to read"). The sentence stays at 62px or less, 21.3em wide, and stands in the middle of a big screen. More room becomes air, never bigger text. Only the poster's name and portrait grow with the window.
 

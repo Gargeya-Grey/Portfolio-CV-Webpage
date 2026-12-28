@@ -43,6 +43,19 @@ const WIDE = "(min-width: 821px) and (min-aspect-ratio: 6/5)";
 /** Long enough to follow his eyes to the row, short enough that he is not staring at it. */
 const GLANCE_MS = 1_900;
 
+/** One soft blink: the lid falls faster than it rises, as a real one does. */
+const BLINK_MS = 400;
+const BLINK = [
+  { transform: "translateY(-40px)", easing: "cubic-bezier(0.45, 0, 0.55, 1)" },
+  { transform: "translateY(0)", offset: 0.34 },
+  { transform: "translateY(0)", offset: 0.42, easing: "cubic-bezier(0.3, 0, 0.3, 1)" },
+  { transform: "translateY(-40px)" },
+];
+/** People blink every 2 to 7 seconds, never on a beat, and now and then twice. */
+const blinkGap = () => (Math.random() < 0.12 ? 550 : 2_200 + Math.random() * 4_300);
+/** After a blink, a long look to the side does not bring the next one before this. */
+const BLINK_REST_MS = 1_600;
+
 /** The first screen: name, portrait, roles, and one light that is a disc by day and a beam in the evening. */
 export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] }) {
   const stage = useRef<HTMLElement>(null);
@@ -85,6 +98,15 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
     let aimed = true;
     let frame = 0;
     let last = 0;
+    let blinked = 0;
+    let nextBlink: ReturnType<typeof setTimeout>;
+    const blink = () => {
+      clearTimeout(nextBlink);
+      nextBlink = setTimeout(blink, blinkGap());
+      if (still.matches || document.hidden) return;
+      blinked = performance.now();
+      for (const lid of el.querySelectorAll(".lid")) lid.animate(BLINK, BLINK_MS);
+    };
     const paint = () => {
       el.style.setProperty("--look-x", now.x.toFixed(3));
       el.style.setProperty("--look-y", now.y.toFixed(3));
@@ -99,6 +121,8 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
         if (open) lookAtBox(open);
         else lookAt(mouse.x, mouse.y);
       }
+      // People blink when their eyes travel far.
+      if (Math.abs(goal.x - now.x) > 0.9 && performance.now() - blinked > BLINK_REST_MS) blink();
       const before = now.x;
       const near = 1 - 0.91 ** ticks;
       now.x += (goal.x - now.x) * near;
@@ -158,6 +182,7 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
       frame ||= requestAnimationFrame(step);
     };
     lookBack.current = rest;
+    nextBlink = setTimeout(blink, 1_800);
     window.addEventListener("pointermove", follow, { passive: true });
     document.documentElement.addEventListener("pointerleave", rest);
     document.addEventListener("focusin", glance);
@@ -168,6 +193,7 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
       document.removeEventListener("focusin", glance);
       still.removeEventListener("change", freeze);
       cancelAnimationFrame(frame);
+      clearTimeout(nextBlink);
     };
   }, []);
 
