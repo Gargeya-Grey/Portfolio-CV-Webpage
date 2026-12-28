@@ -131,7 +131,7 @@ export default function Cv() {
           <h1 data-heading><span data-vt="name">{SITE.name}</span></h1>
           <p className="short">
             <strong>I turn AI into <span data-vt="tools" className="whole">tools people use</span>.</strong>
-            AI engineer and founder. Published in computer vision, trained to read people by theatre and a <span data-vt="bar" className="whole">packed bar</span> in London’s tourist heart. Open to consulting. Jaipur, India, working remotely.
+            AI engineer and founder. Published in computer vision, trained to read people by theatre and a <span data-vt="bar" className="whole">packed bar</span> in central London. Open to consulting. Jaipur, India, working remotely.
           </p>
           <p className="long">
             <strong>I turn AI into <span data-vt="tools" className="whole">tools people use</span>.</strong>

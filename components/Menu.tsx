@@ -79,7 +79,7 @@ export default function Menu() {
           </button>
         </div>
         <nav aria-label="Sections of the CV">
-          <a href="#bio" onClick={close}>Front page</a>
+          <a href="#bio" onClick={close}>Home</a>
           {SECTIONS.map((item) => (
             <a key={item.href} href={item.href} onClick={close}>{item.name}</a>
           ))}

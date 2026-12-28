@@ -131,7 +131,7 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2022, 12],
     end: [2025, 11],
-    short: "Alongside the rest, a packed bar in London’s tourist heart: reading a room, staying a team under pressure.",
+    short: "Alongside the rest, a packed bar full of tourists in central London: reading a room, staying a team under pressure.",
     long: {
       text: "Alongside the technical work, and while pursuing my master’s. A hands-on education in customer communication, reading a room, teamwork under pressure, and thinking on my feet.",
       tags: [],
