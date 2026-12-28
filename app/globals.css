@@ -411,7 +411,7 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
    ========================================================================== */
 /* The letters stop growing at a window of about 1400px: past that a line is easier to read when the air grows. */
 .ten { padding: clamp(24px, 4.4vh, 72px) var(--pad) 40px; }
-.ten-text { font-weight: 500; font-size: clamp(36px, min(4.4vw, 7.4svh), 62px); line-height: 1.16; letter-spacing: -0.032em; max-width: 19.5em; color: var(--quiet); text-wrap: pretty; }
+.ten-text { font-weight: 500; font-size: clamp(36px, min(4.4vw, 7.4svh), 62px); line-height: 1.16; letter-spacing: -0.032em; max-width: 21.3em; color: var(--quiet); text-wrap: pretty; }
 .ten-text b { font-weight: 500; color: var(--ink); }
 .ten-text [data-vt], .whole { display: inline-block; }
 .n { white-space: nowrap; }
@@ -605,8 +605,8 @@ html[data-view="one"] .activity h2 { padding: 0 0 0.85em; }
 }
 @media screen and (max-width: 820px) {
   .ten { padding: 24px var(--pad) 36px; }
-  .ten-text { font-size: clamp(26px, 8.2vw, 62px); line-height: 1.24; }
-  .ten-text [data-vt="tools"] { display: inline; }
+  .ten-text { font-size: clamp(25px, 7.7vw, 62px); line-height: 1.21; }
+  .ten-text :is([data-vt="tools"], [data-vt="bar"]) { display: inline; }
   .n .n { white-space: nowrap; }
   .id, html[data-view="five"] .id { grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; }
   .id nav, html[data-view="five"] .id nav { grid-column: 1 / -1; justify-content: flex-start; padding-top: 10px; }

@@ -86,7 +86,7 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2024, 7],
     end: [2025, 11],
-    short: "Data from 15+ global banks, 10M+ rows. Idea to production about 20× faster.",
+    short: "Data from 15+ top-tier global banks, 10M+ rows. Idea to production about 20× faster.",
     long: {
       text: "Built Python and SQL data pipelines and real-time dashboards (Dash, Plotly) processing 10M+ transaction rows from SIX, Reuters, and 15+ global Tier-1 banks, including four of the 29 banks the Financial Stability Board names as globally systemically important.",
       points: [
@@ -96,10 +96,10 @@ export const work: readonly Entry[] = [
       tags: ["Python", "SQL", "Data pipelines", "Data visualization", "Dash", "Plotly", "Process automation"],
     },
     poster: {
-      proof: "15+ global banks, delivery about 20× faster",
-      line: "More than 10 million transaction rows from SIX, Reuters and 15+ global banks. Idea to production about 20× faster, and 5+ hours saved every day.",
+      proof: "15+ top-tier global banks, delivery about 20× faster",
+      line: "More than 10 million transaction rows from SIX, Reuters and 15+ top-tier global banks. Idea to production about 20× faster, and 5+ hours saved every day.",
     },
-    fly: { id: "banks", words: ["15+ global banks", "15+ global Tier-1 banks"] },
+    fly: { id: "banks", words: ["15+ top-tier global banks", "15+ global Tier-1 banks"] },
   },
   {
     id: "imperial",
@@ -109,7 +109,8 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2023, 7],
     end: [2023, 10],
-    short: "Data-driven control for flapping-wing drones.",
+    // The rank is new every June: look at topuniversities.com, and change the ten seconds with it.
+    short: "AI control for flapping-wing drones, at a university ranked 2nd in the world (QS 2027).",
     long: {
       text: "Developed data-driven machine learning control methods for flapping-wing micro-aerial vehicles at the Flapping Wing MAV Lab.",
       tags: ["Machine learning", "Robotics", "Control systems"],
@@ -130,7 +131,7 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2022, 12],
     end: [2025, 11],
-    short: "Alongside the rest: reading a room, staying a team under pressure.",
+    short: "Alongside the rest, a packed bar in the heart of tourist London: reading a room, staying a team under pressure.",
     long: {
       text: "Alongside the technical work, and while pursuing my master’s. A hands-on education in customer communication, reading a room, teamwork under pressure, and thinking on my feet.",
       tags: [],

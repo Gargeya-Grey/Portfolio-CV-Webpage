@@ -35,9 +35,9 @@ A linocut in place of the photo (owner, 28 Dec 2026: "a part of the website rath
 
 League Gothic for the poster's name and job names. Instrument Sans for all else. No third family.
 
-**Letters stop growing at a window of about 1400px** (owner, 28 Dec 2026: on a big screen the ten seconds were "very hard to read"). The sentence stays at 62px or less, 19.5em wide, and stands in the middle of a big screen. More room becomes air, never bigger text. Only the poster's name and portrait grow with the window.
+**Letters stop growing at a window of about 1400px** (owner, 28 Dec 2026: on a big screen the ten seconds were "very hard to read"). The sentence stays at 62px or less, 21.3em wide, and stands in the middle of a big screen. More room becomes air, never bigger text. Only the poster's name and portrait grow with the window.
 
-The poster, the ten seconds and the CV open with the same line, "I turn AI into tools people use.", so a stranger knows what he does before reading a role. **Every clause of the ten seconds says what changed for somebody** (owner, 28 Dec 2026: "They don't understand what do I mean here"): no bare company name, no "founded" as a boast, no line that needs decoding. Edudojo is tested *by* a 3,000-student institute; it is not a pilot of 3,000 students.
+The poster, the ten seconds and the CV open with the same line, "I turn AI into tools people use.", so a stranger knows what he does before reading a role. **Every clause of the ten seconds says what changed for somebody** (owner, 28 Dec 2026: "They don't understand what do I mean here"): no bare company name, no "founded" as a boast, no line that needs decoding. Edudojo is tested *by* a 3,000-student institute; it is not a pilot of 3,000 students. Imperial's rank (joint 2nd, QS 2027) is new every June. "Packed" is his own word for the bar; "one of the busiest in London" has no source, so it is not on the page. Outside the job list the place is "the heart of tourist London": a stranger may not know Leicester Square.
 
 ## The products in use
 
