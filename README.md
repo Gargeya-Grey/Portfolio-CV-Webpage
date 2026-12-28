@@ -12,7 +12,7 @@ Welcome to the repository for my personal brand and interactive digital CV. Buil
 * **Live Activity:** A graph of the pull requests merged in the last 13 weeks, counted every Monday by `scripts/activity.py`.
 * **Works Without JavaScript:** The full text is in the HTML, for readers, search engines and paper.
 * **Accessible Navigation and Contact:** A native slider, a keyboard-accessible menu dialog, reduced-motion support, direct email, and copy feedback.
-* **Print / Save PDF:** The whole CV on three pages, from every view, even when the project index is filtered.
+* **A PDF That Software Can Read:** One column in reading order, with a check that two PDF readers get the same words as the page. The same three pages print from every view.
 
 ---
 
@@ -75,7 +75,7 @@ This project is configured to build and deploy to **Cloudflare Pages** using Ope
 ├── components/           # React components (Poster, Dial, Ten, Cv, Lab, Footer)
 ├── lib/                  # Data structures, project sequences, and helper scripts
 ├── profiles/             # Trackable markdown files for GitHub/LinkedIn bios
-├── scripts/              # The weekly count of merged pull requests
+├── scripts/              # The weekly count of merged pull requests, and the PDF
 ├── public/               # Static assets (logos, images, favicons)
 ├── package.json          # Node dependencies and project scripts
 ├── tsconfig.json         # TypeScript compiler configuration

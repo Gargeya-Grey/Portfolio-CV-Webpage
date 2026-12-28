@@ -32,7 +32,7 @@ export default function Activity() {
   }, []);
 
   return (
-    <section ref={section} className="activity no-print" aria-labelledby="activity-heading">
+    <section ref={section} className="activity" aria-labelledby="activity-heading">
       <h2 id="activity-heading">The last three months</h2>
       <div className="activity-grid">
         <div className="totals">

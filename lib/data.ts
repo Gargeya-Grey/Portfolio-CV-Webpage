@@ -24,18 +24,18 @@ export type Project = {
 export const projects: Project[] = [
     {
         title: "Odicto",
-        description: "Free, open-source voice typing for Windows (with macOS and Linux X11 CI). Tap a hotkey, speak, and your words land at the cursor in any app.",
-        contribution: "Built tap-hotkey dictation with local Whisper by default (zero telemetry), live captions, AI selection polish, thread memory, terminal-safe typing, and an auto-updating installer (v1.5.0).",
+        description: "Free, open-source voice typing for Windows, with early macOS and Linux support. Tap a hotkey, speak, and your words land at the cursor in any app.",
+        contribution: "Built speech-to-text dictation with local Whisper by default (zero telemetry), live captions, LLM editing of selected text, thread memory, terminal-safe typing, and an auto-updating installer (v1.5.0).",
         brief: { title: "Odicto", line: "Voice typing for Windows: tap, speak, and the words land at the cursor." },
-        tags: ["Dictation", "Whisper", "Python", "PySide6"],
+        tags: ["Speech-to-Text", "Whisper", "Python", "PySide6"],
         href: "https://github.com/Gargeya-Grey/Odicto",
         isLatest: true,
         type: "repo"
     },
     {
         title: "Odicto-Mobile",
-        description: "Open-source Android voice keyboard that opens as a voice bar — dictate as spoken, ask AI to edit, or stream live transcription into any text field.",
-        contribution: "Built Raw (Groq Whisper), AI (Gemini/OpenRouter), Live streaming, and Polish modes with a floating mic and BYO API keys in Android Keystore — zero backend server (v1.9.0 beta).",
+        description: "Open-source Android voice keyboard that opens as a voice bar: dictate as spoken, ask AI to edit, or stream live transcription into any text field.",
+        contribution: "Built four modes: raw speech-to-text (Groq Whisper), AI editing (Gemini or OpenRouter), live streaming, and polish. Users bring their own API keys, kept in Android Keystore, with no backend server (v1.9.0 beta).",
         tags: ["Android", "Kotlin", "Capacitor", "Speech-to-Text"],
         href: "https://github.com/Gargeya-Grey/Odicto-Mobile",
         isLatest: true,
@@ -43,16 +43,16 @@ export const projects: Project[] = [
     },
     {
         title: "Harness Arena",
-        description: "Run identical test cases across Claude Code, Codex, Gemini CLI, Command Code, OpenCode, and raw APIs, then compare models side by side in a zero-dependency local dashboard (Model Lab) on quality, cost, latency, tokens, and reliability.",
+        description: "An LLM evaluation lab. It runs the same tasks, 80 of them in five levels of difficulty, through Claude Code, Codex, OpenCode and other coding agents, scores the answers automatically, and compares models side by side in a local dashboard on quality, cost, latency, tokens, and reliability.",
         brief: { title: "Harness Arena", line: "The same test for every coding agent, compared side by side." },
-        tags: ["AI Evaluation", "Model Testing", "Node.js", "CLI Harnesses"],
+        tags: ["LLM Evaluation", "Benchmarking", "Node.js", "CLI Harnesses"],
         href: "https://github.com/Gargeya-Grey/harness-arena",
         isLatest: true,
         type: "repo"
     },
     {
         title: "AKM",
-        description: "Local Windows API-key manager (desktop app and CLI) backed by standard KeePass/KDBX vaults — track project keys, environments, expiry, and rotation intervals with no account or server.",
+        description: "Local Windows API-key manager (desktop app and CLI) backed by standard KeePass/KDBX vaults. Track project keys, environments, expiry, and rotation intervals with no account or server.",
         tags: ["Security", "KeePass / KDBX", "Windows", "CLI"],
         href: "https://github.com/Gargeya-Grey/akm-vault",
         isLatest: true,
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     },
     {
         title: "proof",
-        description: "A verification-first plugin for coding agents. One router (work) pairs workflow playbooks (pstack) with Matt Pocock's skills (grilling, TDD, codebase design, writing for agents) across Claude Code, Codex, Grok, and other Agent Skills hosts.",
+        description: "A verification-first plugin for coding agents. One router (work) pairs workflow playbooks (pstack) with Matt Pocock's skills (grilling, test-driven development, codebase design, writing for agents) across Claude Code, Codex, Grok, and other Agent Skills hosts.",
         tags: ["AI Agents", "Agent Skills", "Claude Code", "Verification"],
         href: "https://github.com/Gargeya-Grey/proof",
         isLatest: true,
@@ -69,15 +69,15 @@ export const projects: Project[] = [
     {
         title: "Adversary-Planner-Loop",
         description: "A model-agnostic Adversary Framework using strict generator-and-evaluator loops (automated Python or manual mode) to refine engineering plans, code reviews, security audits, and architecture designs.",
-        tags: ["AI Agents", "Game Theory", "Self-Refinement", "Python"],
+        tags: ["AI Agents", "Prompt Engineering", "Self-Refinement", "Python"],
         href: "https://github.com/Gargeya-Grey/Adversary-Planner-Loop",
         isLatest: false,
         type: "repo"
     },
     {
         title: "TwinAatma",
-        description: "Local-first memory you own and carry between AI assistants. Notes stay as Markdown with a local SQLite search index exposed over MCP, and changes to your profile require your explicit approval.",
-        tags: ["AI Agents", "MCP", "SQLite", "Local-first"],
+        description: "Local-first memory you own and carry between AI assistants. Notes stay as Markdown with a local SQLite full-text search index exposed over the Model Context Protocol (MCP), and changes to your profile require your explicit approval.",
+        tags: ["AI Agents", "MCP", "Python", "SQLite"],
         href: "https://github.com/Gargeya-Grey/TwinAatma",
         isLatest: false,
         type: "repo"
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     {
         title: "DataCleanOpenEnv",
         description: "Reinforcement-learning environment for the OpenEnv Hackathon (Scaler School × Meta × Hugging Face), grading AI agents on safely cleaning a live SQLite database across four difficulty tiers.",
-        tags: ["Hackathon", "OpenEnv", "Python", "SQLite"],
+        tags: ["Reinforcement Learning", "FastAPI", "Docker", "SQLite"],
         href: "https://github.com/Gargeya-Grey/DataCleanOpenEnv",
         isLatest: false,
         type: "repo"

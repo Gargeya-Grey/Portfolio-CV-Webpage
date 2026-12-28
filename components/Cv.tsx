@@ -3,8 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import Activity from "@/components/Activity";
 import GoButton from "@/components/GoButton";
 import Lab from "@/components/Lab";
-import PrintButton from "@/components/PrintButton";
-import { dates, studies, work, type Entry, type YearMonth } from "@/lib/cv";
+import PdfLink from "@/components/PdfLink";
+import { dates, skills, studies, work, type Entry, type YearMonth } from "@/lib/cv";
 import { projects } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
@@ -70,7 +70,7 @@ function Row({ entry, index }: { entry: Entry; index: number }) {
           )}
           {entry.link && (
             <p>
-              <a href={entry.link.href} data-print={entry.link.label && bare(entry.link.href)} target="_blank" rel="noopener noreferrer">
+              <a href={entry.link.href} target="_blank" rel="noopener noreferrer">
                 {entry.link.label ?? bare(entry.link.href)} <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </p>
@@ -99,7 +99,7 @@ function Brief({ title, published }: { title: string; published: boolean }) {
   );
 }
 
-/** One minute and five minutes: the same rows, with a short and a long text. Paper gets the long one. */
+/** One minute and five minutes: the same rows, with a short and a long text. */
 export default function Cv() {
   return (
     <div className="cv" style={{ "--years": COUNT } as CSSProperties}>
@@ -119,18 +119,13 @@ export default function Cv() {
             engineering. I started in professional <span data-vt="stage" className="whole">theatre</span> before moving into AI, which is
             why I care so much about how a system speaks, listens and teaches. Jaipur, India, working remotely.
           </p>
-          <p className="paper-contact">
-            {[SITE.email, SITE.origin, SITE.website].map(bare).join(" · ")}
-            <br />
-            {[SITE.linkedin, SITE.github].map(bare).join(" · ")}
-          </p>
         </div>
-        <nav className="no-print" aria-label="Links">
+        <nav aria-label="Links">
           <a className="id-write" href={"mailto:" + SITE.email}>Write to me</a>
           <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={SITE.website} target="_blank" rel="me noopener noreferrer">sgargeya.com</a>
-          <PrintButton />
+          <PdfLink />
         </nav>
       </header>
 
@@ -151,6 +146,16 @@ export default function Cv() {
       <section id="education" aria-labelledby="education-heading">
         <h2 id="education-heading" className="section-title">Education</h2>
         {studies.map((entry, index) => <Row key={entry.id} entry={entry} index={work.length + index} />)}
+      </section>
+
+      <section className="long" aria-labelledby="skills-heading">
+        <h2 id="skills-heading" className="section-title">Skills</h2>
+        {skills.map((group) => (
+          <div key={group.name} className="row skill-row">
+            <h3>{group.name}</h3>
+            <p>{group.items.join(", ")}</p>
+          </div>
+        ))}
       </section>
 
       <Activity />

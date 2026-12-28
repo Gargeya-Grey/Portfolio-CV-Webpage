@@ -34,14 +34,14 @@ export default function Lab() {
     <section id="lab" aria-labelledby="projects-heading">
       <div className="lab-head">
         <h2 id="projects-heading" className="section-title">Projects, research and writing</h2>
-        <div className="project-filters no-print" role="group" aria-label="Filter projects">
+        <div className="project-filters" role="group" aria-label="Filter projects">
           {filters.map((item) => (
             <button key={item.value} type="button" aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>
               {item.label}
             </button>
           ))}
         </div>
-        <p className="project-count no-print" role="status">
+        <p className="project-count" role="status">
           {visibleCount} {visibleCount === 1 ? "entry" : "entries"}
         </p>
       </div>
@@ -80,7 +80,7 @@ export default function Lab() {
         );
       })}
 
-      <p className="next no-print">
+      <p className="next">
         <a href={SITE.website + "/playground"} target="_blank" rel="noopener noreferrer">
           More of what I’m making: visit my <span className="n">Playground <ArrowUpRight size={16} aria-hidden="true" /></span>
         </a>
