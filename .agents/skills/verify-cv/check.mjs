@@ -152,7 +152,8 @@ const ways = async () => {
   const lost = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage();
   await lost.goto(url + "no-such-page");
   await lost.getByRole("link", { name: "Return to the CV" }).click();
-  await lost.waitForTimeout(600);
+  await lost.locator(".poster").waitFor(); // over a real network this takes a moment
+  await lost.waitForTimeout(200);
   check("the 404 page leads to the poster", (await view(lost)) === "poster" && (await lost.evaluate(() => scrollY)) === 0, await view(lost));
   await lost.context().close();
 
