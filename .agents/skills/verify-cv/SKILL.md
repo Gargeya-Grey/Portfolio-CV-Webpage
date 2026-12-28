@@ -16,12 +16,13 @@ The surface is one public web page (`/`) plus a 404 page. `check.mjs` in this fo
 
 `node .agents/skills/verify-cv/check.mjs <empty folder> [url]` (about 25 seconds; needs Microsoft Edge and a Playwright copy, see the top of the file). It ends with `all passed` or names each failure, and writes the pictures and two PDFs into the folder. It covers:
 
-- every view at eleven sizes, by day and in the evening: contrast of all text, nothing over the edge, the question on the first screen;
+- every view at fourteen sizes, by day and in the evening: contrast of all text, nothing over the edge, the question on the first screen, a link to write in every reading time;
 - the dimmer in between, the switch, and the saved choice after a reload;
 - old links, Back and Forward, section links, project filters;
 - keyboard, dragging the knob, the menu dialog, and where the focus goes;
 - the dial and the light pressed inside each other;
 - the beam on every role, read from the pixels; the way back from the 404 page; the page in a later year;
+- the graph of the last 13 weeks: every bar, the right total, and hidden when its data is old;
 - print from the poster and from a filtered list (three pages), and the page without JavaScript.
 
 Then **look at the pictures**: at least poster, ten, one and five at 1440 and 390, one evening, `dimmer-49`, `move-poster-to-one`, and the PDF pages. The script does not judge looks or read the PDFs, and it skips the poster's name, which is a gradient. Run it against `https://cv.sgargeya.com/` a minute after a release: before that, Cloudflare can mix the old and the new files, and the script reports many 404 errors.

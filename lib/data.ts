@@ -60,7 +60,7 @@ export const projects: Project[] = [
     },
     {
         title: "proof",
-        description: "A verification-first plugin for coding agents. One router (work) pairs pstack playbooks with Matt Pocock's skills (grilling, TDD, codebase design, writing for agents) across Claude Code, Codex, Grok, and other Agent Skills hosts.",
+        description: "A verification-first plugin for coding agents. One router (work) pairs workflow playbooks (pstack) with Matt Pocock's skills (grilling, TDD, codebase design, writing for agents) across Claude Code, Codex, Grok, and other Agent Skills hosts.",
         tags: ["AI Agents", "Agent Skills", "Claude Code", "Verification"],
         href: "https://github.com/Gargeya-Grey/proof",
         isLatest: true,

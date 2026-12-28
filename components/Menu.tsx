@@ -85,6 +85,7 @@ export default function Menu() {
           ))}
         </nav>
         <p className="menu-links">
+          <a href={"mailto:" + SITE.email} onClick={close}>Write to me</a>
           <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" onClick={close}>LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
           <a href={SITE.github} target="_blank" rel="noopener noreferrer" onClick={close}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
           <a href={SITE.website} target="_blank" rel="me noopener noreferrer" onClick={close}>sgargeya.com <ArrowUpRight size={15} aria-hidden="true" /></a>

@@ -67,13 +67,15 @@ const looks = async (width, height, scheme) => {
     const seen = await page.evaluate(audit);
     check(`${name} ${id} contrast`, seen.faint.length === 0, seen.faint);
     check(`${name} ${id} nothing over the edge`, seen.wide.length === 0 && seen.scroll <= 0, seen);
+    if (label) check(`${name} ${id} has one link to write`, (await page.locator("a.to-write, a.id-write, .ten a[href^='mailto:']").filter({ visible: true }).count()) >= 1);
     if (id === "poster") {
       const fit = await page.evaluate(() => {
         const box = (s) => document.querySelector(s).getBoundingClientRect();
         const band = box(".band"), list = box(".cast ul"), buttons = [...document.querySelectorAll(".stops button")].map((b) => b.getBoundingClientRect());
-        return { dial: buttons.every((b) => b.top >= 0 && b.bottom <= innerHeight), gap: band.top - list.bottom, wide: innerWidth > 820 && innerWidth / innerHeight > 1.2, overlap: box(".dimmer").right - box(".bar nav").left };
+        return { dial: buttons.every((b) => b.top >= 0 && b.bottom <= innerHeight), gap: band.top - list.bottom, beam: innerWidth > 820 && innerWidth / innerHeight > 1.2 ? 0 : box(".beam").bottom - box(".line").bottom, wide: innerWidth > 820 && innerWidth / innerHeight > 1.2, overlap: box(".dimmer").right - box(".bar nav").left };
       });
       check(`${name} the question is on the first screen`, fit.dial, fit);
+      check(`${name} the beam ends behind the words`, fit.wide || fit.beam <= 0, fit);
       check(`${name} the list is above the band`, !fit.wide || innerHeightOk(height) || fit.gap >= 0, fit);
       check(`${name} links or the menu, not both`, await page.evaluate(() => document.querySelector('.bar .menu-trigger').checkVisibility() !== document.querySelector('.bar nav a').checkVisibility()));
       check(`${name} the bar has room`, fit.overlap <= 0, fit);
@@ -164,10 +166,14 @@ const ways = async () => {
   await later.goto(url + "#one-minute");
   await later.waitForTimeout(600);
   check("next year the page still opens", (await view(later)) === "one" && (await later.evaluate(() => document.documentElement.classList.contains("dark"))), await view(later));
+  check("an old graph is not shown", !(await later.locator(".activity").isVisible()));
   await context.close();
 
   const page = await open(1440, 900, "light", { reducedMotion: "reduce" });
   await stop(page, "5 minutes").click();
+  const weeks = JSON.parse(readFileSync(new URL("../../../lib/activity.json", import.meta.url), "utf8")).weeks;
+  const sum = weeks.reduce((all, week) => all + week.pullRequests, 0).toString().replace(/\B(?=(\d{3})+$)/g, ",");
+  check("the graph shows every week and the right total", (await page.locator(".bars-by-week > span").count()) === weeks.length && (await page.locator(".totals p").first().textContent()).startsWith(sum + " pull requests"), sum);
   await page.locator(".skip-link").focus();
   await page.keyboard.press("Enter");
   check("the skip link reaches the heading and keeps the address", page.url().endsWith("#five-minutes") && (await page.evaluate(() => document.activeElement.tagName)) === "H1", page.url());
@@ -349,7 +355,7 @@ const paper = async () => {
   }
 };
 
-const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [900, 600], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [360, 640], [320, 568]];
+const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [900, 600], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [768, 1024], [667, 375], [480, 300], [360, 640], [320, 568]];
 const jobs = [steady, half, beam, ways, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
 const queue = [...jobs];
 await Promise.all(Array.from({ length: 5 }, async () => {

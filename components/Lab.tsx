@@ -82,7 +82,7 @@ export default function Lab() {
 
       <p className="next no-print">
         <a href={SITE.website + "/playground"} target="_blank" rel="noopener noreferrer">
-          More of what I’m making: visit my Playground <ArrowUpRight size={16} aria-hidden="true" />
+          More of what I’m making: visit my <span className="n">Playground <ArrowUpRight size={16} aria-hidden="true" /></span>
         </a>
       </p>
     </section>
