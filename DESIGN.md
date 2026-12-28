@@ -27,7 +27,7 @@ The CV uses an **Architectural Atelier & Stagecraft** direction pairing high-con
 3. **Experience (`#ventures`, `components/Ventures.tsx`):** Sticky numbered intro (`01`), highlighted current role card (`Edudojo.ai`), chronological experience (`Evvolv`, `RVS Consensus+`, `Imperial College London`), and hospitality interlude.
 4. **Education (`#education`, `components/Education.tsx`):** Two-column monograph cards (`QMUL`, `UPES`).
 5. **Selected work (`#lab`, `components/Lab.tsx`):** Filterable project toolbar (`All work`, `Code & tools`, `Research`, `Writing`), featured voice tools (`Odicto`, `Odicto Mobile`), and ruled research/repository index.
-6. **Contact & footer (`#contact`, `components/Footer.tsx`):** Obsidian stage band with direct email + clipboard copy feedback, social links, and `sgargeya.com` portal card.
+6. **Contact & footer (`#contact`, `components/Footer.tsx`):** Charcoal stage band with direct email + clipboard copy feedback, social links, and `sgargeya.com` portal card.
 
 No activity numbers with a date unless something keeps them current: an old date is worse than no date.
 
