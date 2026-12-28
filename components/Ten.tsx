@@ -13,7 +13,7 @@ export default function Ten() {
         I’m{" "}
         <span className="face" data-vt="face">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/gargeya-head.webp" alt="" width={480} height={640} />
+          <img src="/img/linocut-head.webp" alt="" width={480} height={640} />
         </span>{" "}
         <span className="n"><Word id="name">{SITE.name}</Word>.</span>{" "}I&nbsp;build{" "}
         <span className="n">

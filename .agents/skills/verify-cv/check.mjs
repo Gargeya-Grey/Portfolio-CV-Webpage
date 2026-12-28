@@ -98,6 +98,56 @@ const steady = async () => {
     await context.close();
   }
 };
+/** The portrait looks at the open role; its cords stay on the hoodie; with reduced motion it does not move. */
+const portrait = async () => {
+  const pose = (page) => page.evaluate(() => {
+    const of = (s) => new DOMMatrix(getComputedStyle(document.querySelector(s)).transform);
+    const turn = (m) => (Math.atan2(m.b, m.a) * 180) / Math.PI;
+    return { head: turn(of(".him-head")), iris: of(".iris").e, cord: turn(of(".cord")) };
+  });
+  /** The widest swing of the cords while the mouse goes somewhere. */
+  const swing = async (page, go) => {
+    await page.evaluate(() => {
+      window.__cord = 0;
+      const look = () => {
+        const m = new DOMMatrix(getComputedStyle(document.querySelector(".cord")).transform);
+        window.__cord = Math.max(window.__cord, Math.abs((Math.atan2(m.b, m.a) * 180) / Math.PI));
+        window.__look = requestAnimationFrame(look);
+      };
+      cancelAnimationFrame(window.__look);
+      look();
+    });
+    await go();
+    await page.waitForTimeout(1600);
+    return page.evaluate(() => window.__cord);
+  };
+  const page = await open(1440, 900, "light");
+  const role = page.locator(".part").first(), write = page.locator(".bar .write");
+  const first = await swing(page, () => role.hover());
+  const left = await pose(page);
+  const across = await swing(page, () => write.hover());
+  const right = await pose(page);
+  check("the head and the eyes turn to what is pointed at", left.head < -1.3 && left.iris < -7 && right.head > 1.3 && right.iris > 7, { left, right });
+  check("the cords swing, and stay on the hoodie", first > 1 && across > 1 && Math.max(first, across) <= 10.01, { first, across });
+  await role.click();
+  await write.hover();
+  await page.waitForTimeout(1200);
+  const kept = await pose(page);
+  check("the portrait looks at the role that is held open", kept.head < -1.3, kept);
+  const parts = await page.evaluate(async () => ({
+    seen: [...document.querySelectorAll(".him img")].map((i) => i.complete && i.naturalWidth > 0),
+    mask: (await fetch("/img/him-shape.svg")).headers.get("content-type"),
+  }));
+  check("the parts of the portrait load", parts.seen.length === 2 && parts.seen.every(Boolean) && /svg/.test(parts.mask), parts);
+  // The page is alive and looks left; switched on now, reduced motion must bring it back and hold it.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForTimeout(100);
+  await write.hover();
+  await page.waitForTimeout(400);
+  const still = await pose(page);
+  check("with reduced motion the portrait stays still", Object.values(still).every((v) => Math.abs(v) < 0.01), still);
+  await page.context().close();
+};
 const innerHeightOk = (height) => height < 600; // very low windows scroll
 
 const half = async () => {
@@ -389,7 +439,7 @@ const paper = async () => {
 };
 
 const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [900, 600], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [768, 1024], [667, 375], [480, 300], [360, 640], [320, 568]];
-const jobs = [steady, half, beam, ways, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
+const jobs = [steady, portrait, half, beam, ways, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
 const queue = [...jobs];
 await Promise.all(Array.from({ length: 12 }, async () => {
   for (let job = queue.shift(); job; job = queue.shift()) await job().catch((e) => check("ran to the end", false, e.message.slice(0, 400)));

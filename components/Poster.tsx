@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Dimmer from "@/components/Dimmer";
+import Him from "@/components/Him";
 import { MenuButton } from "@/components/Menu";
 import { studies, work, years } from "@/lib/cv";
 import { getLight, subscribeToLight } from "@/lib/light";
@@ -26,7 +27,7 @@ const cast = [...work, ...studies].flatMap((entry) =>
 // The same line as the phone layout of the poster in globals.css.
 const WIDE = "(min-width: 821px) and (min-aspect-ratio: 6/5)";
 
-/** The first screen: name, photo, roles, and one light that is a disc by day and a beam in the evening. */
+/** The first screen: name, portrait, roles, and one light that is a disc by day and a beam in the evening. */
 export default function Poster() {
   const stage = useRef<HTMLElement>(null);
   const beam = useRef<HTMLDivElement>(null);
@@ -34,6 +35,102 @@ export default function Poster() {
   const rows = useRef<(HTMLButtonElement | null)[]>([]);
   const [shown, setShown] = useState<number | null>(null);
   const [held, setHeld] = useState<number | null>(null);
+
+  const lookAgain = useRef<() => void>(undefined);
+
+  // The portrait looks at the role that is open, else at the mouse or the control in focus. The cords swing after it.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const now = { x: 0, y: 0, sway: 0, speed: 0 };
+    const goal = { x: 0, y: 0 };
+    let mouse: { x: number; y: number } | null = null;
+    let aimed = true;
+    let frame = 0;
+    let last = 0;
+    const paint = () => {
+      el.style.setProperty("--look-x", now.x.toFixed(3));
+      el.style.setProperty("--look-y", now.y.toFixed(3));
+      el.style.setProperty("--sway", Math.tanh(now.sway).toFixed(3)); // never past 1, however fast the mouse is
+    };
+    const step = (time: number) => {
+      const ticks = last ? Math.min(3, (time - last) / (1000 / 60)) : 1; // the same speed on every screen
+      last = time;
+      if (mouse && !aimed) {
+        aimed = true;
+        const open = el.querySelector('.part[aria-expanded="true"]');
+        if (open) lookAtBox(open);
+        else lookAt(mouse.x, mouse.y);
+      }
+      const before = now.x;
+      const near = 1 - 0.91 ** ticks;
+      now.x += (goal.x - now.x) * near;
+      now.y += (goal.y - now.y) * near;
+      now.speed = (now.speed - now.sway * 0.05 * ticks - (now.x - before) * 0.5) * 0.94 ** ticks;
+      now.sway += now.speed * ticks;
+      paint();
+      const left = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) + Math.abs(now.sway) + Math.abs(now.speed);
+      frame = left > 0.004 ? requestAnimationFrame(step) : 0;
+      if (!frame) last = 0;
+    };
+    const lookAt = (x: number, y: number) => {
+      const box = el.getBoundingClientRect();
+      if (!box.width) return; // another view is open
+      goal.x = Math.max(-1, Math.min(1, (x - (box.left + box.width / 2)) / (box.width * 0.36)));
+      goal.y = Math.max(-1, Math.min(1, (y - (box.top + box.height * 0.28)) / (box.height * 0.6)));
+    };
+    const lookAtBox = (target: Element) => {
+      const box = target.getBoundingClientRect();
+      lookAt(box.left + box.width / 2, box.top + box.height / 2);
+    };
+    const aim = () => {
+      if (!mouse || still.matches) return;
+      aimed = false;
+      frame ||= requestAnimationFrame(step);
+    };
+    const follow = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      mouse = { x: event.clientX, y: event.clientY };
+      aim();
+    };
+    const rest = () => {
+      if (still.matches) return;
+      mouse = null;
+      goal.x = goal.y = 0;
+      frame ||= requestAnimationFrame(step);
+    };
+    const glance = (event: FocusEvent) => {
+      if (still.matches) return;
+      mouse = null;
+      lookAtBox(event.target as HTMLElement);
+      frame ||= requestAnimationFrame(step);
+    };
+    const freeze = () => {
+      if (!still.matches) return;
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+      mouse = null;
+      goal.x = goal.y = now.x = now.y = now.sway = now.speed = 0;
+      paint();
+    };
+    lookAgain.current = aim;
+    window.addEventListener("pointermove", follow, { passive: true });
+    document.documentElement.addEventListener("pointerleave", rest);
+    document.addEventListener("focusin", glance);
+    still.addEventListener("change", freeze);
+    return () => {
+      window.removeEventListener("pointermove", follow);
+      document.documentElement.removeEventListener("pointerleave", rest);
+      document.removeEventListener("focusin", glance);
+      still.removeEventListener("change", freeze);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  // A role opened or closed under a mouse that has already stopped.
+  useEffect(() => lookAgain.current?.(), [shown]);
 
   // The beam swings to the line that is being read.
   useEffect(() => {
@@ -145,19 +242,7 @@ export default function Poster() {
       <h1 ref={title} data-heading data-vt="name">
         <span>Gargeya</span> <span>Sharma</span>
       </h1>
-      {/* A plain img: Cloudflare serves the ready-made sizes, and React preloads it from here. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        className="him"
-        data-vt="face"
-        src="/img/gargeya.webp"
-        srcSet="/img/gargeya-640.webp 640w, /img/gargeya.webp 1128w"
-        sizes="(max-width: 820px) 93vw, (max-aspect-ratio: 6/5) 93vw, 46vw"
-        width={1128}
-        height={1504}
-        fetchPriority="high"
-        alt="Gargeya Sharma, smiling, in a dark hoodie with a camera round his neck"
-      />
+      <Him />
 
       <div className="line">
         <p className="say" key={shown ?? "bio"} data-moved={shown !== null}>

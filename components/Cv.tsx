@@ -106,7 +106,7 @@ export default function Cv() {
       <header className="id">
         <span className="face" data-vt="face">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/gargeya-head.webp" alt="Gargeya Sharma, smiling" width={480} height={640} />
+          <img src="/img/linocut-head.webp" alt="Linocut of Gargeya Sharma, smiling" width={480} height={640} />
         </span>
         <div>
           <h1 data-heading><span data-vt="name">{SITE.name}</span></h1>

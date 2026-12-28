@@ -7,11 +7,11 @@ export const SEO = {
   description: `${SITE.name}, AI engineer and founder of Edudojo.ai. Building AI systems for learning, assessment, and automation. Explore research, projects, and experience.`,
   image: {
     // Change the version when replacing artwork so social crawlers see a new URL.
-    url: "/og-image.png?v=linen-20261228",
+    url: "/og-image.png?v=linocut-20261228",
     width: 1200,
     height: 630,
     type: "image/png",
-    alt: "Gargeya Sharma — AI engineer, founder, and theatre artist. Architecting intelligence. Curating art. Founder & Chief Architect at Edudojo.ai. Dark type and the dot G mark on linen paper, with a papaya full stop.",
+    alt: "Gargeya Sharma, AI engineer and founder. A linocut portrait, smiling, before an orange disc and his name in large poster letters. How long have you got?",
   },
 } as const;
 
