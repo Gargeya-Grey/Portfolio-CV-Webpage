@@ -6,23 +6,43 @@
 type Kind = "poster" | "dial" | "light";
 
 let current: ViewTransition | null = null;
+let activeNamed: HTMLElement[] = [];
 
 const stillMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Name the parts that travel: only visible ones, in one piece, and each name once. */
+/** Name the parts that travel: only visible ones, in one piece, and each name once.
+ *  Reads all geometry first, then writes styles in one batch to avoid forced synchronous layouts. */
 function nameParts(on: boolean) {
-  const taken = new Set<string>();
-  document.querySelectorAll<HTMLElement>("[data-vt]").forEach((part) => {
-    const name = part.dataset.vt ?? "";
-    let ok = false;
-    if (on && !taken.has(name)) {
-      const boxes = part.getClientRects();
-      ok = boxes.length === 1 && boxes[0].bottom > 0 && boxes[0].top < window.innerHeight;
+  if (!on) {
+    for (const part of activeNamed) {
+      part.style.removeProperty("view-transition-name");
+      part.style.removeProperty("view-transition-class");
     }
-    if (ok) taken.add(name);
-    part.style.setProperty("view-transition-name", ok ? name : "");
-    part.style.setProperty("view-transition-class", ok ? (part.dataset.vtClass ?? "word") : "");
-  });
+    activeNamed = [];
+    return;
+  }
+
+  const vh = window.innerHeight;
+  const taken = new Set<string>();
+  const next: [HTMLElement, string, string][] = [];
+  const parts = document.querySelectorAll<HTMLElement>("[data-vt]");
+
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    const name = part.dataset.vt ?? "";
+    if (!name || taken.has(name)) continue;
+    const boxes = part.getClientRects();
+    if (boxes.length === 1 && boxes[0].bottom > 0 && boxes[0].top < vh) {
+      taken.add(name);
+      next.push([part, name, part.dataset.vtClass ?? "word"]);
+    }
+  }
+
+  for (const [part, name, vtClass] of next) {
+    part.style.setProperty("view-transition-name", name);
+    part.style.setProperty("view-transition-class", vtClass);
+    activeNamed.push(part);
+  }
 }
 
 export function move(kind: Kind, update: () => void, onReady?: () => void) {

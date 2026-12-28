@@ -18,7 +18,7 @@ Welcome to the repository for my personal brand and interactive digital CV. Buil
 
 ## 🛠️ Technology Stack
 * **Framework:** [Next.js 16](https://nextjs.org/) (React 19, App Router)
-* **Styling:** [Tailwind CSS 4.x](https://tailwindcss.com/) & PostCSS
+* **Styling:** Custom CSS (minimal reset + design tokens)
 * **Animation:** CSS and the View Transitions API
 * **Icons:** [Lucide React](https://lucide.dev/)
 * **Deployment/Hosting:** Cloudflare Pages with [@opennextjs/cloudflare](https://github.com/opennextjs/opennextjs-cloudflare)

@@ -105,8 +105,23 @@ export default function Cv() {
     <div className="cv" style={{ "--years": COUNT } as CSSProperties}>
       <header className="id">
         <span className="face" data-vt="face">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/linocut-head.webp" alt="Linocut of Gargeya Sharma, smiling" width={480} height={640} />
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/img/linocut-head-240.avif 240w, /img/linocut-head.avif 480w"
+              sizes="(max-width: 820px) 76px, 140px"
+            />
+            <img
+              src="/img/linocut-head.webp"
+              srcSet="/img/linocut-head-240.webp 240w, /img/linocut-head.webp 480w"
+              sizes="(max-width: 820px) 76px, 140px"
+              alt="Linocut of Gargeya Sharma, smiling"
+              width={480}
+              height={640}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </span>
         <div>
           <h1 data-heading><span data-vt="name">{SITE.name}</span></h1>

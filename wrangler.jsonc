@@ -11,6 +11,9 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "build": {
+    "command": "node -e \"const fs=require('fs'),d='.open-next/assets/cdn-cgi/_next_cache';if(fs.existsSync('.open-next/cache')){fs.rmSync(d,{recursive:true,force:true});fs.cpSync('.open-next/cache',d,{recursive:true});}\""
+  },
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",

@@ -12,8 +12,23 @@ export default function Ten() {
       <p className="ten-text">
         I’m{" "}
         <span className="face" data-vt="face">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/linocut-head.webp" alt="" width={480} height={640} />
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/img/linocut-head-240.avif 240w, /img/linocut-head.avif 480w"
+              sizes="(max-width: 820px) 76px, 140px"
+            />
+            <img
+              src="/img/linocut-head.webp"
+              srcSet="/img/linocut-head-240.webp 240w, /img/linocut-head.webp 480w"
+              sizes="(max-width: 820px) 76px, 140px"
+              alt=""
+              width={480}
+              height={640}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </span>{" "}
         <span className="n"><Word id="name">{SITE.name}</Word>.</span>{" "}I&nbsp;build{" "}
         <span className="n">
