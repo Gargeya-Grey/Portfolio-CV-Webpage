@@ -14,11 +14,13 @@ The professional, shareable overview of Gargeya's work at `cv.sgargeya.com`. The
 
 The orange band (`components/Dial.tsx`) is one element in all views: at the bottom of the poster, then at the top as the dial. It is the only large orange area besides the poster's disc.
 
+**At the top the orange fills up with the reader's time** (owner, 28 Dec 2026, from three working screens): it ends behind the time that is chosen, the rest of the strip is paper. The times stand in League Gothic. The dark end of the orange is the knob: drag it, press a time, or use the arrow keys. Below 960px the question has a row of its own, all orange, and the times fill the row under it. The section links of the five minutes stand on paper below the strip, so the times never move between the views.
+
 ## Colour
 
 - **Light mode (linen):** `--paper: #ede9e0`, `--raised: #f7f4ec`, `--ink: #1c1915`, `--ink-2: #5b544a`. **The light mode is never near-white and has no pure white cards** (owner, 28 Dec 2026: near-white looked "whitewashed", "harsh white"): no page background above about L* 93.
 - **Dark mode (charcoal):** `--paper: #141210`, `--raised: #1d1a17`, `--ink: #efeae0`, `--ink-2: #b5ac9e`. No pure white text.
-- **Signal:** `#ff7a00`, always with `#1c1915` on it. Never orange text on paper.
+- **Signal:** `#ee7d2b`, always with `#1c1915` on it. (Owner, 28 Dec 2026: the earlier `#ff7a00` "feels too strong"; on linen it looked like neon.) One orange everywhere: the strip, the disc, the portrait and the share picture. Never orange text on paper.
 - **One light (`lib/light.ts`):** papers mix from `--lx` (1 day, 0 evening). `html.dark` and `localStorage.theme` hold the choice. The poster's dimmer can stop in between; it jumps over the middle greys and moves the second ink towards the first, so all text keeps 4.5:1.
 
 ## The portrait
@@ -30,7 +32,7 @@ A linocut in place of the photo (owner, 28 Dec 2026: "a part of the website rath
 - **Eyes that move also blink** (owner, 28 Dec 2026: moving without a blink is "creepy"): soft, 0.4 seconds, every 2 to 7 seconds with no beat, sometimes twice, and with a long look to the side. Never with reduced motion.
 - The inks are printed one after the other when the page opens (inside the SVG files). In the evening the shade leaves light only where the beam falls.
 - **The eyes smile, they never stare** (owner, 28 Dec 2026: wide, bright eyes looked "cringy"): narrow openings as in his photo, whites toned to the skin, a large dark iris, a dark lash line. The skin is calm: broad planes of light, few small scratches. The teeth and the light in the eyes keep the brightest ink of the face.
-- The small face in the other views is a picture of the same print, `public/img/linocut-head.webp`. When the print changes, remake it, `public/og-image.png` and the PDF, and raise the `?v=` of each picture. The photo stays only as the Person picture for search engines (`lib/seo.ts`).
+- The small face in the other views is a picture of the same print, `public/img/linocut-head.webp`. When the print changes, remake it, `public/og-image.png` (`node scripts/og.mjs`, also after a change of font or orange: its letters are a picture) and the PDF, and raise the `?v=` of each picture. The photo stays only as the Person picture for search engines (`lib/seo.ts`).
 - Never a retouched photo, and never a second style of portrait beside it.
 
 ## Type
