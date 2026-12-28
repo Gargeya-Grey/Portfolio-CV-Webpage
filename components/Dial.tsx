@@ -104,11 +104,20 @@ export default function Dial() {
       dragging.current = false;
       settle();
     };
+    // Pressed and not moved: no change event follows. The browser ends its own drag after pointerup, so wait for that.
+    let released = 0;
+    const release = () => {
+      dragging.current = false; // a change of view before the timer settles it too
+      released = window.setTimeout(letGo);
+    };
     if (!dragging.current) settle();
     dial.addEventListener("change", letGo);
+    dial.addEventListener("pointerup", release);
     dial.addEventListener("pointercancel", letGo);
     return () => {
       dial.removeEventListener("change", letGo);
+      dial.removeEventListener("pointerup", release);
+      window.clearTimeout(released);
       dial.removeEventListener("pointercancel", letGo);
     };
   }, [stop]);
@@ -182,14 +191,10 @@ export default function Dial() {
           defaultValue={0}
           aria-valuetext={STOPS[Math.max(0, stop)].label}
           onPointerDown={(event) => {
+            if (event.button !== 0) return; // a context menu may keep the release for itself
             cancelAnimationFrame(glide.current);
             dragging.current = true;
             event.currentTarget.step = "any";
-          }}
-          onPointerUp={(event) => {
-            dragging.current = false;
-            // Pressed and not moved: no change event follows.
-            if (Number(event.currentTarget.value) === stop) event.currentTarget.step = "1";
           }}
           onInput={(event) => {
             cancelAnimationFrame(glide.current);

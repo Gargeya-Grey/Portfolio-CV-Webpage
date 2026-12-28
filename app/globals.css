@@ -748,7 +748,7 @@ html[data-move="light"]::view-transition-new(root) { z-index: 1; }
   i.work, .bars-by-week i { background: CanvasText; forced-color-adjust: none; }
   .band { border-block: 1px solid CanvasText; }
   html[data-view="poster"] .stops button, .bar nav .write, .not-found a { border: 1.5px solid ButtonText; }
-  .dimmer input:focus-visible { outline: 2px solid; }
+  .dimmer input:focus-visible, #dial:focus-visible { outline: 2px solid; }
   .stops button[aria-pressed="true"] { text-decoration: underline; }
 }
 
