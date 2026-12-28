@@ -1,13 +1,26 @@
 import type { Metadata } from "next";
-import Poster from "@/components/Poster";
+import Poster, { type CastEntry } from "@/components/Poster";
 import Dial from "@/components/Dial";
 import Ten from "@/components/Ten";
 import Cv from "@/components/Cv";
 import Footer from "@/components/Footer";
 import Paper from "@/components/Paper";
 import Menu from "@/components/Menu";
+import { studies, work, years } from "@/lib/cv";
 import { viewInitScript } from "@/lib/view";
 import { profileStructuredData } from "@/lib/seo";
+
+const cast: readonly CastEntry[] = [...work, ...studies].flatMap((entry) =>
+  entry.poster
+    ? [{
+        id: entry.id,
+        name: entry.poster.name ?? entry.name,
+        role: entry.poster.role ?? entry.role,
+        years: years(entry),
+        line: entry.poster.line,
+      }]
+    : [],
+);
 
 export const metadata: Metadata = {
   robots: {
@@ -36,7 +49,7 @@ export default function Home() {
         }}
       />
       <main id="main-content" tabIndex={-1}>
-        <Poster />
+        <Poster cast={cast} />
         <Dial />
         <Ten />
         <Cv />

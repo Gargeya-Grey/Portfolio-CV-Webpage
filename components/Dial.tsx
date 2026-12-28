@@ -29,6 +29,45 @@ export default function Dial() {
   useLayoutEffect(ensureView, []);
   useEffect(followAddress, []);
 
+  const warmSecondaryImages = () => {
+    document.querySelectorAll<HTMLImageElement>(".face img, .band .brand-mark").forEach((img) => {
+      if (img.loading === "lazy") img.loading = "eager";
+    });
+  };
+
+  // Eagerly promote hidden view images on direct deep links, or after load + idle on the poster
+  // so they never compete with the first screen yet are ready before a reading time is picked.
+  useEffect(() => {
+    if (view !== "poster") {
+      warmSecondaryImages();
+      return;
+    }
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+    let idleId: number | null = null;
+    let timerId: number | null = null;
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(warmSecondaryImages, { timeout: 3000 });
+      } else {
+        timerId = window.setTimeout(warmSecondaryImages, 800);
+      }
+    };
+    if (document.readyState === "complete") {
+      schedule();
+      return () => {
+        if (idleId !== null) window.cancelIdleCallback(idleId);
+        if (timerId !== null) window.clearTimeout(timerId);
+      };
+    }
+    window.addEventListener("load", schedule, { once: true });
+    return () => {
+      window.removeEventListener("load", schedule);
+      if (idleId !== null) window.cancelIdleCallback(idleId);
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
+  }, [view]);
+
   // The knob follows the view, except under a finger; let go, it settles on the nearest stop.
   useEffect(() => {
     const dial = input.current;
@@ -65,12 +104,16 @@ export default function Dial() {
   useEffect(() => {
     if (view !== "five") return;
     let frame = 0;
+    const targets = SECTIONS.map(({ href }) => ({
+      href,
+      el: document.getElementById(href.slice(1)),
+    }));
     const read = () => {
       frame = 0;
       const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
       let next: string | null = null;
-      for (const { href } of SECTIONS) {
-        const box = document.getElementById(href.slice(1))?.getBoundingClientRect();
+      for (const { href, el } of targets) {
+        const box = el?.getBoundingClientRect();
         if (box?.height && (box.top <= 220 || (atEnd && href === "#contact"))) next = href;
       }
       setSection(next);
@@ -152,7 +195,7 @@ export default function Dial() {
         }}
         onKeyDown={onKeyDown}
       />
-      <div className="stops">
+      <div className="stops" onPointerEnter={warmSecondaryImages} onFocus={warmSecondaryImages}>
         {STOPS.map((item) => (
           <button key={item.view} type="button" aria-pressed={item.view === view} onClick={() => go(item.view)}>
             {item.label}

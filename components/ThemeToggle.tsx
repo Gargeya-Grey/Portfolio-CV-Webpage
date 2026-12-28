@@ -2,11 +2,11 @@
 
 import { useSyncExternalStore, type MouseEvent } from "react";
 import { Moon, Sun } from "lucide-react";
-import { DAY, getLight, subscribeToLight, switchLight } from "@/lib/light";
+import { isDark, subscribeToLight, switchLight } from "@/lib/light";
 
 /** Light/dark switch with a round wipe from the press. The poster's dimmer moves the same light. */
 export default function ThemeToggle() {
-  const dark = useSyncExternalStore(subscribeToLight, getLight, () => DAY) < 50;
+  const dark = useSyncExternalStore(subscribeToLight, isDark, () => false);
 
   function toggle(event: MouseEvent<HTMLButtonElement>) {
     const box = event.currentTarget.getBoundingClientRect();

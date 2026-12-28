@@ -5,34 +5,32 @@ import { ArrowUpRight } from "lucide-react";
 import Dimmer from "@/components/Dimmer";
 import Him from "@/components/Him";
 import { MenuButton } from "@/components/Menu";
-import { studies, work, years } from "@/lib/cv";
 import { getLight, subscribeToLight } from "@/lib/light";
 import { SITE } from "@/lib/site";
 
+export type CastEntry = {
+  id: string;
+  name: string;
+  role: string;
+  years: string;
+  line: string;
+};
+
 const BIO =
   "I build AI systems for learning, assessment and automation. I started in theatre, which is why I care so much about how a system speaks, listens and teaches.";
-
-const cast = [...work, ...studies].flatMap((entry) =>
-  entry.poster
-    ? [{
-        id: entry.id,
-        name: entry.poster.name ?? entry.name,
-        role: entry.poster.role ?? entry.role,
-        years: years(entry),
-        line: entry.poster.line,
-      }]
-    : [],
-);
 
 // The same line as the phone layout of the poster in globals.css.
 const WIDE = "(min-width: 821px) and (min-aspect-ratio: 6/5)";
 
 /** The first screen: name, portrait, roles, and one light that is a disc by day and a beam in the evening. */
-export default function Poster() {
+export default function Poster({ cast }: { cast: readonly CastEntry[] }) {
   const stage = useRef<HTMLElement>(null);
   const beam = useRef<HTMLDivElement>(null);
+  const pool = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const rows = useRef<(HTMLButtonElement | null)[]>([]);
+  const shownRef = useRef<number | null>(null);
+  const aimRef = useRef<(jump: boolean) => void>(() => {});
   const [shown, setShown] = useState<number | null>(null);
   const [held, setHeld] = useState<number | null>(null);
 
@@ -132,12 +130,15 @@ export default function Poster() {
   // A role opened or closed under a mouse that has already stopped.
   useEffect(() => lookAgain.current?.(), [shown]);
 
-  // The beam swings to the line that is being read.
+  // The beam swings to the line that is being read. Observers stay mounted for the lifetime of the poster,
+  // and each CSS variable is written directly to its leaf element so hover frames never recalc the whole tree.
   useEffect(() => {
     const el = stage.current;
     const light = beam.current;
+    const poolEl = pool.current;
     const name = title.current;
-    if (!el || !light || !name) return;
+    const shadeEl = el?.querySelector<HTMLElement>(".him-shade");
+    if (!el || !light || !poolEl || !name) return;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const wide = window.matchMedia(WIDE);
@@ -146,11 +147,11 @@ export default function Poster() {
     let frame = 0;
 
     const paint = () => {
-      el.style.setProperty("--angle", `${now.angle}deg`);
-      el.style.setProperty("--beam-width", String(now.width));
-      el.style.setProperty("--light-x", `${now.x}px`);
-      el.style.setProperty("--pool", String(now.pool));
-      el.style.setProperty("--photo-light", String(getLight() < 50 ? 0.42 + now.pool * 0.58 : 1));
+      light.style.setProperty("--angle", `${now.angle}deg`);
+      light.style.setProperty("--beam-width", String(now.width));
+      name.style.setProperty("--light-x", `${now.x}px`);
+      poolEl.style.setProperty("--pool", String(now.pool));
+      shadeEl?.style.setProperty("--photo-light", String(getLight() < 50 ? 0.42 + now.pool * 0.58 : 1));
     };
     const step = () => {
       let left = 0;
@@ -165,7 +166,8 @@ export default function Poster() {
     const aim = (jump: boolean) => {
       const box = el.getBoundingClientRect();
       if (!box.width) return; // another view is open
-      const row = shown === null ? null : rows.current[shown];
+      const active = shownRef.current;
+      const row = active === null ? null : rows.current[active];
       const top = light.offsetTop;
       const centre = light.offsetLeft + light.offsetWidth / 2;
       let x = centre;
@@ -183,16 +185,14 @@ export default function Poster() {
       const middle = name.offsetTop + name.offsetHeight / 2;
       goal.x = centre - Math.tan((goal.angle * Math.PI) / 180) * (middle - top) - (name.getBoundingClientRect().left - box.left);
       cancelAnimationFrame(frame);
-      if (jump || still.matches) {
+      if (jump || still.matches || getLight() >= 99) {
         Object.assign(now, goal);
         paint();
       } else frame = requestAnimationFrame(step);
     };
 
-    // Start from where the beam is now, not from the middle.
-    const read = (key: string, fallback: number) => parseFloat(el.style.getPropertyValue(key)) || fallback;
-    Object.assign(now, { angle: read("--angle", 0), width: read("--beam-width", 1), x: read("--light-x", 0), pool: read("--pool", 1) });
-    aim(now.x === 0);
+    aimRef.current = aim;
+    aim(true);
 
     const size = new ResizeObserver(() => aim(true));
     size.observe(el);
@@ -202,6 +202,12 @@ export default function Poster() {
       stop();
       cancelAnimationFrame(frame);
     };
+  }, []);
+
+  useEffect(() => {
+    if (shownRef.current === shown) return;
+    shownRef.current = shown;
+    aimRef.current(false);
   }, [shown]);
 
   useEffect(() => {
@@ -227,7 +233,7 @@ export default function Poster() {
     <section id="bio" className="poster" ref={stage} aria-label="Introduction">
       <div className="disc" aria-hidden="true" />
       <div className="beam" ref={beam} aria-hidden="true" />
-      <div className="pool" aria-hidden="true" />
+      <div className="pool" ref={pool} aria-hidden="true" />
 
       <div className="bar">
         <Dimmer />

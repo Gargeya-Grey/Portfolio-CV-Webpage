@@ -10,10 +10,15 @@ export const EVENING = 0;
 
 let level: number | null = null;
 let fade = 0;
+let lastSaved: "dark" | "light" | null = null;
 const listeners = new Set<() => void>();
 
 export function getLight(): number {
   return (level ??= document.documentElement.classList.contains("dark") ? EVENING : DAY);
+}
+
+export function isDark(): boolean {
+  return getLight() < 50;
 }
 
 export function subscribeToLight(listener: () => void) {
@@ -42,22 +47,27 @@ function paint(value: number) {
   root.style.setProperty("--mid", (1 - Math.abs(2 * lx - 1)).toFixed(4));
 }
 
-function want(value: number, save: boolean) {
-  level = value;
-  if (save) {
-    try {
-      localStorage.theme = value < 50 ? "dark" : "light";
-    } catch {
-      /* storage blocked: the choice lasts for this page only */
-    }
+function saveTheme(value: number, force = false) {
+  const theme = value < 50 ? "dark" : "light";
+  if (!force && theme === lastSaved) return;
+  lastSaved = theme;
+  try {
+    localStorage.theme = theme;
+  } catch {
+    /* storage blocked: the choice lasts for this page only */
   }
-  listeners.forEach((listener) => listener());
+}
+
+function want(value: number, save: boolean, notify = true, forceSave = true) {
+  level = value;
+  if (save) saveTheme(value, forceSave);
+  if (notify) listeners.forEach((listener) => listener());
 }
 
 /** The dimmer under the finger. */
 export function setLight(value: number) {
   cancelAnimationFrame(fade);
-  want(value, true);
+  want(value, true, true, false);
   paint(value);
 }
 
@@ -69,11 +79,20 @@ export function fadeLight(to: number) {
   }
   cancelAnimationFrame(fade);
   const from = getLight();
+  let lastNotified = Math.round(from);
+  let lastDark = from < 50;
   const begin = performance.now();
   const step = (now: number) => {
     const k = Math.min(1, Math.max(0, (now - begin) / 1100));
     const value = k === 1 ? to : from + (to - from) * (1 - Math.pow(1 - k, 3));
-    want(value, true);
+    const rounded = Math.round(value);
+    const nowDark = value < 50;
+    const shouldNotify = k === 1 || rounded !== lastNotified || nowDark !== lastDark;
+    if (shouldNotify) {
+      lastNotified = rounded;
+      lastDark = nowDark;
+    }
+    want(value, true, shouldNotify, k === 1);
     paint(value);
     if (k < 1) fade = requestAnimationFrame(step);
   };

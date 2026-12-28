@@ -1,5 +1,4 @@
 import { logo } from "@/lib/logo";
-import { cn } from "@/lib/utils";
 
 type LogoProps = {
   /** `auto` follows the theme (html.dark); `onDark` is for the inverted contact band. */
@@ -15,7 +14,15 @@ export default function Logo({ variant = "auto", size = 32, className, alt = "SG
   const mark = (src: string, extra?: string) => (
     // A plain img: the SVG is tiny, and `auto` swaps two of them with the theme class in CSS.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt} width={size} height={size} className={cn("brand-mark select-none", extra, className)} decoding="async" />
+    <img
+      src={src}
+      alt={alt}
+      width={size}
+      height={size}
+      className={["brand-mark select-none", extra, className].filter(Boolean).join(" ")}
+      loading="lazy"
+      decoding="async"
+    />
   );
   if (variant === "onDark") return mark(logo.mark.onDark);
   if (variant === "onLight") return mark(logo.mark.onLight);
