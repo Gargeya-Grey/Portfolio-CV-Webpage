@@ -221,7 +221,8 @@ html[data-listening] .poster::after { opacity: 0.35; transition: opacity 0.18s v
 /* The rows that answer. The light needs air around the words. */
 .cast li { position: relative; }
 .cast li::before { content: ""; position: absolute; inset: 0 -18px; border-radius: 6px; background: linear-gradient(90deg, #ffd9a338, #ffd9a314); opacity: 0; transition: opacity 0.4s ease 0.25s; }
-.cast li[data-lit]::before { opacity: 1; }
+/* On the grey paper of a half-raised light the glow would take the contrast away, so it goes out there. */
+.cast li[data-lit]::before { opacity: clamp(0, 1 - var(--mid) * 1.6, 1); }
 .cast li > * { position: relative; }
 .cast[data-cue="true"] .part :is(span, i) { color: var(--ink); }
 
@@ -463,10 +464,10 @@ i.study { box-shadow: inset 0 0 0 2px var(--ink); }
 .cue-head button { color: var(--ink-2); padding: 0.55em 0; }
 html[data-view="one"] .cv section:has(> .row) { display: flex; flex-direction: column; }
 .row { position: relative; }
-.row::before { content: ""; position: absolute; z-index: 0; inset: 0 calc(var(--pad) * -0.6); padding: 0; border-radius: 8px; background: linear-gradient(90deg, color-mix(in oklab, #ffd9a3 34%, var(--paper)), color-mix(in oklab, #ffd9a3 10%, var(--paper))); opacity: var(--lit, 0); transition: opacity 0.4s ease; pointer-events: none; }
+.row::before { content: ""; position: absolute; z-index: 0; inset: 0 calc(var(--pad) * -0.6); padding: 0; border-radius: 8px; background: linear-gradient(90deg, color-mix(in oklab, #ffd9a3 34%, var(--paper)), color-mix(in oklab, #ffd9a3 10%, var(--paper))); opacity: calc(var(--lit, 0) * clamp(0, 1 - var(--mid) * 1.6, 1)); transition: opacity 0.4s ease; pointer-events: none; }
 :root.dark .row::before { background: linear-gradient(90deg, color-mix(in oklab, #ffd9a3 22%, var(--paper)), color-mix(in oklab, #ffd9a3 7%, var(--paper))); }
 .row > * { position: relative; }
-.when { --tint: calc(var(--lit, 0) * 12%); }
+.when { --tint: calc(var(--lit, 0) * clamp(0, 1 - var(--mid) * 1.6, 1) * 12%); }
 
 .section-title { font-weight: 500; font-size: clamp(26px, 2.3vw, 58px); line-height: 1.1; letter-spacing: -0.03em; padding: 1.3em 0 0.45em; }
 #ventures .section-title { padding-top: 0.3em; }
