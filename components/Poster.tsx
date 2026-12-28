@@ -24,9 +24,9 @@ export type CastEntry = {
 /** What he does, in the size of a headline, and then the proof. */
 const BIO = (
   <>
-    <strong>I build AI that asks before it answers.</strong>
-    Edudojo, my startup, is in a pilot with a 3,000-student institute. Before that: data from 15+ global banks, drones at
-    Imperial, and theatre.
+    <strong>I turn AI into tools people use.</strong>
+    A 3,000-student institute is testing Edudojo, my learning coach. Before that, I helped a team working with 15+
+    global banks deliver about 20× faster.
   </>
 );
 

@@ -7,7 +7,7 @@ The professional, shareable overview of Gargeya's work at `cv.sgargeya.com`. The
 "It opens on the poster with his photo and name. Then the reader picks 10 seconds, 1 minute or 5 minutes, and the CV rearranges itself." (Chosen by the owner on 28 Dec 2026 from working screens.)
 
 1. **Poster** (`components/Poster.tsx`): name, portrait, five roles, one light. The question "How long have you got?" and its three buttons are on the first screen at every size. All letters of the name can be read beside his hair, and his strongest proof stands under the headline.
-2. **10 seconds** (`components/Ten.tsx`): one sentence at reading size.
+2. **10 seconds** (`components/Ten.tsx`): what he changed and for whom, in a few short sentences at reading size.
 3. **1 minute** (`components/Cv.tsx`): every job and study in a table with a time axis, then the tools, the papers and the last three months. Air does the separating: one thin line between rows, no grid, and `--air` between parts. Below 1100px the dates stand alone, without bars. It ends on the invitation.
    - **The invitation** (`components/Invite.tsx`, owner, 28 Dec 2026: "an invitation card"): psychology, bespoke work, consulting. Every reason has its proof beside it, and it ends with one easy thing to do. In five minutes the contact goes on from it on the same charcoal, so the page has one ending. The address stands there in full, with a button that copies it.
 4. **5 minutes** (`components/Cv.tsx`, `components/Lab.tsx`, `components/Footer.tsx`): everything, with the skills, the project filters and the contact. No time bars here: the long texts need their room. A browser without JavaScript gets it too. It is always in the HTML; a search engine that runs the page sees the poster first and finds the rest in the HTML, which is an accepted trade.
@@ -37,7 +37,11 @@ League Gothic for the poster's name and job names. Instrument Sans for all else.
 
 **Letters stop growing at a window of about 1400px** (owner, 28 Dec 2026: on a big screen the ten seconds were "very hard to read"). The sentence stays at 62px or less, 19.5em wide, and stands in the middle of a big screen. More room becomes air, never bigger text. Only the poster's name and portrait grow with the window.
 
-The poster and the one minute open with the same line, "I build AI that asks before it answers.", so a stranger knows what he does before reading a role.
+The poster, the ten seconds and the CV open with the same line, "I turn AI into tools people use.", so a stranger knows what he does before reading a role. **Every clause of the ten seconds says what changed for somebody** (owner, 28 Dec 2026: "They don't understand what do I mean here"): no bare company name, no "founded" as a boast, no line that needs decoding. Edudojo is tested *by* a 3,000-student institute; it is not a pilot of 3,000 students.
+
+## The products in use
+
+`components/Shown.tsx`, in one and five minutes (owner, 28 Dec 2026): Edudojo's coach and Odicto over a mail, drawn in HTML in the inks of this page, so they stay sharp and follow the light. The coach's exchange is a real one from the beta, shortened as on edudojo.ai; the mail and the pill are those of Odicto's demo film. Never a real student, never an invented exchange.
 
 ## Facts
 

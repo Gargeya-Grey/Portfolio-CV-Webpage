@@ -5,6 +5,7 @@ import CueHead from "@/components/CueHead";
 import Invite from "@/components/Invite";
 import Lab from "@/components/Lab";
 import PdfLink from "@/components/PdfLink";
+import Shown from "@/components/Shown";
 import { dates, skills, studies, work, type Entry, type YearMonth } from "@/lib/cv";
 import { projects } from "@/lib/data";
 import { SITE } from "@/lib/site";
@@ -29,8 +30,8 @@ function Text({ text, entry }: { text: string; entry: Entry }) {
 function Row({ entry, index }: { entry: Entry; index: number }) {
   const from = at(entry.start, false);
   const to = entry.end ? at(entry.end, true) : 100;
-  // Only words that the ten seconds also has travel on their own; the rest moves with its row.
-  const travels = ["edudojo", "evolve", "msc"].includes(entry.id) ? entry.id : undefined;
+  // Only a name that the ten seconds also has travels on its own; the rest moves with its row.
+  const travels = entry.id === "edudojo" ? entry.id : undefined;
   const [head, ...rest] = entry.name.split(",");
 
   return (
@@ -129,13 +130,13 @@ export default function Cv() {
         <div>
           <h1 data-heading><span data-vt="name">{SITE.name}</span></h1>
           <p className="short">
-            <strong>I build <span data-vt="asks" className="whole">AI that asks</span> before it answers.</strong>
-            AI engineer and founder, working around how people think. Started in{" "}
-            <span className="n"><span data-vt="stage" className="whole">theatre</span>.</span> Open to consulting. Jaipur, India, working remotely.
+            <strong>I turn AI into <span data-vt="tools" className="whole">tools people use</span>.</strong>
+            AI engineer and founder. Published in computer vision, trained to watch people by theatre and a{" "}
+            <span data-vt="bar" className="whole">London bar</span>. Open to consulting. Jaipur, India, working remotely.
           </p>
           <p className="long">
-            <strong>I build <span data-vt="asks" className="whole">AI that asks</span> before it answers.</strong>
-            AI engineer and founder. I work on learning, assessment and automation, and I combine research with product engineering. I started in professional <span data-vt="stage" className="whole">theatre</span> before moving into AI, which is
+            <strong>I turn AI into <span data-vt="tools" className="whole">tools people use</span>.</strong>
+            AI engineer and founder. I work on learning, assessment and automation, and I combine research with product engineering. I started in professional theatre before moving into AI, which is
             why I care so much about how a system speaks, listens and teaches. Jaipur, India, working remotely.
           </p>
         </div>
@@ -166,6 +167,8 @@ export default function Cv() {
         <h2 id="education-heading" className="section-title">Education</h2>
         {studies.map((entry, index) => <Row key={entry.id} entry={entry} index={work.length + index} />)}
       </section>
+
+      <Shown />
 
       <section className="long" aria-labelledby="skills-heading">
         <h2 id="skills-heading" className="section-title">Skills</h2>
