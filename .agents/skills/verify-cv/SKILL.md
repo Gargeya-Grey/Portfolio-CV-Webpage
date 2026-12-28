@@ -24,7 +24,7 @@ The surface is one public web page (`/`) plus a 404 page. `check.mjs` in this fo
 - the beam on every role, read from the pixels; the way back from the 404 page; the page in a later year;
 - print from the poster and from a filtered list (three pages), and the page without JavaScript.
 
-Then **look at the pictures**: at least poster, ten, one and five at 1440 and 390, one evening, `dimmer-49`, `move-poster-to-one`, and the PDF pages. The script does not judge looks or read the PDFs, and it skips the poster's name, which is a gradient. Run it against `https://cv.sgargeya.com/` after a release.
+Then **look at the pictures**: at least poster, ten, one and five at 1440 and 390, one evening, `dimmer-49`, `move-poster-to-one`, and the PDF pages. The script does not judge looks or read the PDFs, and it skips the poster's name, which is a gradient. Run it against `https://cv.sgargeya.com/` a minute after a release: before that, Cloudflare can mix the old and the new files, and the script reports many 404 errors.
 
 ## Doctor
 
