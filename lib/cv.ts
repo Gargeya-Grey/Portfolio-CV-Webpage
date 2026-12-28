@@ -86,18 +86,19 @@ export const work: readonly Entry[] = [
     place: "London, UK",
     start: [2024, 7],
     end: [2025, 11],
-    short: "Data from 15+ top-tier global banks, 10M+ rows. Idea to production about 20× faster.",
+    short: "Ideas to client demos about 20× faster, 5+ hours saved each reporting day. Data from 15+ top-tier global banks.",
     long: {
       text: "Built Python and SQL data pipelines and real-time dashboards (Dash, Plotly) processing 10M+ transaction rows from SIX, Reuters, and 15+ global Tier-1 banks, including four of the 29 banks the Financial Stability Board names as globally systemically important.",
       points: [
-        "Made the path from idea to demo to production approximately 20× faster by standardizing Python prototyping and dashboard templates across the team.",
+        "Made the path from idea to demo to production approximately 20× faster by standardizing Python prototyping and dashboard templates across the team. Clients saw bespoke ideas as working demos, and their feedback went straight back in.",
+        "The shared templates also made the work easier to maintain, share and reproduce, and helped the team decide faster.",
         "Saved 5+ hours a day in the mid-month and month-end reporting periods by automating bank rate-submission operations.",
       ],
       tags: ["Python", "SQL", "Data pipelines", "Data visualization", "Dash", "Plotly", "Process automation"],
     },
     poster: {
-      proof: "15+ top-tier global banks, delivery about 20× faster",
-      line: "More than 10 million transaction rows from SIX, Reuters and 15+ top-tier global banks. Idea to production about 20× faster, and 5+ hours saved on each reporting day.",
+      proof: "Idea to client demo about 20× faster",
+      line: "Ideas reached clients as working demos about 20× faster, and the team saved 5+ hours on each reporting day. The data: 10 million+ transaction rows from SIX, Reuters and 15+ top-tier global banks.",
     },
     fly: { id: "banks", words: ["15+ top-tier global banks", "15+ global Tier-1 banks"] },
   },

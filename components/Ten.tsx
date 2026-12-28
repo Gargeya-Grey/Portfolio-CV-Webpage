@@ -40,11 +40,13 @@ export default function Ten() {
           A <Word>3,000-student institute</Word> is testing my <Word>AI coach <span className="n" data-vt="edudojo">Edudojo</span>.</Word>
         </li>
         <li>
-          I made <Word>dashboards</Word> about <Word><span className="n">20× faster</span> to build</Word>, with data from{" "}
+          I helped a finance team turn <Word>ideas into client demos</Word> about <Word><span className="n">20× faster</span></Word>, and save{" "}
+          <Word><span className="n">5+ hours</span></Word> on every reporting day. They handled data from{" "}
           <Word id="banks">15+ top-tier <span className="n">global banks</span>.</Word>
         </li>
         <li>
-          I built AI for <Word id="drones"><span className="n">flapping-wing</span> drones</Word> at <Word><span className="n">Imperial College London</span></Word>, <span className="n">ranked 2nd</span> worldwide.
+          At <Word><span className="n">Imperial College London</span></Word>, a university <span className="n">ranked 2nd</span> in the world, I built AI for{" "}
+          <Word id="drones"><span className="n">flapping-wing</span> drones.</Word>
         </li>
         <li>
           Serving tourists at a <Word id="bar">packed bar</Word> in central London taught me to <Word><span className="n">read people.</span></Word>
