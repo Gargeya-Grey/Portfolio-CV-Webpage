@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 const REASONS = [
   {
     name: "I start with the person",
-    why: "I ask how people think before I ask which model to use. Psychology pulled me into AI, theatre trained me to watch people, and three years behind a packed bar in the heart of tourist London taught me to read a room.",
+    why: "I ask how people think before I ask which model to use. Psychology pulled me into AI, theatre trained me to watch people, and three years behind a packed bar in London’s tourist heart taught me to read a room.",
   },
   {
     name: "I build it to fit",

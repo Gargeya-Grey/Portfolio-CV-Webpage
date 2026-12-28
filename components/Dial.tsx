@@ -166,7 +166,7 @@ export default function Dial() {
           ))}
         </nav>
         <div className="tools">
-          <a className="to-poster" href="#bio">Poster</a>
+          <a className="to-poster" href="#bio">Front page</a>
           <a className="to-write" href={"mailto:" + SITE.email}>Write to me</a>
           <ThemeToggle />
           <MenuButton />

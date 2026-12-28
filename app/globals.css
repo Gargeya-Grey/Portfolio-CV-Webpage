@@ -427,7 +427,6 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
 .d { height: 0.78em; width: auto; vertical-align: -0.1em; margin: 0 0.06em 0 0; overflow: visible; color: var(--ink); }
 .up { transform-origin: 50% 30px; }
 .dn { transform-origin: 50% 34px; }
-.bars path { stroke-dasharray: 1 2; }
 .next { display: flex; flex-wrap: wrap; gap: 0.6em 2em; padding-top: 1.6em; }
 .next { align-items: center; }
 .next > * { font-weight: 600; padding: 0.4em 0; border-bottom: 2px solid; text-decoration: none; }
@@ -606,7 +605,7 @@ html[data-view="one"] .activity h2 { padding: 0 0 0.85em; }
 @media screen and (max-width: 820px) {
   .ten { padding: 24px var(--pad) 36px; }
   .ten-text { font-size: clamp(25px, 7.7vw, 62px); line-height: 1.21; }
-  .ten-text :is([data-vt="tools"], [data-vt="bar"]) { display: inline; }
+  .ten-text :is([data-vt="tools"], [data-vt="banks"]) { display: inline; }
   .n .n { white-space: nowrap; }
   .id, html[data-view="five"] .id { grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; }
   .id nav, html[data-view="five"] .id nav { grid-column: 1 / -1; justify-content: flex-start; padding-top: 10px; }
@@ -704,15 +703,10 @@ html[data-move="light"]::view-transition-new(root) { z-index: 1; }
   ::view-transition-new(.row):only-child { animation: arrive 0.42s var(--ease-out) 0.2s both; }
   ::view-transition-old(.row):only-child { animation-duration: 0.14s; }
   .wing { animation: flap 0.26s ease-in-out 12 alternate; }
-  .bars path { animation: grow 1.4s var(--ease-out) both; }
-  .bars path:nth-child(2) { animation-delay: 0.1s; }
-  .bars path:nth-child(3) { animation-delay: 0.2s; }
-  .bars path:nth-child(4) { animation-delay: 0.3s; }
   .n:hover .wing { animation: flap 0.26s ease-in-out infinite alternate; }
 }
 @keyframes arrive { from { opacity: 0; } }
 @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(0.62); } }
-@keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

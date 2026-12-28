@@ -25,8 +25,8 @@ export type CastEntry = {
 const BIO = (
   <>
     <strong>I turn AI into tools people use.</strong>
-    A 3,000-student institute is testing Edudojo, my learning coach. Before that, I sped up work with 15+ top-tier global
-    banks about 20×.
+    A 3,000-student institute is testing Edudojo, my AI coach. Before that, with data from 15+ top-tier
+    global banks, I got ideas live about 20× faster.
   </>
 );
 
