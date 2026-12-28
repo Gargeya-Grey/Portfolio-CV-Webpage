@@ -28,7 +28,7 @@ League Gothic for the poster's name and job names. Instrument Sans for all else.
 
 - Jobs and studies are in `lib/cv.ts`, projects in `lib/data.ts`. Every view and the print read from there; do not write a fact into a component (the ten-second sentence is the one exception: it is prose).
 - Real numbers, with their source. No activity numbers with a date unless something keeps them current: an old date is worse than no date.
-- **The last three months** (`components/Activity.tsx`, owner, 28 Dec 2026): merged pull requests are exact, one bar a week for 13 weeks. `scripts/activity.py` counts them and commits `lib/activity.json` to `main` every Monday. If that stops, the section hides itself four weeks later.
+- **The last three months** (`components/Activity.tsx`, owner, 28 Dec 2026): merged pull requests are exact, one bar a week for 13 weeks. `scripts/activity.py` counts them and commits `lib/activity.json` to `main` every Monday. If that stops, the section hides itself four weeks later (this needs JavaScript).
 - The tokens and the cost in that section are typed in by hand, with their month beside them. "120+ billion" is the owner's own figure and is not counted. The cost is an estimate at API list prices, and the page says that it was not paid. When you change one, change the other and the month.
 
 ## Motion

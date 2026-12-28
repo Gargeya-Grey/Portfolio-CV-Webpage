@@ -70,6 +70,8 @@ strong { font-weight: 600; }
 .skip-link:focus { top: 12px; }
 .icon-button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
 .menu-trigger { display: none; }
+/* The band has the link on a wide screen; below 960px the heading of the CV has it. */
+.id-write { display: none; }
 .theme-icon-sun, :root.dark .theme-icon-moon { display: none; }
 :root.dark .theme-icon-sun { display: block; }
 .brand-mark-dark, :root.dark .brand-mark-light { display: none; }
@@ -294,6 +296,8 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
 @media screen and (max-height: 460px) {
   html { scroll-padding-top: 20px; }
   html:not([data-view="poster"]) .band { position: static; }
+}
+@media screen and (max-height: 460px) and (min-width: 640px) {
   html[data-view="poster"] .band { flex-direction: row; align-items: center; min-height: 0; padding-block: 6px; }
   html[data-view="poster"] .stops button { padding: 0.6em 0.9em; }
 }
@@ -327,10 +331,13 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
 .id p.long { max-width: 62em; padding-top: 0.3em; }
 .id nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.2em 1.4em; }
 .id nav > * { padding: 0.35em 0; white-space: nowrap; }
-.id-write { display: none; }
 .print-button { display: inline-flex; align-items: center; gap: 0.45em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 html[data-view="five"] .id { grid-template-columns: auto 1fr; align-items: start; }
 html[data-view="five"] .id nav { grid-column: 2; justify-content: flex-start; padding-top: 0.5em; }
+@media screen and (max-width: 959px) {
+  .id { grid-template-columns: auto 1fr; }
+  .id nav { grid-column: 2; justify-content: flex-start; padding-top: 0.5em; }
+}
 
 .row { display: grid; grid-template-columns: minmax(0, 25fr) minmax(0, 36fr) minmax(0, 33fr); gap: 0 2.2em; border-top: 1px solid var(--rule); background: var(--paper); }
 .row > * { padding: 0.6em 0 0.66em; }

@@ -67,6 +67,7 @@ const looks = async (width, height, scheme) => {
     const seen = await page.evaluate(audit);
     check(`${name} ${id} contrast`, seen.faint.length === 0, seen.faint);
     check(`${name} ${id} nothing over the edge`, seen.wide.length === 0 && seen.scroll <= 0, seen);
+    if (label) check(`${name} ${id} has one link to write`, (await page.locator("a.to-write, a.id-write, .ten a[href^='mailto:']").filter({ visible: true }).count()) >= 1);
     if (id === "poster") {
       const fit = await page.evaluate(() => {
         const box = (s) => document.querySelector(s).getBoundingClientRect();
@@ -354,7 +355,7 @@ const paper = async () => {
   }
 };
 
-const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [900, 600], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [768, 1024], [667, 375], [360, 640], [320, 568]];
+const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [900, 600], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [768, 1024], [667, 375], [480, 300], [360, 640], [320, 568]];
 const jobs = [steady, half, beam, ways, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
 const queue = [...jobs];
 await Promise.all(Array.from({ length: 5 }, async () => {

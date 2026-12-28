@@ -16,7 +16,7 @@ The surface is one public web page (`/`) plus a 404 page. `check.mjs` in this fo
 
 `node .agents/skills/verify-cv/check.mjs <empty folder> [url]` (about 25 seconds; needs Microsoft Edge and a Playwright copy, see the top of the file). It ends with `all passed` or names each failure, and writes the pictures and two PDFs into the folder. It covers:
 
-- every view at thirteen sizes, by day and in the evening: contrast of all text, nothing over the edge, the question on the first screen;
+- every view at fourteen sizes, by day and in the evening: contrast of all text, nothing over the edge, the question on the first screen, a link to write in every reading time;
 - the dimmer in between, the switch, and the saved choice after a reload;
 - old links, Back and Forward, section links, project filters;
 - keyboard, dragging the knob, the menu dialog, and where the focus goes;
