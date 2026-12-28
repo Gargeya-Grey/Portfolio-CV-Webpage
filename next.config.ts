@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
       {
         source: "/Gargeya-Sharma-CV.pdf",
         headers: [
+          { key: "Link", value: '<https://cv.sgargeya.com>; rel="canonical"' },
           { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
         ],
       },
@@ -58,4 +59,5 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
-initOpenNextCloudflareForDev();
+// Not in a build: it starts the Cloudflare runtime, which the build machines of Vercel cannot run.
+if (process.env.NODE_ENV === "development") initOpenNextCloudflareForDev();
