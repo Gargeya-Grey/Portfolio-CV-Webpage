@@ -4,14 +4,14 @@ import { SITE } from "@/lib/site";
 const experiences = [
   {
     id: "edudojo",
-    role: "Founder & Lead AI Architect",
+    role: "Founder & Chief Architect",
     company: "Edudojo.ai",
     date: "May 2026 – Present",
     location: "Remote",
     description: "Building Socratic AI for learning and assessment, shaped around how each learner thinks.",
     highlights: [
       "English and Hindi today, with an architecture designed for more languages.",
-      "In beta. The current pilot status is always at edudojo.ai/pilot.",
+      "Edudojo is piloting with Parishkar, a 3,000-student institute whose management is invested in testing and improving it.",
       "Building progress tracking for learners, teachers, and evaluators to measure support over time. Individual journeys help teachers and AI tailor its content, approach, and timing.",
     ],
     tags: ["AI architecture", "Generative AI", "Education strategy"],

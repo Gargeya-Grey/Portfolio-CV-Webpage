@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Gargeya Sharma",
-  email: "gargeya.sharma@gmail.com",
+  email: "contact@sgargeya.com",
   location: "Jaipur, India (Pink City) / Remote",
   origin: "https://cv.sgargeya.com",
   website: "https://sgargeya.com",

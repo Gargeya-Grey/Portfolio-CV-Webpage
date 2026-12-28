@@ -2,15 +2,15 @@ import { projects } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
 export const SEO = {
-  title: `${SITE.name} | AI Engineer, Founder & AI Architect`,
+  title: `${SITE.name} | AI Engineer, Founder & Chief Architect`,
   description: `${SITE.name}, AI engineer and founder of Edudojo.ai. Building AI systems for learning, assessment, and automation. Explore research, projects, and experience.`,
   image: {
     // Change the version when replacing artwork so social crawlers see a new URL.
-    url: "/og-image.png?v=paper-20261015",
+    url: "/og-image.png?v=linen-20261228",
     width: 1200,
     height: 630,
     type: "image/png",
-    alt: "Gargeya Sharma — AI engineer, founder, and theatre artist. Architecting intelligence. Curating art. Founder & Lead AI Architect at Edudojo.ai. Dark type and the dot G mark on warm paper, with a papaya full stop.",
+    alt: "Gargeya Sharma — AI engineer, founder, and theatre artist. Architecting intelligence. Curating art. Founder & Chief Architect at Edudojo.ai. Dark type and the dot G mark on linen paper, with a papaya full stop.",
   },
 } as const;
 
@@ -32,7 +32,7 @@ export const profileStructuredData = {
     name: SITE.name,
     url: SITE.origin,
     description: "AI engineer, founder, and theatre artist building AI systems for learning, assessment, and automation.",
-    jobTitle: "Founder & Lead AI Architect",
+    jobTitle: "Founder & Chief Architect",
     worksFor: {
       "@type": "Organization",
       name: "Edudojo.ai",

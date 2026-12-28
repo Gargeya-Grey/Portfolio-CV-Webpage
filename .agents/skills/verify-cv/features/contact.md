@@ -1,7 +1,7 @@
 # Contact band
 
 ## Sub-features
-- Inverted band (`--band`: #1b1a18 light, #24221f dark) with the email, a copy button, profile links, and a card to sgargeya.com.
+- Inverted band (`--band`: #1c1915 light, #0f0d0b dark) with the email (contact@sgargeya.com), a copy button, profile links, and a card to sgargeya.com.
 - Footer row with the light mark, name and year, location, and Back to top.
 
 ## How to get to it (user POV)

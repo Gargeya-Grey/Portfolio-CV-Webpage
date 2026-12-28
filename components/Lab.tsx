@@ -49,36 +49,6 @@ export default function Lab() {
           </p>
         </header>
 
-        <aside className="build-telemetry no-print" aria-label="30-day engineering throughput">
-          <div className="telemetry-header">
-            <span className="telemetry-title">
-              <span className="status-dot" aria-hidden="true" />
-              30-day build telemetry
-            </span>
-            <span className="telemetry-window">Oct 21 – Nov 19, 2026 · Personal &amp; Edudojo repos</span>
-          </div>
-          <div className="telemetry-grid">
-            <div className="telemetry-stat">
-              <p className="telemetry-value">
-                <span className="evidence-num">39B</span> tokens processed
-              </p>
-              <p className="telemetry-detail">Across 2,385 multi-harness agent sessions</p>
-            </div>
-            <div className="telemetry-stat">
-              <p className="telemetry-value">
-                <span className="evidence-num">635</span> authored PRs merged
-              </p>
-              <p className="telemetry-detail">Out of 655 pull requests opened</p>
-            </div>
-            <div className="telemetry-stat">
-              <p className="telemetry-value">
-                <span className="evidence-num">853</span> commits authored
-              </p>
-              <p className="telemetry-detail">583 Edudojo · 270 personal repositories</p>
-            </div>
-          </div>
-        </aside>
-
         <div className="project-toolbar no-print">
           <div className="project-filters" role="group" aria-label="Filter projects">
             {filters.map((item) => (

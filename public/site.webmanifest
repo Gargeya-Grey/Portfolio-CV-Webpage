@@ -1,11 +1,11 @@
 {
   "name": "Gargeya Sharma | Portfolio",
   "short_name": "SGargeya",
-  "description": "Founder & Lead AI Architect @ Edudojo.ai — portfolio and CV.",
+  "description": "Founder & Chief Architect @ Edudojo.ai — portfolio and CV.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f6f3",
-  "theme_color": "#f7f6f3",
+  "background_color": "#ede9e0",
+  "theme_color": "#ede9e0",
   "icons": [
     {
       "src": "/logo/icon-192.png",
