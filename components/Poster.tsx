@@ -247,7 +247,9 @@ export default function Poster({ cast: everyone }: { cast: readonly CastEntry[] 
       const middle = name.offsetTop + name.offsetHeight / 2;
       goal.x = centre - Math.tan((goal.angle * Math.PI) / 180) * (middle - top) - (name.getBoundingClientRect().left - box.left);
       cancelAnimationFrame(frame);
-      if (jump || still.matches || getLight() >= 99) {
+      // By day the beam cannot be seen, so it need not travel, except when a cue is about to take the lights down.
+      const unseen = getLight() >= 99 && !el.querySelector('.cast[data-cue="true"]');
+      if (jump || still.matches || unseen) {
         Object.assign(now, goal);
         paint();
       } else frame = requestAnimationFrame(step);
