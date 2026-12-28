@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 import { SEO } from "@/lib/seo";
 
 // Editorial typography: Instrument Sans for precision UI & body, Instrument Serif for poetic
-// display counterpoints, and IBM Plex Mono for dates, indices, and telemetry.
+// display counterpoints, and IBM Plex Mono for dates and indices.
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin"],
@@ -91,8 +91,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#ede9e0" },
+    { media: "(prefers-color-scheme: dark)", color: "#141210" },
   ],
 };
 

@@ -24,7 +24,7 @@ In a tab on `http://localhost:3108` run with `javascript_tool`:
 ```
 
 - `h1` is missing: the page did not render; read `preview_logs` with `level: 'error'`.
-- `paper` is not `#f7f6f3` (light) or `#151413` (dark, `html.dark`): the stylesheet did not load or the tokens changed.
+- `paper` is not `#ede9e0` (light) or `#141210` (dark, `html.dark`): the stylesheet did not load or the tokens changed.
 
 ## Drive
 

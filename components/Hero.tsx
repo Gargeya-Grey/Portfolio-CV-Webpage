@@ -28,7 +28,7 @@ export default function Hero() {
 
         <p className="hero-role hero-enter hero-enter-2">
           <span className="status-dot" aria-hidden="true" />
-          Founder &amp; Lead AI Architect at{" "}
+          Founder &amp; Chief Architect at{" "}
           <a href={SITE.edudojo} target="_blank" rel="noopener noreferrer">
             Edudojo.ai <ArrowUpRight size={14} aria-hidden="true" />
           </a>

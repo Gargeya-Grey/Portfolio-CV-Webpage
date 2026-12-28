@@ -22,8 +22,7 @@ export default function Education() {
               <span>Sep 2022 – Sep 2023</span>
               <span>London, UK</span>
             </div>
-            <p className="qualification">Distinction</p>
-            <h3>M.S. in Artificial Intelligence</h3>
+            <h3>Master of Science with Distinction in Artificial Intelligence</h3>
             <p className="institution">Queen Mary University of London</p>
             <p className="entry-description">
               Deep learning, computer vision, and large language models. Dissertation on unsupervised machine translation using visual signals as rewards for reinforcement learning.
