@@ -6,6 +6,8 @@ const MAX = 20;
 /** One line, also when every letter takes twelve bytes. */
 const BODY_MAX = 2_000;
 const WINDOW_MS = 10 * 60 * 1000;
+/** Each host sets its own header, and only its own: a visitor can forge the other one. VERCEL is "1" on Vercel. */
+const VISITOR_HEADER = process.env.VERCEL ? "x-vercel-forwarded-for" : "cf-connecting-ip";
 const sends = new Map<string, number[]>();
 
 function isLimited(who: string) {
@@ -29,8 +31,7 @@ export async function POST(request: Request) {
   }
   // The page answers this itself. An old copy of the page, or another caller, must not send it on either.
   if (inDanger(words)) return Response.json({ cue: "crisis" });
-  // Cloudflare sets this header itself; a visitor cannot.
-  if (isLimited(request.headers.get("cf-connecting-ip") ?? "local")) return Response.json({ cue: null });
+  if (isLimited(request.headers.get(VISITOR_HEADER) ?? "local")) return Response.json({ cue: null });
   const cue = await pickCue(words);
   return Response.json({ cue: isCue(cue) ? cue : null });
 }
