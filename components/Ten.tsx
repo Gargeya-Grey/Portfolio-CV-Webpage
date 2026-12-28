@@ -40,9 +40,9 @@ export default function Ten() {
           A <Word>3,000-student institute</Word> is testing my <Word>AI coach <span className="n" data-vt="edudojo">Edudojo</span>.</Word>
         </li>
         <li>
-          I helped a finance team turn <Word>ideas into client demos</Word> about <Word><span className="n">20× faster</span></Word>, and save{" "}
-          <Word><span className="n">5+ hours</span></Word> on every reporting day. They handled data from{" "}
-          <Word id="banks">15+ top-tier <span className="n">global banks</span>.</Word>
+          I helped a FinTech team go from <Word>idea to production</Word> about <Word><span className="n">20× faster</span></Word>. My automation tools saved{" "}
+          <Word><span className="n">5+ more hours</span></Word> on its busiest days. Its data came from{" "}
+          <Word id="banks">15+ <span className="n">top-tier</span> <span className="n">global banks</span>.</Word>
         </li>
         <li>
           At <Word><span className="n">Imperial College London</span></Word>, a university <span className="n">ranked 2nd</span> in the world, I built AI for{" "}
