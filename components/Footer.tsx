@@ -28,7 +28,7 @@ export default function Footer() {
         <div className="contact-grid">
           <div className="contact-main">
             <h2 id="contact-heading">
-              Good work starts with <span className="whole">a conversation.</span>
+              Tell me the problem in two lines, and I’ll tell you honestly if I can help.
             </h2>
             <div className="contact-email">
               <a href={"mailto:" + SITE.email}>

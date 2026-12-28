@@ -9,7 +9,7 @@ The professional, shareable overview of Gargeya's work at `cv.sgargeya.com`. The
 1. **Poster** (`components/Poster.tsx`): name, portrait, five roles, one light. The question "How long have you got?" and its three buttons are on the first screen at every size.
 2. **10 seconds** (`components/Ten.tsx`): one sentence at reading size.
 3. **1 minute** (`components/Cv.tsx`): every job and study in a table with a time axis, then the tools, the papers and the last three months. Air does the separating: one thin line between rows, no grid, and `--air` between parts. Below 1100px the dates stand alone, without bars. It ends on the invitation.
-   - **The invitation** (`components/Invite.tsx`, owner, 28 Dec 2026: "an invitation card"): psychology, bespoke work, consulting. Every reason has its proof beside it, and it ends with one easy thing to do. In five minutes it stands before the contact.
+   - **The invitation** (`components/Invite.tsx`, owner, 28 Dec 2026: "an invitation card"): psychology, bespoke work, consulting. Every reason has its proof beside it, and it ends with one easy thing to do. In five minutes the contact goes on from it on the same charcoal, so the page has one ending.
 4. **5 minutes** (`components/Cv.tsx`, `components/Lab.tsx`, `components/Footer.tsx`): everything, with the skills, the project filters and the contact. A browser without JavaScript gets it too. It is always in the HTML; a search engine that runs the page sees the poster first and finds the rest in the HTML, which is an accepted trade.
 
 The orange band (`components/Dial.tsx`) is one element in all views: at the bottom of the poster, then at the top as the dial. It is the only large orange area besides the poster's disc.

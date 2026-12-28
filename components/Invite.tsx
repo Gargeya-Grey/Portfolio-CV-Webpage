@@ -5,11 +5,11 @@ import { SITE } from "@/lib/site";
 const REASONS = [
   {
     name: "I start with the person",
-    why: "Psychology is what pulled me into AI. Theatre trained me to watch people, and three years behind a London bar taught me to read a room. So I ask how somebody thinks before I ask which model to use.",
+    why: "I ask how people think before I ask which model to use. Psychology pulled me into AI, theatre trained me to watch people, and three years behind a London bar taught me to read a room.",
   },
   {
     name: "I build it to fit",
-    why: "Your team, your data, your way of working: the product is made around them, and never from a template. At RVS Consensus+ that saved 5+ hours a day in the reporting periods.",
+    why: "The product is made around your team, your data and your way of working. At RVS Consensus+ that saved 5+ hours a day in the reporting periods.",
   },
   {
     name: "I carry it all the way",
@@ -17,11 +17,11 @@ const REASONS = [
   },
 ];
 
-/** The last words of the one minute and of the five: an invitation, not a summary. */
+/** The last words of the one minute and of the five: an invitation, not a summary. In five the contact goes on from here. */
 export default function Invite() {
   return (
     <section className="invite" aria-labelledby="invite-heading">
-      <h2 id="invite-heading">Bring me a problem with people in it.</h2>
+      <h2 id="invite-heading">Bring me an AI problem with people in it.</h2>
       <p className="invite-open">I’m open to consulting, alongside Edudojo.</p>
       <ul>
         {REASONS.map(({ name, why }) => (
@@ -31,11 +31,11 @@ export default function Invite() {
           </li>
         ))}
       </ul>
-      <div className="invite-end">
+      <div className="invite-end short">
         <p>Tell me the problem in two lines, and I’ll tell you honestly if I can help.</p>
         <p className="invite-links">
           <a href={"mailto:" + SITE.email}>Write to me</a>
-          <span className="short"><GoButton to="five">Got five? Read all of it</GoButton></span>
+          <GoButton to="five">Got five? Read all of it</GoButton>
         </p>
       </div>
     </section>
