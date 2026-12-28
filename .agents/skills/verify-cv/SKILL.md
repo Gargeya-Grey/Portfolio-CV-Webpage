@@ -27,7 +27,7 @@ The surface is one public web page (`/`) plus a 404 page. `check.mjs` in this fo
 - print from the poster and from a filtered list (three pages or fewer), and the page without JavaScript;
 - the PDF as software reads it: PyMuPDF and `pdftotext` must both give the words of the page in the same order, for the print and for the file that "Download PDF" gives. No pale, tiny or hidden words.
 
-Then **look at the pictures**: at least poster, ten, one and five at 1440 and 390, one evening, `dimmer-49`, `move-poster-to-one`, and the PDF pages. The script does not judge looks, and it skips the poster's name, which is a gradient. Run it against `https://cv.sgargeya.com/` a minute after a release: before that, Cloudflare can mix the old and the new files, and the script reports many 404 errors.
+Then **look at the pictures**: at least poster, ten, one and five at 1440 and 390, one evening, `dimmer-49`, `move-poster-to-one`, and the PDF pages. The script does not judge looks, and it skips the poster's name, which is a gradient. Run it against `https://cv.sgargeya.com/` once Vercel shows the release as Ready.
 
 ## Doctor
 

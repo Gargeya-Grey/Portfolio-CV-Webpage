@@ -6,8 +6,8 @@ const MAX = 20;
 /** One line, also when every letter takes twelve bytes. */
 const BODY_MAX = 2_000;
 const WINDOW_MS = 10 * 60 * 1000;
-/** Each host sets its own header, and only its own: a visitor can forge the other one. VERCEL is "1" on Vercel. */
-const VISITOR_HEADER = process.env.VERCEL ? "x-vercel-forwarded-for" : "cf-connecting-ip";
+/** Vercel writes this header itself, so a visitor cannot forge it. A proxy in front of Vercel would change that. */
+const VISITOR_HEADER = "x-vercel-forwarded-for";
 const sends = new Map<string, number[]>();
 
 function isLimited(who: string) {

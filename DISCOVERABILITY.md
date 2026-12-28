@@ -26,9 +26,9 @@ Google's [AI search guidance](https://developers.google.com/search/docs/appearan
 
 ## Verification and release
 
-Run `npm run lint` and the production build before release. Inspect the resulting HTML and both metadata routes. After deployment, check the public home page, `robots.txt`, `sitemap.xml`, image content type and dimensions, and 404 status. Confirm the served robots file too: Cloudflare can add managed content alongside the application's rules. Requests with crawler user agents are useful diagnostics, but do not establish how verified crawler IPs or every CDN region will be treated.
+Run `npm run lint` and the production build before release. Inspect the resulting HTML and both metadata routes. After deployment, check the public home page, `robots.txt`, `sitemap.xml`, image content type and dimensions, and 404 status. Requests with crawler user agents are useful diagnostics, but do not establish how verified crawler IPs or every CDN region will be treated.
 
-The configured production integration publishes `main` from GitHub to the Cloudflare Worker `portfolio`. Search Console/Bing Webmaster Tools indexing and social-platform recrawls are separate from deployment. Existing shared posts may keep a cached preview until their platform fetches the page again.
+Vercel publishes `main` from GitHub (project `portfolio-cv`). DNS stays at Cloudflare, and the `cv` record must be "DNS only": its proxy was slow in India. Search Console/Bing Webmaster Tools indexing and social-platform recrawls are separate from deployment. Existing shared posts may keep a cached preview until their platform fetches the page again.
 
 The 2026-12-28 banner is the typographic card of 2026-10-15 on linen paper with the current title (ink, Instrument Sans, the dot G mark, papaya only as a signal). Its HTML source, the rendered file, and the previous banner are in the ignored `run/social-preview-20261228/` directory of the main checkout. To re-make it, render `og.html` at 1200 × 630 with a headless browser (for example `msedge --headless=new --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=8000 --screenshot=og.png og.html`).
 
