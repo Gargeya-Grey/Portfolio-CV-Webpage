@@ -286,6 +286,7 @@ html[data-listening] .poster::after { opacity: 0.35; transition: opacity 0.18s v
   .say-bio { display: inline; }
   .say[data-moved="true"] { animation: none; }
   .answer { padding-bottom: 10px; }
+  .onward { column-gap: 1.1em; }
   .cast li::before { inset-inline: -12px; }
   .cast { padding-top: 48px; }
   .part { padding: 13px 0 14px; }
