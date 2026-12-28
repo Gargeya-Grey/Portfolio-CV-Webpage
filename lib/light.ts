@@ -25,7 +25,7 @@ export function subscribeToLight(listener: () => void) {
 
 /** The dimmer jumps over the middle greys, where neither ink nor cream can be read. */
 function mix(x: number) {
-  const reach = 0.7;
+  const reach = 0.64;
   return x < 0.5 ? 0.5 * Math.pow(2 * x, 1.7) * reach : 1 - 0.5 * Math.pow(2 - 2 * x, 1.7) * reach;
 }
 

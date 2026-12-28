@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, League_Gothic } from "next/font/google";
+import SkipLink from "@/components/SkipLink";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { SEO } from "@/lib/seo";
@@ -98,7 +99,7 @@ export default function RootLayout({
       <body
         className={`${instrumentSans.variable} ${leagueGothic.variable} antialiased`}
       >
-        <a className="skip-link" href="#main-content">Skip to content</a>
+        <SkipLink />
         {children}
       </body>
     </html>

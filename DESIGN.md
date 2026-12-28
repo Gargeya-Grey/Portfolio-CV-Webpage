@@ -38,7 +38,7 @@ League Gothic for the poster's name and job names. Instrument Sans for all else.
 
 ## Addresses
 
-`#ten-seconds`, `#one-minute`, `#five-minutes`; `#bio` or none is the poster. `#ventures`, `#education`, `#lab`, `#contact` and `#experience-<id>` open the five minutes at that place, because old links use them (`lib/view.ts`). Back from any reading time returns to the poster.
+`#ten-seconds`, `#one-minute`, `#five-minutes`; `#bio` or none is the poster. `#ventures`, `#education`, `#lab`, `#contact` and `#experience-<id>` open the five minutes at that place, because old links use them (`lib/view.ts`). Leaving the poster adds one step to the history and turning the dial adds none, so Back from a reading time returns to the poster. A section link is a step of its own.
 
 ## Paper
 

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import Logo from "@/components/Logo";
 import { MenuButton, SECTIONS } from "@/components/Menu";
 import ThemeToggle from "@/components/ThemeToggle";
 import { SITE } from "@/lib/site";
-import { followAddress, getView, go, subscribeToView, type View } from "@/lib/view";
+import { ensureView, followAddress, getView, go, subscribeToView, type View } from "@/lib/view";
 
 const STOPS: readonly { view: View; label: string }[] = [
   { view: "ten", label: "10 seconds" },
@@ -26,6 +26,7 @@ export default function Dial() {
   const dragging = useRef(false);
   const [section, setSection] = useState<string | null>(null);
 
+  useLayoutEffect(ensureView, []);
   useEffect(followAddress, []);
 
   // The knob follows the view, except under a finger; let go, it settles on the nearest stop.
@@ -88,6 +89,13 @@ export default function Dial() {
   }, [view]);
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    // Back and Forward. A slider would take these keys as a turn, so the page does what the browser would.
+    if ((event.altKey || event.metaKey) && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+      event.preventDefault();
+      if (event.key === "ArrowLeft") history.back();
+      else history.forward();
+      return;
+    }
     const to = {
       ArrowRight: stop + 1, ArrowUp: stop + 1, PageUp: stop + 1,
       ArrowLeft: stop - 1, ArrowDown: stop - 1, PageDown: stop - 1,

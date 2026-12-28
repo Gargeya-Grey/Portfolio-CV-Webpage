@@ -87,7 +87,7 @@ export default function Footer() {
             <Logo variant="onDark" size={26} alt="" />
             <span>
               {SITE.name}
-              <span className="footer-copyright">© {new Date().getFullYear()}</span>
+              <span className="footer-copyright" suppressHydrationWarning>© {new Date().getFullYear()}</span>
             </span>
           </div>
           <p>

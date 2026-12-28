@@ -71,7 +71,7 @@ This project is configured to build and deploy to **Cloudflare Pages** using Ope
 ## 📂 Repository Structure
 ```
 ├── app/                  # Next.js App Router (Layouts, pages, globals.css)
-├── components/           # Custom React components (Hero, Ventures, Lab, Navigation)
+├── components/           # React components (Poster, Dial, Ten, Cv, Lab, Footer)
 ├── lib/                  # Data structures, project sequences, and helper scripts
 ├── profiles/             # Trackable markdown files for GitHub/LinkedIn bios
 ├── public/               # Static assets (logos, images, favicons)

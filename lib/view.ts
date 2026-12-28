@@ -45,6 +45,15 @@ export function subscribeToView(listener: () => void) {
 
 const visible = (element: Element) => element.getClientRects().length > 0;
 
+/** Put the keyboard and the screen reader at a place, or at the heading of the open view. */
+export function focusHeading(place?: HTMLElement | null) {
+  const next = place ?? [...document.querySelectorAll<HTMLElement>("[data-heading]")].find(visible);
+  if (!next) return false;
+  next.tabIndex = -1;
+  next.focus({ preventScroll: !!place });
+  return true;
+}
+
 function show(view: View, place?: string) {
   const from = getView();
   if (view === from) return;
@@ -61,13 +70,7 @@ function show(view: View, place?: string) {
     // Keep the keyboard and the screen reader in the page when the pressed control is gone.
     // After a `#` link the browser itself has already put the focus on the body.
     const focused = document.activeElement;
-    if (!focused || focused === document.body || !visible(focused)) {
-      const next = target ?? [...document.querySelectorAll<HTMLElement>("[data-heading]")].find(visible);
-      if (next) {
-        next.tabIndex = -1;
-        next.focus({ preventScroll: true });
-      }
-    }
+    if (!focused || focused === document.body || !visible(focused)) focusHeading(target);
   });
 }
 
@@ -81,6 +84,20 @@ export function go(view: View) {
   const step = from === "poster" || view === "poster" ? "pushState" : "replaceState";
   History.prototype[step].call(window.history, null, "", url);
   show(view);
+}
+
+/**
+ * The script in <head> runs only when the document loads. Coming from the 404 page inside the app, or
+ * after React has rebuilt the document, no view is set yet.
+ */
+export function ensureView() {
+  if (document.documentElement.dataset.view) return;
+  wanted = viewOf(location.hash) ?? "poster";
+  document.documentElement.dataset.view = wanted;
+  const place = wanted === "five" ? document.getElementById(location.hash.slice(1)) : null;
+  if (place) place.scrollIntoView({ behavior: "instant", block: "start" });
+  else window.scrollTo({ top: 0, behavior: "instant" });
+  listeners.forEach((listener) => listener());
 }
 
 /** Follow Back, Forward and every plain `#` link on the page. */

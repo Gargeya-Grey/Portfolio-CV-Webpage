@@ -2,7 +2,7 @@
 //   node .agents/skills/verify-cv/check.mjs <empty folder for pictures> [url]
 // Playwright is not a dependency of the site: PLAYWRIGHT is the path of an installed copy.
 import { createRequire } from "node:module";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 
 const require = createRequire(import.meta.url);
@@ -112,6 +112,79 @@ const half = async () => {
   await page.reload();
   check("the light is remembered", await page.evaluate(() => document.documentElement.classList.contains("dark")));
   await page.context().close();
+};
+
+/** The beam is a picture under the list, so read the real pixels behind each line. */
+const beam = async () => {
+  const page = await open(1440, 900, "dark", { reducedMotion: "reduce" });
+  for (const level of [0, 25, 49]) {
+    await page.locator(".dimmer input").fill(String(level));
+    for (let row = 0; row < 5; row++) {
+      await page.locator(".part").nth(row).hover();
+      await page.waitForTimeout(450);
+      const lines = await page.evaluate(() => [...document.querySelectorAll(".part :is(b, span, i)")].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent, ink: getComputedStyle(e).color, box: [r.x, r.y, r.width, r.height].map(Math.round) }; }));
+      const hide = await page.addStyleTag({ content: ".cast * { color: transparent !important; transition: none !important }" });
+      const shot = (await page.screenshot()).toString("base64");
+      await hide.evaluate((e) => e.remove());
+      const low = await page.evaluate(async ({ lines, shot }) => {
+        const image = await createImageBitmap(await (await fetch("data:image/png;base64," + shot)).blob());
+        const c = new OffscreenCanvas(image.width, image.height).getContext("2d", { willReadFrequently: true });
+        c.drawImage(image, 0, 0);
+        const lum = (d, i) => [0.2126, 0.7152, 0.0722].reduce((sum, k, n) => { const x = d[i + n] / 255; return sum + k * (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); }, 0);
+        const one = new OffscreenCanvas(1, 1).getContext("2d");
+        return lines.map(({ text, ink, box }) => {
+          one.fillStyle = ink; one.fillRect(0, 0, 1, 1);
+          const a = lum(one.getImageData(0, 0, 1, 1).data, 0), d = c.getImageData(...box).data;
+          let least = 21;
+          for (let i = 0; i < d.length; i += 4) { const b = lum(d, i); least = Math.min(least, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)); }
+          return [text, +least.toFixed(2)];
+        }).filter(([, ratio]) => ratio < 4.5);
+      }, { lines, shot });
+      check(`dimmer ${level}, beam on role ${row + 1}`, low.length === 0, low);
+    }
+  }
+  await page.context().close();
+};
+
+/** Ways in that do not run the script in <head>, and keys that belong to the browser. */
+const ways = async () => {
+  const lost = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage();
+  await lost.goto(url + "no-such-page");
+  await lost.getByRole("link", { name: "Return to the CV" }).click();
+  await lost.waitForTimeout(600);
+  check("the 404 page leads to the poster", (await view(lost)) === "poster" && (await lost.evaluate(() => scrollY)) === 0, await view(lost));
+  await lost.context().close();
+
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "dark" });
+  const later = await context.newPage();
+  later.on("pageerror", (e) => check("next year, no page error", false, e.message.slice(0, 200)));
+  await later.clock.setFixedTime(new Date("2031-01-02T10:00:00Z"));
+  await later.goto(url + "#one-minute");
+  await later.waitForTimeout(600);
+  check("next year the page still opens", (await view(later)) === "one" && (await later.evaluate(() => document.documentElement.classList.contains("dark"))), await view(later));
+  await context.close();
+
+  const page = await open(1440, 900, "light", { reducedMotion: "reduce" });
+  await stop(page, "5 minutes").click();
+  await page.locator(".skip-link").focus();
+  await page.keyboard.press("Enter");
+  check("the skip link reaches the heading and keeps the address", page.url().endsWith("#five-minutes") && (await page.evaluate(() => document.activeElement.tagName)) === "H1", page.url());
+  await page.locator("#dial").focus();
+  await page.keyboard.press("Alt+ArrowLeft");
+  await page.waitForTimeout(300);
+  check("Alt and left is Back, not the dial", (await view(page)) === "poster", await view(page));
+  await page.context().close();
+
+  const phone = await open(390, 844, "light", { reducedMotion: "reduce" });
+  for (let i = 0; i < 12; i++) {
+    await phone.keyboard.press("Tab");
+    const under = await phone.evaluate(() => {
+      const e = document.activeElement;
+      return e.closest(".cast") && e.getBoundingClientRect().bottom > document.querySelector(".band").getBoundingClientRect().top + 1 && e.textContent;
+    });
+    check("the band does not cover the focus", !under, under);
+  }
+  await phone.context().close();
 };
 
 const links = async () => {
@@ -233,17 +306,22 @@ const paper = async () => {
   await page.getByRole("button", { name: "Writing", exact: true }).click();
   await page.pdf({ path: `${out}/from-five-filtered.pdf`, preferCSSPageSize: true });
   await page.context().close();
-  const bare = await open(1440, 900, "light", { javaScriptEnabled: false }).catch(async () => null);
-  if (bare) {
+  for (const name of ["from-poster", "from-five-filtered"]) {
+    const sheets = readFileSync(`${out}/${name}.pdf`, "latin1").match(/\/Type\s*\/Page\b/g)?.length;
+    check(`${name} prints on three pages`, sheets === 3, sheets);
+  }
+  const bare = await open(390, 844, "light", { javaScriptEnabled: false });
+  {
     const text = await bare.locator("body").innerText();
     check("without JavaScript the whole text is there", ["Parishkar", "DataCleanOpenEnv", "contact@sgargeya.com", "8.77"].every((t) => text.includes(t)) && !text.includes("How long"));
+    check("without JavaScript there are no dead buttons", (await bare.locator("button:visible:not(.part)").allTextContents()).length === 0, await bare.locator("button:visible:not(.part)").allTextContents());
     await bare.screenshot({ path: `${out}/no-js.png` });
     await bare.context().close();
   }
 };
 
 const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [360, 640], [320, 568]];
-const jobs = [steady, half, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
+const jobs = [steady, half, beam, ways, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
 const queue = [...jobs];
 await Promise.all(Array.from({ length: 5 }, async () => {
   for (let job = queue.shift(); job; job = queue.shift()) await job().catch((e) => check("ran to the end", false, e.message.slice(0, 400)));
