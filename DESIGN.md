@@ -9,7 +9,7 @@ The professional, shareable overview of Gargeya's work at `cv.sgargeya.com`. The
 1. **Poster** (`components/Poster.tsx`): name, photo, five roles, one light. The question "How long have you got?" and its three buttons are on the first screen at every size.
 2. **10 seconds** (`components/Ten.tsx`): one sentence at reading size.
 3. **1 minute** (`components/Cv.tsx`): every job and study in a table with a time axis, then the short list of papers and tools.
-4. **5 minutes** (`components/Cv.tsx`, `components/Lab.tsx`, `components/Footer.tsx`): everything, with the project filters and the contact. It is also what paper, search engines and a browser without JavaScript get.
+4. **5 minutes** (`components/Cv.tsx`, `components/Lab.tsx`, `components/Footer.tsx`): everything, with the project filters and the contact. Paper and a browser without JavaScript get it too. It is always in the HTML; a search engine that runs the page sees the poster first and finds the rest in the HTML, which is an accepted trade.
 
 The orange band (`components/Dial.tsx`) is one element in all views: at the bottom of the poster, then at the top as the dial. It is the only large orange area besides the poster's disc.
 

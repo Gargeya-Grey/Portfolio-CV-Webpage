@@ -141,8 +141,10 @@ export default function Dial() {
           dragging.current = true;
           event.currentTarget.step = "any";
         }}
-        onPointerUp={() => {
+        onPointerUp={(event) => {
           dragging.current = false;
+          // Pressed and not moved: no change event follows.
+          if (Number(event.currentTarget.value) === stop) event.currentTarget.step = "1";
         }}
         onInput={(event) => {
           cancelAnimationFrame(glide.current);

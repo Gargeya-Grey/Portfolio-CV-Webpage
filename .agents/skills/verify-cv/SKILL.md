@@ -16,7 +16,7 @@ The surface is one public web page (`/`) plus a 404 page. `check.mjs` in this fo
 
 `node .agents/skills/verify-cv/check.mjs <empty folder> [url]` (about 25 seconds; needs Microsoft Edge and a Playwright copy, see the top of the file). It ends with `all passed` or names each failure, and writes the pictures and two PDFs into the folder. It covers:
 
-- every view at ten sizes, by day and in the evening: contrast of all text, nothing over the edge, the question on the first screen;
+- every view at eleven sizes, by day and in the evening: contrast of all text, nothing over the edge, the question on the first screen;
 - the dimmer in between, the switch, and the saved choice after a reload;
 - old links, Back and Forward, section links, project filters;
 - keyboard, dragging the knob, the menu dialog, and where the focus goes;
@@ -28,7 +28,7 @@ Then **look at the pictures**: at least poster, ten, one and five at 1440 and 39
 
 ## Doctor
 
-- `document.documentElement.dataset.view` is missing: the head script in `app/page.tsx` did not run.
+- `document.documentElement.dataset.view` is missing: the first script in `app/page.tsx` did not run.
 - `--paper` on `html` is not a mix of `#ede9e0` and `#141210`: the stylesheet did not load or the tokens changed.
 
 ## Evidence

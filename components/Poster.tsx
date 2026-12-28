@@ -118,11 +118,12 @@ export default function Poster() {
     return () => window.removeEventListener("keydown", release);
   }, [shown]);
 
-  function press(index: number) {
-    const next = held === index ? null : index;
+  function press(index: number, mouse: boolean) {
+    // A mouse has opened the line before it presses; a finger or a key opens and closes it.
+    const next = (mouse ? held : shown) === index ? null : index;
     setHeld(next);
-    // On a wide screen the pointer is still on the line, so it stays open.
-    setShown(window.matchMedia(WIDE).matches ? index : next);
+    // On a wide screen the mouse is still on the line, so it stays open.
+    setShown(mouse && window.matchMedia(WIDE).matches ? index : next);
   }
 
   return (
@@ -166,7 +167,11 @@ export default function Poster() {
         <p className="at">Jaipur, India. Working remotely.</p>
       </div>
 
-      <div className="cast" onPointerLeave={(event) => event.pointerType === "mouse" && setShown(held)}>
+      <div
+        className="cast"
+        onPointerLeave={(event) => event.pointerType === "mouse" && setShown(held)}
+        onBlur={(event) => event.currentTarget.contains(event.relatedTarget) || setShown(held)}
+      >
         <h2>Roles and training, latest first</h2>
         <ul>
           {cast.map((entry, index) => (
@@ -181,7 +186,7 @@ export default function Poster() {
                 aria-describedby={shown === index ? "part-line-" + entry.id : undefined}
                 onPointerEnter={(event) => event.pointerType === "mouse" && setShown(index)}
                 onFocus={(event) => event.currentTarget.matches(":focus-visible") && setShown(index)}
-                onClick={() => press(index)}
+                onClick={(event) => press(index, (event.nativeEvent as PointerEvent).pointerType === "mouse")}
               >
                 <b>{entry.name}</b>
                 <span>{entry.years}</span>

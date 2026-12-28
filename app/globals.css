@@ -247,7 +247,7 @@ html:not([data-view="poster"]) .stops button[aria-pressed="true"] { font-weight:
 }
 @media screen and (max-width: 959px) {
   html { scroll-padding-top: 146px; }
-  .menu-trigger { display: grid; }
+  .band .menu-trigger { display: grid; }
   .sections, html[data-view="five"] .sections, .to-poster, .to-write { display: none; }
   .tools { gap: 2px; margin-right: -10px; }
   .band label { font-size: 1.16em; }
@@ -464,6 +464,16 @@ html[data-move="light"]::view-transition-new(root) { z-index: 1; }
 @keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* High contrast in Windows removes backgrounds and shadows, and these are drawn with them. */
+@media (forced-colors: active) {
+  .dimmer input, #dial { appearance: auto; }
+  .dimmer input::-webkit-slider-thumb, #dial::-webkit-slider-thumb { appearance: auto; }
+  i.work, i.study { border: 2px solid CanvasText; }
+  i.work { background: CanvasText; forced-color-adjust: none; }
+  .band { border-block: 1px solid CanvasText; }
+  .stops button[aria-pressed="true"] { text-decoration: underline; }
 }
 
 /* ==========================================================================

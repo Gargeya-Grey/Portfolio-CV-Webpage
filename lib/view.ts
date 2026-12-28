@@ -16,7 +16,7 @@ const HASH: Record<View, string> = {
 /** Places inside the five minutes. Links from before the redesign use them. */
 const PLACE = "^#(ventures|education|lab|contact|experience-[a-z]+)$";
 
-/** Runs in <head>, before the first paint, so the page never shows the wrong view. */
+/** The first thing in the body, before the first paint, so the page never shows the wrong view. */
 export const viewInitScript = `(function(){var h=location.hash,m=${JSON.stringify(
   Object.fromEntries(VIEWS.filter((v) => HASH[v]).map((v) => [HASH[v], v])),
 )};document.documentElement.dataset.view=m[h]||(new RegExp(${JSON.stringify(PLACE)}).test(h)?"five":"poster")})()`;
@@ -87,7 +87,7 @@ export function go(view: View) {
 }
 
 /**
- * The script in <head> runs only when the document loads. Coming from the 404 page inside the app, or
+ * That script runs only when the document loads. Coming from the 404 page inside the app, or
  * after React has rebuilt the document, no view is set yet.
  */
 export function ensureView() {

@@ -75,6 +75,7 @@ const looks = async (width, height, scheme) => {
       });
       check(`${name} the question is on the first screen`, fit.dial, fit);
       check(`${name} the list is above the band`, !fit.wide || innerHeightOk(height) || fit.gap >= 0, fit);
+      check(`${name} links or the menu, not both`, await page.evaluate(() => document.querySelector('.bar .menu-trigger').checkVisibility() !== document.querySelector('.bar nav a').checkVisibility()));
       check(`${name} the bar has room`, fit.overlap <= 0, fit);
     }
     await page.screenshot({ path: `${out}/${name}-${id}.png` });
@@ -146,7 +147,7 @@ const beam = async () => {
   await page.context().close();
 };
 
-/** Ways in that do not run the script in <head>, and keys that belong to the browser. */
+/** Ways in that do not run the script that picks the view, and keys that belong to the browser. */
 const ways = async () => {
   const lost = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage();
   await lost.goto(url + "no-such-page");
@@ -174,6 +175,33 @@ const ways = async () => {
   await page.waitForTimeout(300);
   check("Alt and left is Back, not the dial", (await view(page)) === "poster", await view(page));
   await page.context().close();
+
+  // The roles: a finger and a key both open and close them, and leaving the list closes them.
+  const tablet = await open(1024, 768, "light", { reducedMotion: "reduce", hasTouch: true });
+  const openRoles = (p) => p.locator('.part[aria-expanded="true"]').count();
+  await tablet.locator(".part").first().tap();
+  const one = await openRoles(tablet);
+  await tablet.locator(".part").first().tap();
+  check("a tap opens a role, the next tap closes it", one === 1 && (await openRoles(tablet)) === 0, one);
+  await tablet.locator(".part").last().focus();
+  await tablet.keyboard.press("Tab");
+  await tablet.keyboard.press("Shift+Tab");
+  const reached = await openRoles(tablet);
+  await tablet.locator(".stops button").first().focus();
+  check("leaving the list closes the role", (await openRoles(tablet)) === 0, reached);
+  await tablet.context().close();
+
+  // Pressed and not moved: the dial keeps whole steps.
+  const still = await open(1440, 900, "light", { reducedMotion: "reduce", forcedColors: "active" }, "#one-minute");
+  const knob = await still.locator("#dial").boundingBox();
+  await still.mouse.click(knob.x + knob.width / 2, knob.y + knob.height / 2);
+  await still.waitForTimeout(200);
+  check("the dial keeps whole steps", (await still.locator("#dial").getAttribute("step")) === "1");
+  await still.screenshot({ path: `${out}/high-contrast-one.png` });
+  await still.goto(url + "#bio");
+  await still.waitForTimeout(300);
+  await still.screenshot({ path: `${out}/high-contrast-poster.png` });
+  await still.context().close();
 
   const phone = await open(390, 844, "light", { reducedMotion: "reduce" });
   for (let i = 0; i < 12; i++) {
@@ -320,7 +348,7 @@ const paper = async () => {
   }
 };
 
-const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [360, 640], [320, 568]];
+const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [900, 600], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [360, 640], [320, 568]];
 const jobs = [steady, half, beam, ways, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
 const queue = [...jobs];
 await Promise.all(Array.from({ length: 5 }, async () => {
