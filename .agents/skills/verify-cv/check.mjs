@@ -2,7 +2,8 @@
 //   node .agents/skills/verify-cv/check.mjs <empty folder for pictures> [url]
 // Playwright is not a dependency of the site: PLAYWRIGHT is the path of an installed copy.
 import { createRequire } from "node:module";
-import { mkdirSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 
 const require = createRequire(import.meta.url);
@@ -333,17 +334,45 @@ const moves = async () => {
   await page.context().close();
 };
 
+/** What software gets out of a PDF: PyMuPDF gives the order in the file, pdftotext its own guess from the layout. */
+const python = (...args) => execFileSync("python", [new URL("../../../scripts/pdf.py", import.meta.url).pathname.replace(/^\/(\w:)/, "$1"), ...args], { encoding: "utf8" });
+const readers = { pymupdf: (file) => python("--text", file), pdftotext: (file) => execFileSync("pdftotext", ["-enc", "UTF-8", file, "-"], { encoding: "utf8" }) };
+const letters = (text) => text.replace(/[\s•\f]+/g, "");
+const firstGap = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return { page: a.slice(Math.max(0, i - 40), i + 40), pdf: b.slice(Math.max(0, i - 40), i + 40) }; };
+
 const paper = async () => {
   const page = await open(1440, 900, "dark", { reducedMotion: "reduce" });
   await page.locator(".dimmer input").fill("30");
   await page.pdf({ path: `${out}/from-poster.pdf`, preferCSSPageSize: true });
+  // The words of the page in reading order: each date and result directly after its job.
+  const sheet = await page.locator(".paper").evaluate((e) => ({
+    text: e.textContent,
+    sections: [...e.querySelectorAll("h2")].map((h) => h.textContent),
+    jobs: [...e.querySelectorAll(".where")].map((p) => p.textContent),
+  }));
+  await page.emulateMedia({ media: "print" });
+  const pale = await page.locator(".paper").evaluate((e) => [e, ...e.querySelectorAll("*")].filter((x) => { const s = getComputedStyle(x); return !/^rgb\((17, 17, 17|68, 68, 68)\)$/.test(s.color) || parseFloat(s.fontSize) < 11 || !x.checkVisibility({ opacityProperty: true, visibilityProperty: true }); }).map((x) => x.outerHTML.slice(0, 80)));
+  check("the PDF has no pale, tiny or hidden words", pale.length === 0, pale);
+  await page.emulateMedia({ media: null });
+  check("the PDF has the usual sections", sheet.sections.join() === "Summary,Experience,Skills,Education,Projects,Publications", sheet.sections);
+  check("every job and study has its place and dates", sheet.jobs.length === 7 && sheet.jobs.every((j) => /\| \w{3} \d{4} – (Present|\w{3} \d{4})$/.test(j)), sheet.jobs);
+  const offered = `${out}/offered.pdf`;
+  writeFileSync(offered, await (await page.request.get(new URL(await page.locator(".pdf-link").getAttribute("href"), url).href)).body());
+  for (const [name, file] of [["print", `${out}/from-poster.pdf`], ["offered file", offered]])
+    for (const [reader, read] of Object.entries(readers)) {
+      let seen = "";
+      try { seen = letters(read(file)); } catch (e) { seen = "could not read: " + e.message.slice(0, 200); }
+      check(`${name}, read by ${reader}: the same words in the same order as the page`, seen === letters(sheet.text), firstGap(letters(sheet.text), seen));
+    }
+  const about = readFileSync(offered, "latin1");
+  check("the offered file names its author, subject and keywords", ["/Author", "/Subject", "/Keywords"].every((key) => about.includes(key)));
   await stop(page, "5 minutes").click();
   await page.getByRole("button", { name: "Writing", exact: true }).click();
   await page.pdf({ path: `${out}/from-five-filtered.pdf`, preferCSSPageSize: true });
   await page.context().close();
-  for (const name of ["from-poster", "from-five-filtered"]) {
-    const sheets = readFileSync(`${out}/${name}.pdf`, "latin1").match(/\/Type\s*\/Page\b/g)?.length;
-    check(`${name} prints on three pages`, sheets === 3, sheets);
+  for (const name of ["from-poster", "from-five-filtered", "offered"]) {
+    const sheets = readFileSync(`${out}/${name}.pdf`, "latin1").match(/\/Type\s*\/Page\b(?!s)/g)?.length;
+    check(`${name} is three pages or fewer`, sheets > 0 && sheets <= 3, sheets);
   }
   const bare = await open(390, 844, "light", { javaScriptEnabled: false });
   {
@@ -358,7 +387,7 @@ const paper = async () => {
 const sizes = [[1440, 900], [2560, 1440], [390, 844], [1366, 650], [900, 600], [1024, 768], [1024, 1366], [1280, 1024], [820, 1180], [768, 1024], [667, 375], [480, 300], [360, 640], [320, 568]];
 const jobs = [steady, half, beam, ways, links, keyboard, moves, paper, ...sizes.flatMap(([w, h]) => ["light", "dark"].map((s) => () => looks(w, h, s)))];
 const queue = [...jobs];
-await Promise.all(Array.from({ length: 5 }, async () => {
+await Promise.all(Array.from({ length: 12 }, async () => {
   for (let job = queue.shift(); job; job = queue.shift()) await job().catch((e) => check("ran to the end", false, e.message.slice(0, 400)));
 }));
 await browser.close();

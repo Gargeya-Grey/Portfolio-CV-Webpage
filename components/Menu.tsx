@@ -64,7 +64,7 @@ export default function Menu() {
     <dialog
       ref={dialogRef}
       id={ID}
-      className="menu no-print"
+      className="menu"
       aria-label="Site navigation"
       onKeyDown={keepFocus}
       onClick={(event) => {

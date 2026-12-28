@@ -1,6 +1,6 @@
 /**
  * Every job and study, once. The poster's list, the ten seconds, the one-minute table, the five
- * minutes and the print all read from here, so a changed fact changes everywhere.
+ * minutes and the PDF all read from here, so a changed fact changes everywhere.
  */
 export type YearMonth = readonly [year: number, month: number];
 
@@ -40,13 +40,14 @@ export const work: readonly Entry[] = [
     link: { href: "https://edudojo.ai" },
     short: "Socratic AI for learning and assessment. In beta, in English and Hindi.",
     long: {
-      text: "Building Socratic AI for learning and assessment, shaped around how each learner thinks. In beta.",
+      text: "Founded and architected Edudojo end to end: a Socratic AI coach for learning and assessment, built on large language models (LLMs) and shaped around how each learner thinks. Launched, in beta.",
       points: [
-        "English and Hindi today, with an architecture designed for more languages.",
+        "Designed AI agents that ask the next question instead of writing the answer, in English and Hindi, with an architecture designed for more languages.",
+        "Keeps a human in the loop: every draft is saved, so teachers can replay the work and the coach chat, and decide the grade themselves.",
         "Edudojo is piloting with Parishkar, a 3,000-student institute whose management is invested in testing and improving it.",
         "Building progress tracking for learners, teachers, and evaluators to measure support over time. Individual journeys help teachers and AI tailor its content, approach, and timing.",
       ],
-      tags: ["AI architecture", "Generative AI", "Education strategy"],
+      tags: ["AI architecture", "Generative AI", "LLM agents", "OpenRouter", "Supabase", "Google Cloud", "Vercel", "Product strategy"],
     },
     poster: {
       line: "Socratic AI for learning and assessment, in English and Hindi. Edudojo is piloting with Parishkar, a 3,000-student institute whose management is invested in testing and improving it.",
@@ -62,12 +63,12 @@ export const work: readonly Entry[] = [
     end: [2026, 5],
     short: "Co-founded it, and led the design of multi-agent AI workers for small businesses.",
     long: {
-      text: "Co-founded Evvolv initially as an AI consultancy before pivoting to architect generative AI workers and multi-agent workflows (Python, n8n) for small and medium enterprises.",
+      text: "Co-founded Evvolv as an AI consultancy, which pivoted to building generative AI workers for small and medium enterprises (SMEs).",
       points: [
-        "Led architecture for multi-agent systems supporting human teams across day-to-day operations.",
-        "Produced product video demos and represented Evvolv at technology events, including the IIT Delhi Alumni Meet 2025, before the founding team parted ways.",
+        "Led the solution architecture of multi-agent systems and agentic workflows (Python, n8n) that support human teams across day-to-day operations.",
+        "Produced product video demos and represented Evvolv at events, including the IIT Delhi Alumni Meet 2025.",
       ],
-      tags: ["Multi-agent systems", "Python", "n8n", "Solution architecture"],
+      tags: ["Multi-agent systems", "AI agents", "Workflow automation", "Python", "n8n", "Solution architecture"],
     },
     poster: {
       line: "Co-founded it as an AI consultancy, then led the architecture of multi-agent AI workers for small and medium businesses.",
@@ -83,12 +84,12 @@ export const work: readonly Entry[] = [
     end: [2025, 11],
     short: "Data from 15+ global banks, 10M+ rows. Idea to production about 20× faster.",
     long: {
-      text: "Built data pipelines and real-time dashboards processing 10M+ transaction rows from SIX, Reuters, and 15+ global Tier-1 banks, including four of the 29 banks the Financial Stability Board names as globally systemically important.",
+      text: "Built Python and SQL data pipelines and real-time dashboards (Dash, Plotly) processing 10M+ transaction rows from SIX, Reuters, and 15+ global Tier-1 banks, including four of the 29 banks the Financial Stability Board names as globally systemically important.",
       points: [
-        "Standardized Python prototyping and dashboard templates across the team, making the path from idea to demo to production approximately 20× faster.",
-        "Automated bank rate-submission operations around mid-month and month-end reporting, saving 5+ hours daily.",
+        "Made the path from idea to demo to production approximately 20× faster by standardizing Python prototyping and dashboard templates across the team.",
+        "Saved 5+ hours a day around mid-month and month-end reporting by automating bank rate-submission operations.",
       ],
-      tags: ["Python", "SQL", "Data pipelines", "Dash / Plotly"],
+      tags: ["Python", "SQL", "Data pipelines", "Data visualization", "Dash", "Plotly", "Process automation"],
     },
     poster: {
       line: "More than 10 million transaction rows from SIX, Reuters and 15+ global banks. Idea to production about 20× faster, and 5+ hours saved every day.",
@@ -105,7 +106,7 @@ export const work: readonly Entry[] = [
     end: [2023, 10],
     short: "Data-driven control for flapping-wing drones.",
     long: {
-      text: "Developed data-driven control methods for flapping-wing micro-aerial vehicles at the Flapping Wing MAV Lab.",
+      text: "Developed data-driven machine learning control methods for flapping-wing micro-aerial vehicles at the Flapping Wing MAV Lab.",
       tags: ["Machine learning", "Robotics", "Control systems"],
     },
     poster: {
@@ -124,7 +125,7 @@ export const work: readonly Entry[] = [
     end: [2025, 11],
     short: "Alongside the rest: reading a room, staying a team under pressure.",
     long: {
-      text: "Alongside the technical work, and while pursuing my master’s. A hands-on education in reading a room, teamwork under pressure, and thinking on my feet.",
+      text: "Alongside the technical work, and while pursuing my master’s. A hands-on education in customer communication, reading a room, teamwork under pressure, and thinking on my feet.",
       tags: [],
     },
   },
@@ -143,8 +144,8 @@ export const studies: readonly Entry[] = [
     link: { href: "https://github.com/Gargeya-Grey/MSc-Artificial-Intelligence", label: "Explore the research" },
     short: "Reinforcement learning and computer vision.",
     long: {
-      text: "Deep learning, computer vision, and large language models. Dissertation on unsupervised machine translation using visual signals as rewards for reinforcement learning.",
-      tags: [],
+      text: "Deep learning, computer vision, and large language models. Dissertation on unsupervised machine translation using visual signals as rewards for reinforcement learning (RL): fine-tuned a pretrained transformer translation model with proximal policy optimization (PPO).",
+      tags: ["PyTorch", "Hugging Face Transformers", "TRL", "Reinforcement learning", "Natural language processing (NLP)"],
     },
     poster: {
       name: "Queen Mary University of London",
@@ -156,8 +157,9 @@ export const studies: readonly Entry[] = [
     id: "btech",
     kind: "study",
     name: "B.Tech. in Computer Science",
+    fullName: "Bachelor of Technology (B.Tech.) in Computer Science, with Honors",
     role: "UPES, Dehradun, with Honors",
-    fullRole: "University of Petroleum & Energy Studies, with Honors",
+    fullRole: "University of Petroleum & Energy Studies (UPES)",
     place: "Dehradun, India",
     start: [2018, 6],
     end: [2022, 8],
@@ -169,6 +171,34 @@ export const studies: readonly Entry[] = [
   },
 ];
 
+/** The PDF's opening. The screen has its own, warmer one in components/Cv.tsx. */
+export const summary =
+  "AI engineer and founder who takes applications on large language models (LLMs) from idea to working product: AI agents and multi-agent systems, LLM evaluation, Model Context Protocol (MCP) servers, and speech-to-text tools. Founder of Edudojo, a Socratic AI coach in beta. Before that: founding member and lead AI architect at Evvolv; data scientist at RVS Consensus+, with Python and SQL pipelines over 10M+ rows from 15+ global banks; and machine learning consultant at Imperial College London. MSc in Artificial Intelligence with Distinction, and co-author of a journal paper on deep learning for computer vision. Began in professional theatre, and cares about how a system speaks, listens and teaches.";
+
+/** Each item is shown by a job on this page, a public repository or the public profile. Nothing else goes in. */
+export const skills: readonly { name: string; items: readonly string[] }[] = [
+  {
+    name: "AI and LLM engineering",
+    items: ["Large language models (LLMs)", "generative AI", "AI agents", "multi-agent systems", "agentic workflows", "tool use", "prompt engineering", "structured outputs", "retrieval-augmented generation (RAG)", "LangChain", "Model Context Protocol (MCP)", "LLM evaluation (evals)"],
+  },
+  {
+    name: "Machine learning",
+    items: ["Deep learning", "computer vision", "reinforcement learning (RL)", "natural language processing (NLP)", "speech-to-text (Whisper)", "fine-tuning", "PyTorch", "Hugging Face Transformers", "TensorFlow", "scikit-learn", "pandas"],
+  },
+  {
+    name: "Programming and data",
+    items: ["Python", "SQL", "TypeScript", "JavaScript", "Kotlin", "data pipelines", "Dash", "Plotly", "SQLite", "Supabase (PostgreSQL)", "n8n"],
+  },
+  {
+    name: "Product engineering",
+    items: ["REST APIs", "FastAPI", "Django", "Next.js", "React", "Node.js", "Docker", "CI/CD with GitHub Actions", "automated testing", "Google Cloud", "Vercel", "Cloudflare"],
+  },
+  {
+    name: "Ways of working",
+    items: ["AI solution architecture", "technical leadership", "rapid prototyping", "directing AI coding agents (Claude Code, Codex)", "technical writing"],
+  },
+];
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** "May 2026 to now", "Jul to Oct 2023", "Jul 2024 to Nov 2025" */
@@ -177,6 +207,12 @@ export function dates({ start, end }: Entry): string {
   if (!end) return `${month(start)} ${start[0]} to now`;
   if (start[0] === end[0]) return `${month(start)} to ${month(end)} ${end[0]}`;
   return `${month(start)} ${start[0]} to ${month(end)} ${end[0]}`;
+}
+
+/** "May 2026 – Present", "Jul 2023 – Oct 2023": the form that CV software reads. */
+export function paperDates({ start, end }: Entry): string {
+  const month = ([year, m]: YearMonth) => `${MONTHS[m - 1]} ${year}`;
+  return `${month(start)} – ${end ? month(end) : "Present"}`;
 }
 
 /** "2026 to now", "2023", "2024 to 2025" */

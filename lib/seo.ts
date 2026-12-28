@@ -1,3 +1,4 @@
+import { skills } from "@/lib/cv";
 import { projects } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
@@ -47,14 +48,7 @@ export const profileStructuredData = {
       { "@type": "CollegeOrUniversity", name: "Queen Mary University of London" },
       { "@type": "CollegeOrUniversity", name: "University of Petroleum & Energy Studies" },
     ],
-    knowsAbout: [
-      "Artificial intelligence",
-      "Large language models",
-      "Computer vision",
-      "Reinforcement learning",
-      "Multi-agent systems",
-      "Workflow automation",
-    ],
+    knowsAbout: ["Artificial intelligence", ...skills.flatMap((group) => group.items)],
     sameAs: [SITE.website, SITE.linkedin, SITE.github, SITE.x],
   },
   hasPart: projects.flatMap((project) => {

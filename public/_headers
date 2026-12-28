@@ -1,2 +1,5 @@
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+
+/Gargeya-Sharma-CV.pdf
+  Link: <https://cv.sgargeya.com>; rel="canonical"

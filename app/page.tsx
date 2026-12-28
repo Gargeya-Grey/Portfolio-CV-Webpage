@@ -4,6 +4,7 @@ import Dial from "@/components/Dial";
 import Ten from "@/components/Ten";
 import Cv from "@/components/Cv";
 import Footer from "@/components/Footer";
+import Paper from "@/components/Paper";
 import Menu from "@/components/Menu";
 import { viewInitScript } from "@/lib/view";
 import { profileStructuredData } from "@/lib/seo";
@@ -42,6 +43,7 @@ export default function Home() {
       </main>
       <Footer />
       <Menu />
+      <Paper />
     </>
   );
 }

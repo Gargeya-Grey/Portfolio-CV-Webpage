@@ -8,4 +8,5 @@ export const SITE = {
   github: "https://github.com/Gargeya-Grey",
   x: "https://x.com/GargeyaS",
   edudojo: "https://edudojo.ai",
+  pdf: "/Gargeya-Sharma-CV.pdf",
 } as const;

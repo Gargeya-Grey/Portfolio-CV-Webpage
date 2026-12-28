@@ -23,7 +23,7 @@ export default function Footer() {
   }
 
   return (
-    <footer id="contact" className="contact no-print" aria-labelledby="contact-heading">
+    <footer id="contact" className="contact" aria-labelledby="contact-heading">
       <div className="contact-inner">
         <div className="contact-grid">
           <div className="contact-main">
