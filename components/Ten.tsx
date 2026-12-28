@@ -16,12 +16,12 @@ export default function Ten() {
           <picture>
             <source
               type="image/avif"
-              srcSet="/img/linocut-head-240.avif 240w, /img/linocut-head.avif 480w"
+              srcSet="/img/linocut-head-240.avif?v=2 240w, /img/linocut-head.avif?v=2 480w"
               sizes="(max-width: 820px) 76px, 140px"
             />
             <img
-              src="/img/linocut-head.webp"
-              srcSet="/img/linocut-head-240.webp 240w, /img/linocut-head.webp 480w"
+              src="/img/linocut-head.webp?v=2"
+              srcSet="/img/linocut-head-240.webp?v=2 240w, /img/linocut-head.webp?v=2 480w"
               sizes="(max-width: 820px) 76px, 140px"
               alt=""
               width={480}
@@ -44,7 +44,7 @@ export default function Ten() {
           <Word id="banks">15+ top-tier <span className="n">global banks</span>.</Word>
         </li>
         <li>
-          I built AI for <Word id="drones"><span className="n">flapping-wing</span> drones</Word> at <Word>Imperial College London</Word>, <span className="n">ranked 2nd</span> worldwide.
+          I built AI for <Word id="drones"><span className="n">flapping-wing</span> drones</Word> at <Word><span className="n">Imperial College London</span></Word>, <span className="n">ranked 2nd</span> worldwide.
         </li>
         <li>
           Serving tourists at a <Word id="bar">packed bar</Word> in central London taught me to <Word><span className="n">read people.</span></Word>

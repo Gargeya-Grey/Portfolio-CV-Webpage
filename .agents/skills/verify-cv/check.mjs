@@ -68,6 +68,7 @@ const looks = async (width, height, scheme) => {
     const seen = await page.evaluate(audit);
     check(`${name} ${id} contrast`, seen.faint.length === 0, seen.faint);
     check(`${name} ${id} nothing over the edge`, seen.wide.length === 0 && seen.scroll <= 0, seen);
+    check(`${name} ${id} dates fit their column`, await page.evaluate(() => [...document.querySelectorAll(".row .when")].every((e) => e.scrollWidth <= e.clientWidth + 1)));
     if (label) check(`${name} ${id} has one link to write`, (await page.locator("a.to-write, a.id-write, .ten a[href^='mailto:']").filter({ visible: true }).count()) >= 1);
     if (id === "poster") {
       const fit = await page.evaluate(() => {
@@ -139,12 +140,32 @@ const portrait = async () => {
     mask: (await fetch("/img/him-shape.svg")).headers.get("content-type"),
   }));
   check("the parts of the portrait load", parts.seen.length === 2 && parts.seen.every(Boolean) && /svg/.test(parts.mask), parts);
+  // Eyes that move also blink: three times in 22 seconds, and the lid shuts the whole eye. The third blink is held
+  // half way, for the switch to reduced motion below.
+  const blinks = await page.evaluate(() => new Promise((done) => {
+    const lid = document.querySelector(".lid"), run = lid.animate, at = () => new DOMMatrix(getComputedStyle(lid).transform).f;
+    const seen = { times: 0, open: at() };
+    const late = setTimeout(() => done(seen), 22_000);
+    lid.animate = (...how) => {
+      const blink = run.apply(lid, how);
+      if (++seen.times === 3) {
+        clearTimeout(late);
+        blink.pause();
+        blink.currentTime = how[1] * 0.38;
+        seen.shut = at();
+        done(seen);
+      }
+      return blink;
+    };
+  }));
+  check("he blinks, and the lid shuts the eye", blinks.times === 3 && blinks.open < -36 && blinks.shut > -1, blinks);
   // The page is alive and looks left; switched on now, reduced motion must bring it back and hold it.
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForTimeout(100);
   await write.hover();
   await page.waitForTimeout(400);
   const still = await pose(page);
+  check("with reduced motion a blink stops, and no other comes", await page.evaluate(async () => { for (let i = 0; i < 75; i++) { if (document.querySelector(".lid").getAnimations().length) return false; await new Promise((r) => setTimeout(r, 100)); } return true; }));
   check("with reduced motion the portrait stays still", Object.values(still).every((v) => Math.abs(v) < 0.01), still);
   await page.context().close();
 };

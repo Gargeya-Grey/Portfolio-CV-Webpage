@@ -1,7 +1,11 @@
-/** The openings of the eyes; the irises move behind them. */
+/**
+ * The eyes, narrow and dark as in his smile (owner, 28 Dec 2026: with wide openings, bright whites and small pupils
+ * they stared). The irises move behind the openings; the lash line lies over them. In a blink the lid slides down
+ * from the fold that the print already has, over the whole dark socket. components/Poster.tsx times it.
+ */
 const EYES = [
-  { id: "eye-left", x: 786, y: 487, d: "M738,498C752,484 772,479 790,478C808,479 822,485 836,494C815,499 795,500 775,499Z" },
-  { id: "eye-right", x: 1018, y: 485, d: "M970,494C985,481 1003,477 1018,476C1038,476 1052,483 1066,493C1045,497 1010,497 990,496Z" },
+  { id: "eye-left", x: 786, y: 489, d: "M742,499C755,485 772,480 789,479C807,480 821,486 834,495C814,500 796,501 776,500Z", lash: "M738,498C754,484 772,479 789,478C808,479 822,485 836,494", socket: "M714,508C738,488 764,473 794,472C820,473 838,486 853,503C815,501 770,502 714,508Z", lid: "M700,420H870V498C815,496 760,497 700,506Z", edge: "M700,506C760,497 815,496 870,498" },
+  { id: "eye-right", x: 1017, y: 487, d: "M975,495C987,483 1003,479 1018,478C1036,478 1050,484 1063,493C1043,498 1010,498 992,497Z", lash: "M970,493C985,481 1003,477 1018,476C1038,476 1052,483 1066,492", socket: "M947,500C966,483 988,473 1008,472C1040,473 1064,486 1086,506C1060,499 1000,499 947,500Z", lid: "M930,420H1100V506C1050,494 990,493 930,496Z", edge: "M930,496C990,493 1050,494 1100,506" },
 ];
 const BOX = "0 0 2256 3008";
 
@@ -19,18 +23,25 @@ export default function Him() {
       </svg>
       <div className="him-head">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/him-head.svg" alt="" width={2256} height={3008} fetchPriority="high" />
+        <img src="/img/him-head.svg?v=2" alt="" width={2256} height={3008} fetchPriority="high" />
         <svg viewBox={BOX} aria-hidden="true">
           {EYES.map((eye) => (
             <g key={eye.id}>
               <clipPath id={eye.id}><path d={eye.d} /></clipPath>
-              <path fill="#f3e4cc" d={eye.d} />
+              <path fill="#e2bd98" d={eye.d} />
               <g clipPath={`url(#${eye.id})`}>
                 <g className="iris">
-                  <circle cx={eye.x} cy={eye.y} r="21" fill="#1c1915" />
-                  <circle cx={eye.x} cy={eye.y + 3} r="15" fill="#4a2c1d" />
-                  <circle cx={eye.x} cy={eye.y} r="9" fill="#1c1915" />
-                  <circle cx={eye.x + 8} cy={eye.y - 6} r="4" fill="#f7efe0" />
+                  <circle cx={eye.x} cy={eye.y} r="23" fill="#1c1915" />
+                  <path fill="#6b4530" d={`M${eye.x - 14},${eye.y + 5}a15,15 0 0 0 28,0q-14,7 -28,0Z`} />
+                  <circle cx={eye.x + 8} cy={eye.y - 3} r="4" fill="#f3e4cc" />
+                </g>
+                <path d={eye.lash} fill="none" stroke="#1c1915" strokeWidth="7" />
+              </g>
+              <clipPath id={`${eye.id}-socket`}><path d={eye.socket} /></clipPath>
+              <g clipPath={`url(#${eye.id}-socket)`}>
+                <g className="lid">
+                  <path fill="#b87a55" d={eye.lid} />
+                  <path d={eye.edge} fill="none" stroke="#1c1915" strokeWidth="8" />
                 </g>
               </g>
             </g>

@@ -11,4 +11,4 @@ Open `/`, or press the mark or "Home" in the band.
 - `.dimmer input` takes 0 to 100. Below 50, `html.dark` is set; between the ends `--lx` is inline on `html`.
 
 ## Gotchas
-- The portrait is a linocut in vector parts (`components/Him.tsx`, owner, 28 Dec 2026). It must stay plainly a print and look like him. It turns its head and eyes to the mouse, the role or the control in focus; with reduced motion it stays still.
+- The portrait is a linocut in vector parts (`components/Him.tsx`, owner, 28 Dec 2026). It must stay plainly a print and look like him. It turns its head and eyes to the mouse, the role or the control in focus; with reduced motion it stays still. It blinks softly every 2 to 7 seconds.
