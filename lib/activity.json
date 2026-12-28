@@ -1,0 +1,56 @@
+{
+  "weeks": [
+    {
+      "from": "2026-09-28",
+      "pullRequests": 78
+    },
+    {
+      "from": "2026-10-05",
+      "pullRequests": 41
+    },
+    {
+      "from": "2026-10-12",
+      "pullRequests": 176
+    },
+    {
+      "from": "2026-10-19",
+      "pullRequests": 191
+    },
+    {
+      "from": "2026-10-26",
+      "pullRequests": 214
+    },
+    {
+      "from": "2026-11-02",
+      "pullRequests": 154
+    },
+    {
+      "from": "2026-11-09",
+      "pullRequests": 101
+    },
+    {
+      "from": "2026-11-16",
+      "pullRequests": 157
+    },
+    {
+      "from": "2026-11-23",
+      "pullRequests": 206
+    },
+    {
+      "from": "2026-11-30",
+      "pullRequests": 153
+    },
+    {
+      "from": "2026-12-07",
+      "pullRequests": 126
+    },
+    {
+      "from": "2026-12-14",
+      "pullRequests": 101
+    },
+    {
+      "from": "2026-12-21",
+      "pullRequests": 300
+    }
+  ]
+}

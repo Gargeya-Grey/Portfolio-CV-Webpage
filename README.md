@@ -9,6 +9,7 @@ Welcome to the repository for my personal brand and interactive digital CV. Buil
 * **A Poster That Opens Into a CV:** The first screen is a poster. "How long have you got?" offers 10 seconds, 1 minute or 5 minutes, and the page rearranges itself with one view transition.
 * **One Light:** The poster has house lights with a dimmer; the other views have a day and evening switch. Both move the same light. See [DESIGN.md](DESIGN.md).
 * **Evidence First:** Real dates on a time axis, linked publication credits, and numbers with their source.
+* **Live Activity:** A graph of the pull requests merged in the last 13 weeks, counted every Monday by `scripts/activity.py`.
 * **Works Without JavaScript:** The full text is in the HTML, for readers, search engines and paper.
 * **Accessible Navigation and Contact:** A native slider, a keyboard-accessible menu dialog, reduced-motion support, direct email, and copy feedback.
 * **Print / Save PDF:** The whole CV on three pages, from every view, even when the project index is filtered.
@@ -74,6 +75,7 @@ This project is configured to build and deploy to **Cloudflare Pages** using Ope
 ├── components/           # React components (Poster, Dial, Ten, Cv, Lab, Footer)
 ├── lib/                  # Data structures, project sequences, and helper scripts
 ├── profiles/             # Trackable markdown files for GitHub/LinkedIn bios
+├── scripts/              # The weekly count of merged pull requests
 ├── public/               # Static assets (logos, images, favicons)
 ├── package.json          # Node dependencies and project scripts
 ├── tsconfig.json         # TypeScript compiler configuration

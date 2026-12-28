@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
+import Activity from "@/components/Activity";
 import GoButton from "@/components/GoButton";
 import Lab from "@/components/Lab";
 import PrintButton from "@/components/PrintButton";
@@ -13,6 +14,8 @@ const FIRST = Math.min(...entries.map((entry) => entry.start[0]));
 const COUNT = new Date().getFullYear() - FIRST + 1;
 const at = ([year, month]: YearMonth, wholeMonth: boolean) =>
   ((year - FIRST + (month - (wholeMonth ? 0 : 1)) / 12) / COUNT) * 100;
+
+const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
 
 /** The entry's text, with the word that travels between the views marked. */
 function Text({ text, entry }: { text: string; entry: Entry }) {
@@ -67,8 +70,8 @@ function Row({ entry, index }: { entry: Entry; index: number }) {
           )}
           {entry.link && (
             <p>
-              <a href={entry.link.href} target="_blank" rel="noopener noreferrer">
-                {entry.link.label ?? entry.link.href.replace("https://", "")} <ArrowUpRight size={15} aria-hidden="true" />
+              <a href={entry.link.href} data-print={entry.link.label && bare(entry.link.href)} target="_blank" rel="noopener noreferrer">
+                {entry.link.label ?? bare(entry.link.href)} <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </p>
           )}
@@ -117,7 +120,9 @@ export default function Cv() {
             why I care so much about how a system speaks, listens and teaches. Jaipur, India, working remotely.
           </p>
           <p className="paper-contact">
-            {SITE.email} · {[SITE.origin, SITE.website, SITE.linkedin, SITE.github].map((url) => url.replace("https://", "")).join(" · ")}
+            {[SITE.email, SITE.origin, SITE.website].map(bare).join(" · ")}
+            <br />
+            {[SITE.linkedin, SITE.github].map(bare).join(" · ")}
           </p>
         </div>
         <nav className="no-print" aria-label="Links">
@@ -147,6 +152,8 @@ export default function Cv() {
         <h2 id="education-heading" className="section-title">Education</h2>
         {studies.map((entry, index) => <Row key={entry.id} entry={entry} index={work.length + index} />)}
       </section>
+
+      <Activity />
 
       <div className="briefs">
         <Brief title="Published" published />

@@ -4,6 +4,7 @@
 |---|---|---|
 | Poster and light | [poster.md](poster.md) | `#bio` or no hash |
 | Dial, views and menu | [dial.md](dial.md) | The orange band in every view |
+| The last three months | [activity.md](activity.md) | `#one-minute`, `#five-minutes` |
 | Project filters | [project-filters.md](project-filters.md) | `#lab` |
 | Contact | [contact.md](contact.md) | `#contact` |
 

@@ -164,7 +164,7 @@ export default function Poster() {
           <span className="say-line">{shown === null ? BIO : cast[shown].line}</span>
           <span className="say-bio">{BIO}</span>
         </p>
-        <p className="at">Jaipur, India. Working remotely.</p>
+        <p className="at">Jaipur, India. Working&nbsp;remotely.</p>
       </div>
 
       <div

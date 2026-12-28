@@ -148,7 +148,7 @@ export const studies: readonly Entry[] = [
     },
     poster: {
       name: "Queen Mary University of London",
-      role: "MSc in Artificial Intelligence, with Distinction",
+      role: "MSc in Artificial Intelligence, with\u00a0Distinction",
       line: "Research in reinforcement learning and computer vision, after a B.Tech. in Computer Science with Honors in Dehradun.",
     },
   },
